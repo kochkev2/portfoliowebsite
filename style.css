@@ -1008,3 +1008,119 @@ columns at desktop screen widths of 900px and above. */
         text-underline-offset: 5px;
     }
 }
+
+/* ===== RESUME CONTENT ===== */
+/* AI-assisted responsive resume styling. */
+
+.resume-intro {
+    text-align: center;
+    padding: 20px 0 30px;
+}
+
+.resume-intro h2 {
+    color: var(--mauve-bark);
+    font-size: 2rem;
+    margin-bottom: 8px;
+}
+
+.resume-subtitle {
+    font-size: 1.1rem;
+    margin-bottom: 24px;
+}
+
+.resume-intro a.resume-download {
+    display: inline-block;
+    padding: 12px 24px;
+
+    background-color: var(--mauve-bark);
+    color: var(--primary-bg);
+
+    border: 2px solid var(--mauve-bark);
+    border-radius: 15px;
+
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.resume-intro a.resume-download:hover {
+    background-color: var(--dusty-rose);
+    color: var(--primary-text);
+}
+
+.resume-section {
+    padding: 24px 0;
+    border-top: 2px solid var(--dusty-rose);
+    text-align: left;
+}
+
+.resume-section h2 {
+    color: var(--mauve-bark);
+    margin-top: 0;
+}
+
+.resume-entry {
+    margin-bottom: 28px;
+}
+
+.resume-entry:last-child {
+    margin-bottom: 0;
+}
+
+.resume-section h3 {
+    color: var(--mauve-bark);
+    font-size: 1.2rem;
+    margin-bottom: 6px;
+}
+
+.resume-meta {
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-top: 0;
+    margin-bottom: 12px;
+}
+
+.resume-section ul {
+    padding-left: 24px;
+}
+
+.resume-section li {
+    line-height: 1.7;
+    margin-bottom: 6px;
+}
+
+.resume-skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    list-style: none;
+    padding: 0 !important;
+}
+
+.resume-skills li {
+    background-color: var(--soft-cyan);
+    color: var(--primary-text);
+
+    border: 1px solid var(--pacific-cyan);
+    border-radius: 10px;
+
+    padding: 8px 14px;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+@media (min-width: 600px) {
+    .resume-intro h2 {
+        font-size: 2.5rem;
+    }
+
+    .resume-section {
+        padding: 30px 12px;
+    }
+}
+
+@media (min-width: 900px) {
+    .resume-section {
+        padding: 35px 24px;
+    }
+}
