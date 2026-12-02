@@ -108,3 +108,144 @@ if (themeToggle && themeIcon) {
         });
     }
 }
+
+/* ===== INTERACTIVE PROJECT GARDEN ===== */
+
+/*
+ * AI PROMPT:
+ * How can I create an accessible interactive project garden
+ * where visitors water plants, discover projects,
+ * track their progress, and reset the garden?
+ */
+
+const projectGarden = document.querySelector("#project-garden");
+
+if (projectGarden) {
+
+    const gardenPlants = projectGarden.querySelectorAll(".garden-plant");
+    const gardenCounter = document.querySelector("#garden-counter");
+    const gardenProgress = document.querySelector("#garden-progress");
+    const gardenReset = document.querySelector("#garden-reset");
+
+    const discoveryTitle = document.querySelector("#discovery-title");
+    const discoveryDescription = document.querySelector("#discovery-description");
+    const discoveryLink = document.querySelector("#discovery-link");
+
+    const gardenProjects = {
+        "tinted-isle": {
+            name: "Tinted Isle",
+            description: "A strategic gardening simulator.",
+            flower: "🌷"
+        },
+
+        "conswaption": {
+            name: "ConSwaption",
+            description: "A magical memory-based card game.",
+            flower: "🪻"
+        },
+
+        "hive-blinds": {
+            name: "Hive Blinds",
+            description: "A strategic trick-taking card game.",
+            flower: "🌻"
+        },
+
+        "shroom-to-breathe": {
+            name: "Shroom to Breathe",
+            description: "A productivity and wellness game.",
+            flower: "🍄"
+        },
+
+        "fish-flop": {
+            name: "Fish Flop",
+            description: "A 2.5D puzzle platformer.",
+            flower: "🌼"
+        }
+    };
+
+    const discoveredProjects = new Set();
+
+    function updateGardenProgress() {
+        const discovered = discoveredProjects.size;
+        const total = gardenPlants.length;
+
+        gardenCounter.textContent =
+            `${discovered} of ${total} projects discovered`;
+
+        gardenProgress.max = total;
+        gardenProgress.value = discovered;
+    }
+
+    gardenPlants.forEach(function (plant) {
+
+        plant.addEventListener("click", function () {
+
+            const projectId = plant.dataset.project;
+            const project = gardenProjects[projectId];
+
+            if (!project) {
+                return;
+            }
+
+            // Record the discovered project.
+            discoveredProjects.add(projectId);
+
+            // Grow the plant.
+            plant.classList.add("is-watered");
+
+            plant.querySelector(".plant-sprite").textContent =
+                project.flower;
+
+            plant.querySelector(".plant-label").textContent =
+                project.name;
+
+            plant.setAttribute(
+                "aria-label",
+                `Show ${project.name}`
+            );
+
+            // Display the project information.
+            discoveryTitle.textContent = project.name;
+            discoveryDescription.textContent = project.description;
+
+            discoveryLink.href = `#${projectId}`;
+            discoveryLink.hidden = false;
+
+            updateGardenProgress();
+        });
+    });
+
+    // Restore every plant to its original state.
+    gardenReset.addEventListener("click", function () {
+
+        discoveredProjects.clear();
+
+        gardenPlants.forEach(function (plant, index) {
+
+            plant.classList.remove("is-watered");
+
+            plant.querySelector(".plant-sprite").textContent = "🌱";
+
+            plant.querySelector(".plant-label").textContent =
+                `Plant ${index + 1}`;
+
+            plant.setAttribute(
+                "aria-label",
+                `Water plant ${index + 1}`
+            );
+        });
+
+        discoveryTitle.textContent = "Choose a plant!";
+
+        discoveryDescription.textContent =
+            "Each flower represents one of my projects.";
+
+        discoveryLink.hidden = true;
+
+        updateGardenProgress();
+    });
+
+    updateGardenProgress();
+
+    projectGarden.hidden = false;
+}

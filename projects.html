@@ -50,26 +50,91 @@
         <section class="garden-preview" aria-labelledby="garden-title">
             <h1 id="garden-title">Project Garden</h1>
 
-            <div class="garden-placeholder">
-                <span class="garden-symbol" aria-hidden="true">✿</span>
+            <div class="project-garden" id="project-garden" hidden>
 
-                <h2>Interactive Garden — Coming Soon!</h2>
-
-                <p>
-                    A future interactive garden where you can
-                    water flowers to discover my game projects.
+                <p class="garden-instructions">
+                    Water the plants to discover my projects!
                 </p>
 
-                <p>
-                    For now, explore my projects below!
-                </p>
+                <div class="garden-plants">
+
+                    <button class="garden-plant" type="button"
+                        data-project="tinted-isle"
+                        aria-label="Water plant 1">
+                        <span class="plant-sprite" aria-hidden="true">🌱</span>
+                        <span class="plant-label">Plant 1</span>
+                    </button>
+
+                    <button class="garden-plant" type="button"
+                        data-project="conswaption"
+                        aria-label="Water plant 2">
+                        <span class="plant-sprite" aria-hidden="true">🌱</span>
+                        <span class="plant-label">Plant 2</span>
+                    </button>
+
+                    <button class="garden-plant" type="button"
+                        data-project="hive-blinds"
+                        aria-label="Water plant 3">
+                        <span class="plant-sprite" aria-hidden="true">🌱</span>
+                        <span class="plant-label">Plant 3</span>
+                    </button>
+
+                    <button class="garden-plant" type="button"
+                        data-project="shroom-to-breathe"
+                        aria-label="Water plant 4">
+                        <span class="plant-sprite" aria-hidden="true">🌱</span>
+                        <span class="plant-label">Plant 4</span>
+                    </button>
+
+                    <button class="garden-plant" type="button"
+                        data-project="fish-flop"
+                        aria-label="Water plant 5">
+                        <span class="plant-sprite" aria-hidden="true">🌱</span>
+                        <span class="plant-label">Plant 5</span>
+                    </button>
+
+                </div>
+
+                <div class="garden-controls">
+                    <p id="garden-counter" role="status">
+                        0 of 5 projects discovered
+                    </p>
+
+                    <button id="garden-reset" type="button">
+                        Reset Garden
+                    </button>
+                </div>
+
+                <progress id="garden-progress"
+                    value="0" max="5"
+                    aria-label="Projects discovered">
+                </progress>
+
+                <div class="garden-discovery">
+                    <h2 id="discovery-title" aria-live="polite">
+                        Choose a plant!
+                    </h2>
+
+                    <p id="discovery-description">
+                        Each flower represents one of my projects.
+                    </p>
+
+                    <a id="discovery-link" href="#projects" hidden>
+                        Explore Project →
+                    </a>
+                </div>
+
             </div>
+
+            <noscript>
+                <p>Explore all of my projects below!</p>
+            </noscript>
         </section>
 
         <section id="projects">
             <h2>Projects</h2>
 
-             <article>
+             <article id="tinted-isle">
                 <h3>Tinted Isle</h3>
                 <figure>
                 <img class="image-large" src="images/TIport.png" alt="Background from Tinted Isle">
@@ -101,7 +166,7 @@
             </ul>
             </article>
 
-            <article>
+            <article id="conswaption">
                 <h3>ConSwaption</h3>
                 <figure>
                 <img src="images/CSport.png" alt="Logo of ConSwaption">
@@ -128,7 +193,7 @@
             </ul>
             </article>
 
-            <article>
+            <article id="hive-blinds">
                 <h3>Hive Blinds</h3>
                 <figure>
                 <img class="image-large" src="images/HBport.png" alt="Cards from Hive Blinds">
@@ -155,7 +220,7 @@
             </ul>
             </article>
 
-            <article>
+            <article id="shroom-to-breathe">
                 <h3>Shroom to Breathe</h3>
                 <figure>
                 <img class="image-small" src="images/STBport.png" alt="Characters from Shroom to Breathe">
@@ -183,7 +248,7 @@
             </ul>
             </article>
 
-            <article>
+            <article id="fish-flop">
                 <h3>Fish Flop</h3>
                 <figure>
                 <img src="images/FFport.png" alt="Characters from Fish Flop">
