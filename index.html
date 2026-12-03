@@ -1,109 +1,135 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
+  <head>
+    <meta charset="UTF-8" />
     <script>
-    /* Prevent a flash of the incorrect color theme.
-    * Reference:
-    * https://css-tricks.com/flash-of-inaccurate-color-theme-fart/
-    */
-    document.documentElement.classList.add("js");
+      /* Prevent a flash of the incorrect color theme.
+       * Reference:
+       * https://css-tricks.com/flash-of-inaccurate-color-theme-fart/
+       */
+      document.documentElement.classList.add("js");
 
-    try {
+      try {
         const savedTheme = localStorage.getItem("portfolio-theme");
 
         if (savedTheme === "dark") {
-            document.documentElement.dataset.theme = "dark";
+          document.documentElement.dataset.theme = "dark";
         }
-    } catch (error) {
+      } catch (error) {
         // Default to light mode if localStorage is unavailable.
-    }
-</script>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Portfolio of Kevin Koch, a game designer at MSU.">
-    <meta name="author" content="Kevin Koch">
-    <link rel="stylesheet" href="style.css">
+      }
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Portfolio of Kevin Koch, a game designer at MSU."
+    />
+    <meta name="author" content="Kevin Koch" />
+    <link rel="stylesheet" href="style.css" />
     <title>Kevin Koch</title>
-</head>
-<body>
+  </head>
+  <body>
     <header>
-        <a href="index.html" aria-label="Kevin Koch home">
-            <img src="images/clustresymbol.png" alt="">
-        </a>
-        
-        <nav id="menu" class="wayfinder" aria-label="Main navigation">
-            <ul>
-                <li><a href="index.html" aria-current="page">About</a></li>
-                <li><a href="projects.html">Projects</a></li>
-                <li><a href="resume.html">Resume</a></li>
-            </ul>
-        </nav>
+      <a href="index.html" aria-label="Kevin Koch home">
+        <img src="images/clustresymbol.png" alt="" />
+      </a>
 
-        <button
-            id="theme-toggle"
-            class="theme-toggle"
-            type="button"
-            aria-label="Switch to dark mode"
-            aria-pressed="false">
-            <span class="theme-icon" aria-hidden="true">☾</span>
-        </button>
+      <nav id="menu" class="wayfinder" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html" aria-current="page">About</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="resume.html">Resume</a></li>
+        </ul>
+      </nav>
+
+      <button
+        id="theme-toggle"
+        class="theme-toggle"
+        type="button"
+        aria-label="Switch to dark mode"
+        aria-pressed="false"
+      >
+        <span class="theme-icon" aria-hidden="true">☾</span>
+      </button>
     </header>
     <main>
-        
-        <section id="intro">
-            <div class="hero-content">
-                <h1>Kevin is a game designer, developer, and pixel artist studying Game Design and Spanish at Michigan State University.</h1>
-                <p>Welcome to my portfolio! Explore my projects and see what I'm currently creating.</p>
-            </div>
-
-            <div class="hero-character">
-                <img
-                    id="hero-sprite"
-                    src="images/decorations/hero-character-static.png"
-                    alt="Original pixel art robot character"
-                    width="420"
-                    height="500">
-
-                <button id="hero-animation-toggle" type="button" hidden>
-                    Pause Animation
-                </button>
-            </div>
-        </section>
-
-        <section id="about">
-            <div class="pixel-flower flower-top-right" aria-hidden="true"></div>
-            <div class="pixel-flower flower-bottom-left" aria-hidden="true"></div>
-
-            <h2>About</h2>
-            <p>My interest in game development comes from wanting to create experiences that are fun, memorable, and especially meaningful to players. I have worked on projects individually and as part of multidisciplinary teams, taking on roles in 2D and 3D design, UI/UX design, production, leadership, and development.</p>
-            <p>I am very fond of pixel art and am always actively working to improve my own pixel style for the games I design.</p>
-            <p>I currently lead Clustre Studios, an independent game studio with 10+ members, where we are working on releasing several games by December.</p>
-            <p>One day, I hope to be recognized for my art style in games and make fun and unique experiences that encourage the next generation of designers!</p>
-        </section>
-        
-    </main>
-    
-    <footer class="site-footer">
-        <div class="footer-content">
-            <div class="footer-contact">
-                <h2>Contact</h2>
-                <p>
-                    <a href="mailto:kochkev2@msu.edu">Email Me</a>
-                    <span aria-hidden="true"> | </span>
-                    <a href="https://github.com/kochkev2">GitHub</a>
-                </p>
-            </div>
-
-            <p class="copyright">
-                &copy; 2026 Kevin Koch. All rights reserved.
-            </p>
+      <section id="intro">
+        <div class="hero-content">
+          <h1>
+            Kevin is a game designer, developer, and pixel artist studying Game
+            Design and Spanish at Michigan State University.
+          </h1>
+          <p>
+            Welcome to my portfolio! Explore my projects and see what I'm
+            currently creating.
+          </p>
         </div>
+
+        <div class="hero-character">
+          <img
+            id="hero-sprite"
+            src="images/decorations/hero-character-static.png"
+            alt="Original pixel art robot character"
+            width="420"
+            height="500"
+          />
+
+          <button id="hero-animation-toggle" type="button" hidden>
+            Pause Animation
+          </button>
+        </div>
+      </section>
+
+      <section id="about">
+        <div class="pixel-flower flower-top-right" aria-hidden="true"></div>
+        <div class="pixel-flower flower-bottom-left" aria-hidden="true"></div>
+
+        <h2>About</h2>
+        <p>
+          My interest in game development comes from wanting to create
+          experiences that are fun, memorable, and especially meaningful to
+          players. I have worked on projects individually and as part of
+          multidisciplinary teams, taking on roles in 2D and 3D design, UI/UX
+          design, production, leadership, and development.
+        </p>
+        <p>
+          I am very fond of pixel art and am always actively working to improve
+          my own pixel style for the games I design.
+        </p>
+        <p>
+          I currently lead Clustre Studios, an independent game studio with 10+
+          members, where we are working on releasing several games by December.
+        </p>
+        <p>
+          One day, I hope to be recognized for my art style in games and make
+          fun and unique experiences that encourage the next generation of
+          designers!
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-content">
+        <div class="footer-contact">
+          <h2>Contact</h2>
+          <p>
+            <a href="mailto:kochkev2@msu.edu">Email Me</a>
+            <span aria-hidden="true"> | </span>
+            <a href="https://github.com/kochkev2">GitHub</a>
+          </p>
+        </div>
+
+        <p class="copyright">&copy; 2026 Kevin Koch. All rights reserved.</p>
+      </div>
     </footer>
 
-        <!-- Third-party JavaScript library: ScrollReveal -->
-        <script src="https://unpkg.com/scrollreveal@4.0.9/dist/scrollreveal.min.js" defer></script>
+    <!-- Third-party JavaScript library: ScrollReveal -->
+    <script
+      src="https://unpkg.com/scrollreveal@4.0.9/dist/scrollreveal.min.js"
+      defer
+    ></script>
 
-        <!-- Local JavaScript -->
-        <script src="script.js" defer></script>
-</body>
+    <!-- Local JavaScript -->
+    <script src="script.js" defer></script>
+  </body>
 </html>

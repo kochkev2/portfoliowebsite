@@ -1,5 +1,3 @@
-
-
 /* ===== LIGHT / DARK THEME TOGGLE ===== */
 /* AI PROMPT: How can I use JavaScript localStorage to remember
  * a user's light or dark theme preference across multiple HTML
@@ -14,9 +12,9 @@ const page = document.documentElement;
 let savedTheme = null;
 
 try {
-    savedTheme = localStorage.getItem("portfolio-theme");
+  savedTheme = localStorage.getItem("portfolio-theme");
 } catch (error) {
-    // Continue without saved preferences if storage is unavailable.
+  // Continue without saved preferences if storage is unavailable.
 }
 
 // Apply the saved theme, or default to light mode.
@@ -24,89 +22,83 @@ page.dataset.theme = savedTheme === "dark" ? "dark" : "light";
 
 // Update the button's icon and accessibility information.
 function updateThemeButton() {
-    if (!themeToggle || !themeIcon) {
-        return;
-    }
+  if (!themeToggle || !themeIcon) {
+    return;
+  }
 
-    const isDark = page.dataset.theme === "dark";
+  const isDark = page.dataset.theme === "dark";
 
-    themeIcon.textContent = isDark ? "☀" : "☾";
+  themeIcon.textContent = isDark ? "☀" : "☾";
 
-    themeToggle.setAttribute(
-        "aria-label",
-        isDark ? "Switch to light mode" : "Switch to dark mode"
-    );
+  themeToggle.setAttribute(
+    "aria-label",
+    isDark ? "Switch to light mode" : "Switch to dark mode",
+  );
 
-    themeToggle.setAttribute(
-        "aria-pressed",
-        String(isDark)
-    );
+  themeToggle.setAttribute("aria-pressed", String(isDark));
 }
 
 // Enable the theme toggle.
 if (themeToggle && themeIcon) {
-    updateThemeButton();
+  updateThemeButton();
 
-    themeToggle.addEventListener("click", function () {
-        const isDark = page.dataset.theme === "dark";
+  themeToggle.addEventListener("click", function () {
+    const isDark = page.dataset.theme === "dark";
 
-        const newTheme = isDark ? "light" : "dark";
+    const newTheme = isDark ? "light" : "dark";
 
-        // Change the page's theme.
-        page.dataset.theme = newTheme;
+    // Change the page's theme.
+    page.dataset.theme = newTheme;
 
-        // Remember the visitor's selection.
-        try {
-            localStorage.setItem("portfolio-theme", newTheme);
-        } catch (error) {
-            // The toggle still works if storage is unavailable.
-        }
-
-        // Update the icon and accessibility label.
-        updateThemeButton();
-    });
-
-    /* ===== SCROLLREVEAL ANIMATIONS ===== */
-    /* AI PROMPT: How can I integrate the ScrollReveal JavaScript
-     * library into my portfolio as users
-    * scroll, while having reduced-motion preferences
-    */
-
-    const prefersReducedMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-    ).matches;
-
-    if (
-        typeof ScrollReveal !== "undefined" &&
-        !prefersReducedMotion
-    ) {
-        const sr = ScrollReveal({
-            distance: "30px",
-            duration: 800,
-            easing: "ease-out",
-            opacity: 0,
-            reset: false,
-            viewFactor: 0.1
-        });
-
-        sr.reveal(".hero-content", { origin: "left" });
-        sr.reveal(".hero-character", {
-            origin: "right",
-            delay: 150
-        });
-        sr.reveal("#about", { origin: "bottom", delay: 100 });
-        sr.reveal(".garden-preview", { origin: "bottom" });
-        sr.reveal("#projects article", {
-            origin: "bottom",
-            interval: 120
-        });
-        sr.reveal(".resume-panel", { origin: "bottom" });
-        sr.reveal(".footer-content", {
-            origin: "bottom",
-            distance: "15px",
-            duration: 600
-        });
+    // Remember the visitor's selection.
+    try {
+      localStorage.setItem("portfolio-theme", newTheme);
+    } catch (error) {
+      // The toggle still works if storage is unavailable.
     }
+
+    // Update the icon and accessibility label.
+    updateThemeButton();
+  });
+}
+
+/* ===== SCROLLREVEAL ANIMATIONS ===== */
+/* AI PROMPT: How can I integrate the ScrollReveal JavaScript
+ * library into my portfolio as users
+ * scroll, while having reduced-motion preferences
+ */
+
+const prefersReducedMotion = window.matchMedia(
+  "(prefers-reduced-motion: reduce)",
+).matches;
+
+if (typeof ScrollReveal !== "undefined" && !prefersReducedMotion) {
+  const sr = ScrollReveal({
+    distance: "30px",
+    duration: 800,
+    easing: "ease-out",
+    opacity: 0,
+    reset: false,
+    viewFactor: 0.1,
+  });
+
+  sr.reveal(".hero-content", { origin: "left" });
+  sr.reveal(".hero-character", {
+    origin: "right",
+    delay: 150,
+  });
+  sr.reveal("#about", { origin: "bottom", delay: 100 });
+  sr.reveal(".garden-preview", { origin: "bottom" });
+  sr.reveal("#projects article", {
+    origin: "bottom",
+    interval: 120,
+  });
+  sr.reveal(".resume-panel", { origin: "bottom" });
+  sr.reveal(".footer-content", {
+    origin: "bottom",
+    distance: "15px",
+    duration: 600,
+  });
 }
 
 /* ===== INTERACTIVE PROJECT GARDEN ===== */
@@ -121,157 +113,140 @@ if (themeToggle && themeIcon) {
 const projectGarden = document.querySelector("#project-garden");
 
 if (projectGarden) {
+  const gardenPlants = projectGarden.querySelectorAll(".garden-plant");
+  const gardenCounter = document.querySelector("#garden-counter");
+  const gardenProgress = document.querySelector("#garden-progress");
+  const gardenReset = document.querySelector("#garden-reset");
 
-    const gardenPlants = projectGarden.querySelectorAll(".garden-plant");
-    const gardenCounter = document.querySelector("#garden-counter");
-    const gardenProgress = document.querySelector("#garden-progress");
-    const gardenReset = document.querySelector("#garden-reset");
+  const discoveryTitle = document.querySelector("#discovery-title");
+  const discoveryDescription = document.querySelector("#discovery-description");
+  const discoveryLink = document.querySelector("#discovery-link");
 
-    const discoveryTitle = document.querySelector("#discovery-title");
-    const discoveryDescription = document.querySelector("#discovery-description");
-    const discoveryLink = document.querySelector("#discovery-link");
+  const gardenProjects = {
+    "tinted-isle": {
+      name: "Tinted Isle",
+      description: "A strategic gardening simulator.",
+      sprout: "images/garden/ti-sprout.png",
+      flower: "images/garden/ti-flower.png",
+    },
 
-    
-    const gardenProjects = {
-        "tinted-isle": {
-            name: "Tinted Isle",
-            description: "A strategic gardening simulator.",
-            sprout: "images/garden/ti-sprout.png",
-            flower: "images/garden/ti-flower.png"
-        },
+    "hive-blinds": {
+      name: "HiveBlinds",
+      description: "A strategic trick-taking card game.",
+      sprout: "images/garden/hb-sprout.png",
+      flower: "images/garden/hb-flower.png",
+    },
 
-        "hive-blinds": {
-            name: "HiveBlinds",
-            description: "A strategic trick-taking card game.",
-            sprout: "images/garden/hb-sprout.png",
-            flower: "images/garden/hb-flower.png"
-        },
+    "shroom-to-breathe": {
+      name: "Shroom to Breathe",
+      description: "A productivity and wellness game.",
+      sprout: "images/garden/stb-sprout.png",
+      flower: "images/garden/stb-flower.png",
+    },
 
-        "shroom-to-breathe": {
-            name: "Shroom to Breathe",
-            description: "A productivity and wellness game.",
-            sprout: "images/garden/stb-sprout.png",
-            flower: "images/garden/stb-flower.png"
-        },
+    conswaption: {
+      name: "ConSwaption",
+      description: "A magical memory-based card game.",
+      sprout: "images/garden/cs-sprout.png",
+      flower: "images/garden/cs-flower.png",
+    },
 
-        "conswaption": {
-            name: "ConSwaption",
-            description: "A magical memory-based card game.",
-            sprout: "images/garden/cs-sprout.png",
-            flower: "images/garden/cs-flower.png"
-        },
+    "fish-flop": {
+      name: "Fish Flop",
+      description: "A 2.5D puzzle platformer.",
+      sprout: "images/garden/ff-sprout.png",
+      flower: "images/garden/ff-flower.png",
+    },
 
-        "fish-flop": {
-            name: "Fish Flop",
-            description: "A 2.5D puzzle platformer.",
-            sprout: "images/garden/ff-sprout.png",
-            flower: "images/garden/ff-flower.png"
-        },
+    "feathered-peril": {
+      name: "Feathered Peril",
+      description: "More project information coming soon.",
+      sprout: "images/garden/fp-sprout.png",
+      flower: "images/garden/fp-flower.png",
+    },
 
-        "feathered-peril": {
-            name: "Feathered Peril",
-            description: "More project information coming soon.",
-            sprout: "images/garden/fp-sprout.png",
-            flower: "images/garden/fp-flower.png"
-        },
+    "dillo-bowling": {
+      name: "'Dillo Bowling",
+      description: "More project information coming soon.",
+      sprout: "images/garden/db-sprout.png",
+      flower: "images/garden/db-flower.png",
+    },
+  };
 
-        "dillo-bowling": {
-            name: "'Dillo Bowling",
-            description: "More project information coming soon.",
-            sprout: "images/garden/db-sprout.png",
-            flower: "images/garden/db-flower.png"
-        }
-    };
+  const discoveredProjects = new Set();
 
-    const discoveredProjects = new Set();
+  function updateGardenProgress() {
+    const discovered = discoveredProjects.size;
+    const total = gardenPlants.length;
 
-    function updateGardenProgress() {
-        const discovered = discoveredProjects.size;
-        const total = gardenPlants.length;
+    gardenCounter.textContent = `${discovered} of ${total} projects discovered`;
 
-        gardenCounter.textContent =
-            `${discovered} of ${total} projects discovered`;
+    gardenProgress.max = total;
+    gardenProgress.value = discovered;
+  }
 
-        gardenProgress.max = total;
-        gardenProgress.value = discovered;
-    }
+  gardenPlants.forEach(function (plant) {
+    plant.addEventListener("click", function () {
+      const projectId = plant.dataset.project;
+      const project = gardenProjects[projectId];
 
-    gardenPlants.forEach(function (plant) {
+      if (!project) {
+        return;
+      }
 
-        plant.addEventListener("click", function () {
+      // Record the discovered project.
+      discoveredProjects.add(projectId);
 
-            const projectId = plant.dataset.project;
-            const project = gardenProjects[projectId];
+      // Grow the plant.
+      plant.classList.add("is-watered");
 
-            if (!project) {
-                return;
-            }
+      plant.querySelector(".plant-sprite").src = project.flower;
 
-            // Record the discovered project.
-            discoveredProjects.add(projectId);
+      plant.querySelector(".plant-label").textContent = project.name;
 
-            // Grow the plant.
-            plant.classList.add("is-watered");
+      plant.setAttribute("aria-label", `Show ${project.name}`);
 
-            plant.querySelector(".plant-sprite").src =
-                project.flower;
+      // Display the project information.
+      discoveryTitle.textContent = project.name;
+      discoveryDescription.textContent = project.description;
 
-            plant.querySelector(".plant-label").textContent =
-                project.name;
+      discoveryLink.href = `#${projectId}`;
+      discoveryLink.hidden = false;
 
-            plant.setAttribute(
-                "aria-label",
-                `Show ${project.name}`
-            );
+      updateGardenProgress();
+    });
+  });
 
-            // Display the project information.
-            discoveryTitle.textContent = project.name;
-            discoveryDescription.textContent = project.description;
+  // Restore every plant to its original state.
+  gardenReset.addEventListener("click", function () {
+    discoveredProjects.clear();
 
-            discoveryLink.href = `#${projectId}`;
-            discoveryLink.hidden = false;
+    gardenPlants.forEach(function (plant, index) {
+      plant.classList.remove("is-watered");
 
-            updateGardenProgress();
-        });
+      const projectId = plant.dataset.project;
+      const project = gardenProjects[projectId];
+
+      plant.querySelector(".plant-sprite").src = project.sprout;
+
+      plant.querySelector(".plant-label").textContent = `Plant ${index + 1}`;
+
+      plant.setAttribute("aria-label", `Water plant ${index + 1}`);
     });
 
-    // Restore every plant to its original state.
-    gardenReset.addEventListener("click", function () {
+    discoveryTitle.textContent = "Choose a plant!";
 
-        discoveredProjects.clear();
+    discoveryDescription.textContent =
+      "Each flower represents one of my projects.";
 
-        gardenPlants.forEach(function (plant, index) {
-
-            plant.classList.remove("is-watered");
-
-            const projectId = plant.dataset.project;
-            const project = gardenProjects[projectId];
-
-            plant.querySelector(".plant-sprite").src =
-                project.sprout;
-
-            plant.querySelector(".plant-label").textContent =
-                `Plant ${index + 1}`;
-
-            plant.setAttribute(
-                "aria-label",
-                `Water plant ${index + 1}`
-            );
-        });
-
-        discoveryTitle.textContent = "Choose a plant!";
-
-        discoveryDescription.textContent =
-            "Each flower represents one of my projects.";
-
-        discoveryLink.hidden = true;
-
-        updateGardenProgress();
-    });
+    discoveryLink.hidden = true;
 
     updateGardenProgress();
+  });
 
-    projectGarden.hidden = false;
+  updateGardenProgress();
+
+  projectGarden.hidden = false;
 }
 
 /* ===== HERO CHARACTER ANIMATION ===== */
@@ -280,39 +255,34 @@ const heroSprite = document.querySelector("#hero-sprite");
 const animationToggle = document.querySelector("#hero-animation-toggle");
 
 if (heroSprite && animationToggle) {
+  const animatedSprite = "images/decorations/hero-character.gif";
 
-    const animatedSprite =
-        "images/decorations/hero-character.gif";
+  const staticSprite = "images/decorations/hero-character-static.png";
 
-    const staticSprite =
-        "images/decorations/hero-character-static.png";
+  const motionPreference = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  );
 
-    const motionPreference = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-    );
+  let isPlaying = !motionPreference.matches;
 
-    let isPlaying = !motionPreference.matches;
+  function updateHeroAnimation() {
+    heroSprite.src = isPlaying ? animatedSprite : staticSprite;
 
-    function updateHeroAnimation() {
-        heroSprite.src = isPlaying
-            ? animatedSprite
-            : staticSprite;
+    animationToggle.textContent = isPlaying
+      ? "Pause Animation"
+      : "Play Animation";
+  }
 
-        animationToggle.textContent = isPlaying
-            ? "Pause Animation"
-            : "Play Animation";
-    }
-
-    animationToggle.addEventListener("click", function () {
-        isPlaying = !isPlaying;
-        updateHeroAnimation();
-    });
-
-    motionPreference.addEventListener("change", function (event) {
-        isPlaying = !event.matches;
-        updateHeroAnimation();
-    });
-
+  animationToggle.addEventListener("click", function () {
+    isPlaying = !isPlaying;
     updateHeroAnimation();
-    animationToggle.hidden = false;
+  });
+
+  motionPreference.addEventListener("change", function (event) {
+    isPlaying = !event.matches;
+    updateHeroAnimation();
+  });
+
+  updateHeroAnimation();
+  animationToggle.hidden = false;
 }

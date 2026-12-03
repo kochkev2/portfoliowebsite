@@ -30,6 +30,7 @@ The portfolio currently showcases five projects:
 ## Responsive Design
 
 This portfolio uses a mobile-first approach
+
 - **Mobile (below 600px):** Single-column project layout with the logo and navigation stacked vertically.
 - **Tablet (600px and above):** Two-column project layout with adjusted spacing and image sizes.
 - **Desktop (900px and above):** Tinted Isle spans both columns as the featured project, and the header displays the logo and navigation horizontally.
