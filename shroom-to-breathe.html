@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <script>
+      document.documentElement.classList.add("js");
+
+      try {
+        const savedTheme = localStorage.getItem("portfolio-theme");
+
+        if (savedTheme === "dark") {
+          document.documentElement.dataset.theme = "dark";
+        }
+      } catch (error) {
+        // Default to light mode if localStorage is unavailable.
+      }
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Game design and pixel art projects by Kevin Koch."
+    />
+    <meta name="author" content="Kevin Koch" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Shroom to Breathe | Kevin Koch</title>
+    <meta name="description" content="Shroom to Breathe project case study by Kevin Koch.">
+  </head>
+  <body>
+    <header>
+      <a href="index.html" aria-label="Kevin Koch home">
+        <img src="images/clustresymbol.png" alt="" />
+      </a>
+
+      <nav id="menu" class="wayfinder" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">About</a></li>
+          <li><a href="projects.html" aria-current="location">Projects</a></li>
+          <li><a href="resume.html">Resume</a></li>
+        </ul>
+      </nav>
+
+      <button
+        id="theme-toggle"
+        class="theme-toggle"
+        type="button"
+        aria-label="Switch to dark mode"
+        aria-pressed="false"
+      >
+        <span class="theme-icon" aria-hidden="true">☾</span>
+      </button>
+    </header>
+
+    <main id="project-case-study">
+
+        <a class="back-to-projects" href="projects.html#shroom-to-breathe">
+            &larr; Back to Projects
+        </a>
+
+        <!-- PROJECT INTRODUCTION -->
+        <section class="case-study-intro">
+            <h1>Shroom to Breathe</h1>
+
+            <p class="project-subtitle">
+                [Genre and platform]
+            </p>
+
+            <figure class="case-study-hero">
+                <img src="images/STBport.png"
+                    alt="Shroom to Breathe project artwork">
+                <figcaption>
+                    [Image caption]
+                </figcaption>
+            </figure>
+
+            <dl class="case-study-meta">
+                <div>
+                    <dt>My Role</dt>
+                    <dd>[Role]</dd>
+                </div>
+
+                <div>
+                    <dt>Team Size</dt>
+                    <dd>[Team size]</dd>
+                </div>
+
+                <div>
+                    <dt>Tools</dt>
+                    <dd>[Tools used]</dd>
+                </div>
+
+                <div>
+                    <dt>Timeline</dt>
+                    <dd>[Development timeline]</dd>
+                </div>
+            </dl>
+        </section>
+
+        <!-- PROJECT OVERVIEW -->
+        <section class="case-study-section">
+            <h2>Project Overview</h2>
+            <p>[Project overview]</p>
+        </section>
+
+        <!-- INDIVIDUAL CONTRIBUTIONS -->
+        <section class="case-study-section">
+            <h2>My Contributions</h2>
+            <p>[Individual contributions]</p>
+        </section>
+
+        <!-- DESIGN PROCESS -->
+        <section class="case-study-section">
+            <h2>Design Process</h2>
+            <p>[Design process]</p>
+
+            <!-- Add supporting process figures here later. -->
+        </section>
+
+        <!-- CHALLENGES AND ITERATION -->
+        <section class="case-study-section">
+            <h2>Challenges and Iteration</h2>
+            <p>[Challenges and iteration]</p>
+
+            <!-- Add supporting iteration figures here later. -->
+        </section>
+
+        <!-- OUTCOME AND REFLECTION -->
+        <section class="case-study-section">
+            <h2>Outcome and Reflection</h2>
+            <p>[Outcome and reflection]</p>
+        </section>
+
+        <!-- PROJECT NAVIGATION -->
+        <nav class="case-study-navigation"
+            aria-label="Project navigation">
+
+            <a href="hive-blinds.html">
+                &larr; HiveBlinds
+            </a>
+
+            <a href="projects.html">All Projects</a>
+
+        </nav>
+
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-content">
+        <div class="footer-contact">
+          <h2>Contact</h2>
+          <p>
+            <a href="mailto:kochkev2@msu.edu">Email Me</a>
+            <span aria-hidden="true"> | </span>
+            <a href="https://github.com/kochkev2">GitHub</a>
+          </p>
+        </div>
+
+        <p class="copyright">&copy; 2026 Kevin Koch. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <!-- Third-party JavaScript library: ScrollReveal -->
+    <script
+      src="https://unpkg.com/scrollreveal@4.0.9/dist/scrollreveal.min.js"
+      defer
+    ></script>
+
+    <!-- Local JavaScript -->
+    <script src="script.js" defer></script>
+  </body>
+</html>
