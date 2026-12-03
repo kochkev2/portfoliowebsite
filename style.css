@@ -1442,7 +1442,7 @@ nav a[aria-current="location"] {
   height: auto;
   aspect-ratio: 16 / 9;
   object-fit: contain;
-  background-color: var(--primary-bg);
+  background-color: transparent;
   border-radius: 15px;
 }
 
