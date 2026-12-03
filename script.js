@@ -349,15 +349,15 @@ projectCarousels.forEach((carousel) => {
       }
     });
 
-    const artworkName = cards[currentIndex]
+    const imageName = slides[currentIndex]
       .querySelector("figcaption")
       ?.textContent.trim();
 
-    counter.textContent = `${currentIndex + 1} / ${cards.length}`;
+    counter.textContent = `${currentIndex + 1} / ${slides.length}`;
 
     counter.setAttribute(
       "aria-label",
-      `${artworkName || "Artwork"}, ${currentIndex + 1} of ${cards.length}`,
+      `${imageName || "Image"}, ${currentIndex + 1} of ${slides.length}`,
     );
   }
 
@@ -516,7 +516,16 @@ spriteDecks.forEach((deck) => {
       card.tabIndex = isActive ? 0 : -1;
     });
 
+    const artworkName = cards[currentIndex]
+      .querySelector("figcaption")
+      ?.textContent.trim();
+
     counter.textContent = `${currentIndex + 1} / ${cards.length}`;
+
+    counter.setAttribute(
+      "aria-label",
+      `${artworkName || "Artwork"}, ${currentIndex + 1} of ${cards.length}`,
+    );
   }
 
   function selectCard(index) {

@@ -1742,3 +1742,18 @@ nav a[aria-current="location"] {
     transition: none;
   }
 }
+
+/* ===== SCROLLREVEAL FLASH PREVENTION ===== */
+/* AI-assisted prevention of unanimated content flashing. */
+
+@media (prefers-reduced-motion: no-preference) {
+  html.sr .hero-content,
+  html.sr .hero-character,
+  html.sr #about,
+  html.sr .garden-preview,
+  html.sr #projects article,
+  html.sr .resume-panel,
+  html.sr .footer-content {
+    visibility: hidden;
+  }
+}

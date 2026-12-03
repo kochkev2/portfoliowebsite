@@ -17,6 +17,20 @@
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="author" content="Kevin Koch" />
+
+    <!-- Third-party JavaScript library: ScrollReveal -->
+    <script src="https://unpkg.com/scrollreveal@4.0.9/dist/scrollreveal.min.js"></script>
+
+    <!-- Initialize ScrollReveal before the page renders -->
+    <script>
+      if (
+        typeof ScrollReveal !== "undefined" &&
+        !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ) {
+        ScrollReveal();
+      }
+    </script>
+
     <link rel="stylesheet" href="style.css" />
     <title>Shroom to Breathe | Kevin Koch</title>
     <meta
@@ -239,12 +253,6 @@
         <p class="copyright">&copy; 2026 Kevin Koch. All rights reserved.</p>
       </div>
     </footer>
-
-    <!-- Third-party JavaScript library: ScrollReveal -->
-    <script
-      src="https://unpkg.com/scrollreveal@4.0.9/dist/scrollreveal.min.js"
-      defer
-    ></script>
 
     <!-- Local JavaScript -->
     <script src="script.js" defer></script>
