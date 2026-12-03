@@ -286,3 +286,149 @@ if (heroSprite && animationToggle) {
   updateHeroAnimation();
   animationToggle.hidden = false;
 }
+
+/* ===== PROJECT IMAGE CAROUSELS ===== */
+
+const projectCarousels = document.querySelectorAll(".project-carousel");
+
+projectCarousels.forEach((carousel) => {
+  const slides = carousel.querySelectorAll(".carousel-slide");
+  const controls = carousel.querySelector(".carousel-controls");
+  const previousButton = carousel.querySelector(".carousel-prev");
+  const nextButton = carousel.querySelector(".carousel-next");
+  const counter = carousel.querySelector(".carousel-counter");
+  const indicators = carousel.querySelector(".carousel-indicators");
+
+  if (
+    slides.length < 2 ||
+    !controls ||
+    !previousButton ||
+    !nextButton ||
+    !counter ||
+    !indicators
+  ) {
+    return;
+  }
+
+  let currentIndex = 0;
+
+  // Create a navigation indicator for each slide.
+  const indicatorButtons = Array.from(slides, (slide, index) => {
+    const button = document.createElement("button");
+
+    button.type = "button";
+    button.className = "carousel-indicator";
+
+    button.setAttribute(
+      "aria-label",
+      `Show image ${index + 1} of ${slides.length}`,
+    );
+
+    button.addEventListener("click", () => {
+      showSlide(index);
+    });
+
+    indicators.appendChild(button);
+
+    return button;
+  });
+
+  // Display the selected slide and update navigation.
+  function showSlide(index) {
+    currentIndex = (index + slides.length) % slides.length;
+
+    slides.forEach((slide, i) => {
+      slide.hidden = i !== currentIndex;
+    });
+
+    indicatorButtons.forEach((button, i) => {
+      if (i === currentIndex) {
+        button.setAttribute("aria-current", "true");
+      } else {
+        button.removeAttribute("aria-current");
+      }
+    });
+
+    counter.textContent = `${currentIndex + 1} / ${slides.length}`;
+  }
+
+  // Previous and next image controls.
+  previousButton.addEventListener("click", () => {
+    showSlide(currentIndex - 1);
+  });
+
+  nextButton.addEventListener("click", () => {
+    showSlide(currentIndex + 1);
+  });
+
+  // Keyboard navigation within the carousel.
+  carousel.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      showSlide(currentIndex - 1);
+    }
+
+    if (event.key === "ArrowRight") {
+      event.preventDefault();
+      showSlide(currentIndex + 1);
+    }
+
+    if (event.key === "Home") {
+      event.preventDefault();
+      showSlide(0);
+    }
+
+    if (event.key === "End") {
+      event.preventDefault();
+      showSlide(slides.length - 1);
+    }
+  });
+
+  // Touchscreen swipe navigation.
+
+  const viewport = carousel.querySelector(".carousel-viewport");
+
+  let touchStartX = 0;
+  let touchStartY = 0;
+
+  viewport.addEventListener(
+    "touchstart",
+    (event) => {
+      touchStartX = event.changedTouches[0].clientX;
+      touchStartY = event.changedTouches[0].clientY;
+    },
+    { passive: true },
+  );
+
+  viewport.addEventListener(
+    "touchend",
+    (event) => {
+      const touchEndX = event.changedTouches[0].clientX;
+      const touchEndY = event.changedTouches[0].clientY;
+
+      const differenceX = touchEndX - touchStartX;
+      const differenceY = touchEndY - touchStartY;
+
+      // Ignore short gestures and vertical page scrolling.
+      if (
+        Math.abs(differenceX) < 50 ||
+        Math.abs(differenceX) <= Math.abs(differenceY)
+      ) {
+        return;
+      }
+
+      if (differenceX < 0) {
+        showSlide(currentIndex + 1);
+      } else {
+        showSlide(currentIndex - 1);
+      }
+    },
+    { passive: true },
+  );
+
+  // Initialise the carousel.
+  showSlide(0);
+
+  controls.hidden = false;
+  indicators.hidden = false;
+});
