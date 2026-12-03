@@ -131,35 +131,55 @@ if (projectGarden) {
     const discoveryDescription = document.querySelector("#discovery-description");
     const discoveryLink = document.querySelector("#discovery-link");
 
+    
     const gardenProjects = {
         "tinted-isle": {
             name: "Tinted Isle",
             description: "A strategic gardening simulator.",
-            flower: "🌷"
-        },
-
-        "conswaption": {
-            name: "ConSwaption",
-            description: "A magical memory-based card game.",
-            flower: "🪻"
+            sprout: "images/garden/ti-sprout.png",
+            flower: "images/garden/ti-flower.png"
         },
 
         "hive-blinds": {
-            name: "Hive Blinds",
+            name: "HiveBlinds",
             description: "A strategic trick-taking card game.",
-            flower: "🌻"
+            sprout: "images/garden/hb-sprout.png",
+            flower: "images/garden/hb-flower.png"
         },
 
         "shroom-to-breathe": {
             name: "Shroom to Breathe",
             description: "A productivity and wellness game.",
-            flower: "🍄"
+            sprout: "images/garden/stb-sprout.png",
+            flower: "images/garden/stb-flower.png"
+        },
+
+        "conswaption": {
+            name: "ConSwaption",
+            description: "A magical memory-based card game.",
+            sprout: "images/garden/cs-sprout.png",
+            flower: "images/garden/cs-flower.png"
         },
 
         "fish-flop": {
             name: "Fish Flop",
             description: "A 2.5D puzzle platformer.",
-            flower: "🌼"
+            sprout: "images/garden/ff-sprout.png",
+            flower: "images/garden/ff-flower.png"
+        },
+
+        "feathered-peril": {
+            name: "Feathered Peril",
+            description: "More project information coming soon.",
+            sprout: "images/garden/fp-sprout.png",
+            flower: "images/garden/fp-flower.png"
+        },
+
+        "dillo-bowling": {
+            name: "'Dillo Bowling",
+            description: "More project information coming soon.",
+            sprout: "images/garden/db-sprout.png",
+            flower: "images/garden/db-flower.png"
         }
     };
 
@@ -193,7 +213,7 @@ if (projectGarden) {
             // Grow the plant.
             plant.classList.add("is-watered");
 
-            plant.querySelector(".plant-sprite").textContent =
+            plant.querySelector(".plant-sprite").src =
                 project.flower;
 
             plant.querySelector(".plant-label").textContent =
@@ -224,7 +244,11 @@ if (projectGarden) {
 
             plant.classList.remove("is-watered");
 
-            plant.querySelector(".plant-sprite").textContent = "🌱";
+            const projectId = plant.dataset.project;
+            const project = gardenProjects[projectId];
+
+            plant.querySelector(".plant-sprite").src =
+                project.sprout;
 
             plant.querySelector(".plant-label").textContent =
                 `Plant ${index + 1}`;

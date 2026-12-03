@@ -806,7 +806,7 @@ columns at desktop screen widths of 900px and above. */
 
     @media (min-width: 900px) {
         .garden-plants {
-            grid-template-columns: repeat(5, minmax(0, 1fr));
+            grid-template-columns: repeat(7, minmax(0, 1fr));
         }
 
         .garden-plant {
@@ -814,7 +814,12 @@ columns at desktop screen widths of 900px and above. */
         }
 
         .plant-sprite {
-            font-size: 4rem;
+            display: block;
+            width: 96px;
+            height: 96px;
+            max-width: 100%;
+            object-fit: contain;
+            image-rendering: pixelated;
         }
     }
 

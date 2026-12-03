@@ -56,48 +56,63 @@
                     Water the plants to discover my projects!
                 </p>
 
+                
                 <div class="garden-plants">
 
                     <button class="garden-plant" type="button"
                         data-project="tinted-isle"
                         aria-label="Water plant 1">
-                        <span class="plant-sprite" aria-hidden="true">🌱</span>
+                        <img class="plant-sprite" src="images/garden/ti-sprout.png" alt="" width="16" height="16">
                         <span class="plant-label">Plant 1</span>
                     </button>
 
                     <button class="garden-plant" type="button"
-                        data-project="conswaption"
+                        data-project="hive-blinds"
                         aria-label="Water plant 2">
-                        <span class="plant-sprite" aria-hidden="true">🌱</span>
+                        <img class="plant-sprite" src="images/garden/hb-sprout.png" alt="" width="16" height="16">
                         <span class="plant-label">Plant 2</span>
                     </button>
 
                     <button class="garden-plant" type="button"
-                        data-project="hive-blinds"
+                        data-project="shroom-to-breathe"
                         aria-label="Water plant 3">
-                        <span class="plant-sprite" aria-hidden="true">🌱</span>
+                        <img class="plant-sprite" src="images/garden/stb-sprout.png" alt="" width="16" height="16">
                         <span class="plant-label">Plant 3</span>
                     </button>
 
                     <button class="garden-plant" type="button"
-                        data-project="shroom-to-breathe"
+                        data-project="conswaption"
                         aria-label="Water plant 4">
-                        <span class="plant-sprite" aria-hidden="true">🌱</span>
+                        <img class="plant-sprite" src="images/garden/cs-sprout.png" alt="" width="16" height="16">
                         <span class="plant-label">Plant 4</span>
                     </button>
 
                     <button class="garden-plant" type="button"
                         data-project="fish-flop"
                         aria-label="Water plant 5">
-                        <span class="plant-sprite" aria-hidden="true">🌱</span>
+                        <img class="plant-sprite" src="images/garden/ff-sprout.png" alt="" width="16" height="16">
                         <span class="plant-label">Plant 5</span>
+                    </button>
+
+                    <button class="garden-plant" type="button"
+                        data-project="feathered-peril"
+                        aria-label="Water plant 6">
+                        <img class="plant-sprite" src="images/garden/fp-sprout.png" alt="" width="16" height="16">
+                        <span class="plant-label">Plant 6</span>
+                    </button>
+
+                    <button class="garden-plant" type="button"
+                        data-project="dillo-bowling"
+                        aria-label="Water plant 7">
+                        <img class="plant-sprite" src="images/garden/db-sprout.png" alt="" width="16" height="16">
+                        <span class="plant-label">Plant 7</span>
                     </button>
 
                 </div>
 
                 <div class="garden-controls">
                     <p id="garden-counter" role="status">
-                        0 of 5 projects discovered
+                        0 of 7 projects discovered
                     </p>
 
                     <button id="garden-reset" type="button">
@@ -106,7 +121,7 @@
                 </div>
 
                 <progress id="garden-progress"
-                    value="0" max="5"
+                    value="0" max="7"
                     aria-label="Projects discovered">
                 </progress>
 
@@ -132,7 +147,7 @@
         </section>
 
         <section id="projects">
-            <h2>Projects</h2>
+            <h2>Featured Projects</h2>
 
              <article id="tinted-isle">
                 <h3>Tinted Isle</h3>
@@ -141,139 +156,149 @@
                 <figcaption>A background scene from Tinted Isle.</figcaption>
                 </figure>
                 <p>Tinted Isle is a strategic point-and-click gardening simulator about
-            discovering and growing unique plants on an island. Players grow plants
-            of different colors, trade with a diverse cast of visiting merchants,
-            expand their island, and discover increasingly rare plants.
-            </p>
-            <details>
-            <summary>Behind the Design</summary>
-            <p>
-            One of the biggest challenges in designing Tinted Isle has been
-            maintaining a spreadsheet containing more than 280 unique plant
-            combinations and their effects.
-            </p>
-            </details>
-            <p>
-            I create all of the game's artwork and am one of its two main designers
-            on a six-person team. Tinted Isle is planned for release
-            in <time datetime="2026-12">December 2026</time>.
-            </p>
-            <h4>Project Details</h4>
-            <ul>
-            <li>Role: Artist and Game Designer</li>
-            <li>Team: 6 people</li>
-            <li>Tools: Unity, C#, Google Spreadsheets, Aseprite, Pixquare</li>
-            </ul>
-            </article>
-
-            <article id="conswaption">
-                <h3>ConSwaption</h3>
-                <figure>
-                <img src="images/CSport.png" alt="Logo of ConSwaption">
-                <figcaption>A logo of ConSwaption.</figcaption>
-                </figure>
+                discovering and growing unique plants on an island. Players grow plants
+                of different colors, trade with a diverse cast of visiting merchants,
+                expand their island, and discover increasingly rare plants.
+                </p>
+                <details>
+                <summary>Behind the Design</summary>
                 <p>
-            ConSwaption is a physical memory card game where players match ingredients
-            to craft strategic potions and defeat rival wizards. It combines the
-            familiarity of a matching game with additional strategy through deciding
-            which potions to create and how to use them against opponents.
-            </p>
-            <p>
-            As part of a nine-person team, I created all of the game's artwork and
-            contributed to its design and playtesting. We developed the game through
-            paper prototyping before producing a finished physical version. ConSwaption
-            was also shown at the 2026 MSU CAS Spring Games Showcase and is currently
-            being ordered through The Game Crafter.
-            </p>
-            <h4>Project Details</h4>
-            <ul>
-            <li>Role: Artist, Game Designer, and Playtester</li>
-            <li>Team: 9 people</li>
-            <li>Tools: Aseprite, Pixquare, paper prototyping, The Game Crafter</li>
-            </ul>
-            </article>
-
-            <article id="hive-blinds">
-                <h3>Hive Blinds</h3>
-                <figure>
-                <img class="image-large" src="images/HBport.png" alt="Cards from Hive Blinds">
-                <figcaption>Cards from Hive Blinds.</figcaption>
-                </figure>
+                One of the biggest challenges in designing Tinted Isle has been
+                maintaining a spreadsheet containing more than 280 unique plant
+                combinations and their effects.
+                </p>
+                </details>
                 <p>
-            Hive Blinds is a strategic trick-taking card game about using political
-            prowess to influence four hivemind races fighting for control of a planet.
-            Players compete to manipulate the conflict and position themselves to
-            come out on top.
-            </p>
-            <p>
-            This is a two-person project where I create all of the artwork and share
-            the design and playtesting responsibilities. We designed Hive Blinds so
-            that the complete game can be played at home using a standard 52-card
-            deck. The physical game is complete, with the goal of developing a digital
-            version this year.
-            </p>
-            <h4>Project Details</h4>
-            <ul>
-            <li>Role: Artist, Game Designer, and Playtester</li>
-            <li>Team: 2 people</li>
-            <li>Tools: Aseprite, Pixquare, Tabletop Simulator</li>
-            </ul>
-            </article>
+                I create all of the game's artwork and am one of its two main designers
+                on a six-person team. Tinted Isle is planned for release
+                in <time datetime="2026-12">December 2026</time>.
+                </p>
+                <h4>Project Details</h4>
+                <ul>
+                <li>Role: Artist and Game Designer</li>
+                <li>Team: 6 people</li>
+                <li>Tools: Unity, C#, Google Spreadsheets, Aseprite, Pixquare</li>
+                </ul>
+                </article>
 
-            <article id="shroom-to-breathe">
-                <h3>Shroom to Breathe</h3>
-                <figure>
-                <img class="image-small" src="images/STBport.png" alt="Characters from Shroom to Breathe">
-                <figcaption>Characters from Shroom to Breathe.</figcaption>
-                </figure>
+                <article id="hive-blinds">
+                    <h3>HiveBlinds</h3>
+                    <figure>
+                    <img class="image-large" src="images/HBport.png" alt="Cards from Hive Blinds">
+                    <figcaption>Cards from Hive Blinds.</figcaption>
+                    </figure>
+                    <p>
+                HiveBlinds is a strategic trick-taking card game about using political
+                prowess to influence four hivemind races fighting for control of a planet.
+                Players compete to manipulate the conflict and position themselves to
+                come out on top.
+                </p>
                 <p>
-            Shroom to Breathe is a time-management collectathon and mental wellness
-            app that rewards players for getting work done. Players set timers while
-            they work and collect little mushroom creatures along the way. They can
-            breed, organize, and discover new shrooms while using the app to stay
-            productive.
-            </p>
-            <p>
-            I am one of two developers on the project and am responsible for the
-            artwork as well as the design of the game's systems and user interface.
-            My work covers essentially every part of the experience outside of
-            programming and sound. Shroom to Breathe is planned for release on the
-            App Store this winter.
-            </p>
-            <h4>Project Details</h4>
-            <ul>
-            <li>Role: Artist, Game Designer, and UI/UX Designer</li>
-            <li>Team: 2 people</li>
-            <li>Tools: Unity, C#, Aseprite, Pixquare</li>
-            </ul>
-            </article>
+                This is a two-person project where I create all of the artwork and share
+                the design and playtesting responsibilities. We designed Hive Blinds so
+                that the complete game can be played at home using a standard 52-card
+                deck. The physical game is complete, with the goal of developing a digital
+                version this year.
+                </p>
+                <h4>Project Details</h4>
+                <ul>
+                <li>Role: Artist, Game Designer, and Playtester</li>
+                <li>Team: 2 people</li>
+                <li>Tools: Aseprite, Pixquare, Tabletop Simulator</li>
+                </ul>
+                </article>
 
-            <article id="fish-flop">
-                <h3>Fish Flop</h3>
-                <figure>
-                <img src="images/FFport.png" alt="Characters from Fish Flop">
-                <figcaption>Characters from Fish Flop.</figcaption>
-                </figure>
+                <article id="shroom-to-breathe">
+                    <h3>Shroom to Breathe</h3>
+                    <figure>
+                    <img class="image-small" src="images/STBport.png" alt="Characters from Shroom to Breathe">
+                    <figcaption>Characters from Shroom to Breathe.</figcaption>
+                    </figure>
+                    <p>
+                Shroom to Breathe is a time-management collectathon and mental wellness
+                app that rewards players for getting work done. Players set timers while
+                they work and collect little mushroom creatures along the way. They can
+                breed, organize, and discover new shrooms while using the app to stay
+                productive.
+                </p>
                 <p>
-            Fish Flop is a 2.5D pixel-art puzzle platformer where two miniature divers
-            navigate a series of fish tanks. Players rotate around each tank to change
-            the perspective of the level and flip aquarium decorations to solve
-            puzzles, open new paths, and progress to the next tank.
-            </p>
-            <p>
-            On our seven-person team, I created all of the 2D artwork and helped
-            prototype and design about half of the game's levels. The project combines
-            my pixel art with a 3D environment, making the interaction between its 2D
-            and 3D elements an important part of both the visual design and gameplay.
-            A 15-level demo is currently available on itch.io.
-            </p>
-            <h4>Project Details</h4>
-            <ul>
-            <li>Role: 2D Artist and Level Designer</li>
-            <li>Team: 7 people</li>
-            <li>Tools: Unity, Blender, Aseprite, Pixquare</li>
-            </ul>
-            </article>
+                I am one of two developers on the project and am responsible for the
+                artwork as well as the design of the game's systems and user interface.
+                My work covers essentially every part of the experience outside of
+                programming and sound. Shroom to Breathe is planned for release on the
+                App Store this winter.
+                </p>
+                <h4>Project Details</h4>
+                <ul>
+                <li>Role: Artist, Game Designer, and UI/UX Designer</li>
+                <li>Team: 2 people</li>
+                <li>Tools: Unity, C#, Aseprite, Pixquare</li>
+                </ul>
+                </article>
+            <h2>Additional Projects</h2>  
+                <article id="conswaption">
+                    <h3>ConSwaption</h3>
+                    <figure>
+                    <img src="images/CSport.png" alt="Logo of ConSwaption">
+                    <figcaption>A logo of ConSwaption.</figcaption>
+                    </figure>
+                    <p>
+                ConSwaption is a physical memory card game where players match ingredients
+                to craft strategic potions and defeat rival wizards. It combines the
+                familiarity of a matching game with additional strategy through deciding
+                which potions to create and how to use them against opponents.
+                </p>
+                <p>
+                As part of a nine-person team, I created all of the game's artwork and
+                contributed to its design and playtesting. We developed the game through
+                paper prototyping before producing a finished physical version. ConSwaption
+                was also shown at the 2026 MSU CAS Spring Games Showcase and is currently
+                being ordered through The Game Crafter.
+                </p>
+                <h4>Project Details</h4>
+                <ul>
+                <li>Role: Artist, Game Designer, and Playtester</li>
+                <li>Team: 9 people</li>
+                <li>Tools: Aseprite, Pixquare, paper prototyping, The Game Crafter</li>
+                </ul>
+                </article>
+
+                <article id="fish-flop">
+                    <h3>Fish Flop</h3>
+                    <figure>
+                    <img src="images/FFport.png" alt="Characters from Fish Flop">
+                    <figcaption>Characters from Fish Flop.</figcaption>
+                    </figure>
+                    <p>
+                Fish Flop is a 2.5D pixel-art puzzle platformer where two miniature divers
+                navigate a series of fish tanks. Players rotate around each tank to change
+                the perspective of the level and flip aquarium decorations to solve
+                puzzles, open new paths, and progress to the next tank.
+                </p>
+                <p>
+                On our seven-person team, I created all of the 2D artwork and helped
+                prototype and design about half of the game's levels. The project combines
+                my pixel art with a 3D environment, making the interaction between its 2D
+                and 3D elements an important part of both the visual design and gameplay.
+                A 15-level demo is currently available on itch.io.
+                </p>
+                <h4>Project Details</h4>
+                <ul>
+                <li>Role: 2D Artist and Level Designer</li>
+                <li>Team: 7 people</li>
+                <li>Tools: Unity, Blender, Aseprite, Pixquare</li>
+                </ul>
+                </article>
+
+                <article id="feathered-peril">
+                    <h3>Feathered Peril</h3>
+                    <!-- Project content to be added. -->
+                </article>
+
+                <article id="dillo-bowling">
+                    <h3>'Dillo Bowling</h3>
+                    <!-- Project content to be added. -->
+                </article>
 
         </section>
     </main>
