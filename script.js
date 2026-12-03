@@ -349,7 +349,16 @@ projectCarousels.forEach((carousel) => {
       }
     });
 
-    counter.textContent = `${currentIndex + 1} / ${slides.length}`;
+    const artworkName = cards[currentIndex]
+      .querySelector("figcaption")
+      ?.textContent.trim();
+
+    counter.textContent = `${currentIndex + 1} / ${cards.length}`;
+
+    counter.setAttribute(
+      "aria-label",
+      `${artworkName || "Artwork"}, ${currentIndex + 1} of ${cards.length}`,
+    );
   }
 
   // Previous and next image controls.
@@ -431,4 +440,192 @@ projectCarousels.forEach((carousel) => {
 
   controls.hidden = false;
   indicators.hidden = false;
+});
+
+/* ===== INTERACTIVE ARTWORK CARD DECK ===== */
+
+const spriteDecks = document.querySelectorAll(".sprite-deck");
+
+spriteDecks.forEach((deck) => {
+  const stage = deck.querySelector(".deck-stage");
+  const cards = Array.from(deck.querySelectorAll(".deck-card"));
+  const controls = deck.querySelector(".deck-controls");
+  const previousButton = deck.querySelector(".deck-prev");
+  const nextButton = deck.querySelector(".deck-next");
+  const counter = deck.querySelector(".deck-counter");
+  const instructions = deck.querySelector(".deck-instructions");
+
+  if (
+    cards.length < 2 ||
+    !stage ||
+    !controls ||
+    !previousButton ||
+    !nextButton ||
+    !counter ||
+    !instructions
+  ) {
+    return;
+  }
+
+  let currentIndex = 0;
+
+  deck.classList.add("is-enhanced");
+
+  function updateDeck() {
+    const stageWidth = stage.clientWidth;
+    const cardWidth = cards[currentIndex].offsetWidth;
+
+    const visibleRange = stageWidth < 400 ? 1 : stageWidth < 650 ? 2 : 3;
+
+    const spread = Math.min(
+      cardWidth * 0.55,
+      Math.max(0, (stageWidth - cardWidth - 32) / (visibleRange * 2)),
+    );
+
+    cards.forEach((card, index) => {
+      let offset = index - currentIndex;
+
+      // Calculate the shortest distance around the deck.
+      if (offset > cards.length / 2) {
+        offset -= cards.length;
+      }
+
+      if (offset < -cards.length / 2) {
+        offset += cards.length;
+      }
+
+      const distance = Math.abs(offset);
+      const isActive = index === currentIndex;
+
+      card.hidden = distance > visibleRange;
+
+      card.style.setProperty("--card-x", `${offset * spread}px`);
+
+      card.style.setProperty("--card-y", `${Math.pow(distance, 1.5) * 10}px`);
+
+      card.style.setProperty("--card-rotation", `${offset * 12}deg`);
+
+      card.style.setProperty(
+        "--card-scale",
+        Math.max(0.65, 1 - distance * 0.1),
+      );
+
+      card.style.setProperty("--card-layer", cards.length - distance);
+
+      card.classList.toggle("is-active", isActive);
+      card.tabIndex = isActive ? 0 : -1;
+    });
+
+    counter.textContent = `${currentIndex + 1} / ${cards.length}`;
+  }
+
+  function selectCard(index) {
+    currentIndex = (index + cards.length) % cards.length;
+    cards[currentIndex].hidden = false;
+    updateDeck();
+  }
+
+  // Previous and next navigation.
+  previousButton.addEventListener("click", () => {
+    selectCard(currentIndex - 1);
+  });
+
+  nextButton.addEventListener("click", () => {
+    selectCard(currentIndex + 1);
+  });
+
+  // Select individual cards.
+  cards.forEach((card, index) => {
+    card.addEventListener("click", () => {
+      selectCard(index);
+    });
+  });
+
+  // Keyboard navigation.
+  deck.addEventListener("keydown", (event) => {
+    let targetIndex;
+
+    switch (event.key) {
+      case "ArrowLeft":
+        targetIndex = currentIndex - 1;
+        break;
+
+      case "ArrowRight":
+        targetIndex = currentIndex + 1;
+        break;
+
+      case "Home":
+        targetIndex = 0;
+        break;
+
+      case "End":
+        targetIndex = cards.length - 1;
+        break;
+
+      default:
+        return;
+    }
+
+    event.preventDefault();
+
+    const cardHadFocus = cards.includes(document.activeElement);
+
+    selectCard(targetIndex);
+
+    if (cardHadFocus) {
+      cards[currentIndex].focus({ preventScroll: true });
+    }
+  });
+
+  // Touchscreen swipe navigation.
+  let deckTouchStartX = 0;
+  let deckTouchStartY = 0;
+
+  stage.addEventListener(
+    "touchstart",
+    (event) => {
+      deckTouchStartX = event.changedTouches[0].clientX;
+      deckTouchStartY = event.changedTouches[0].clientY;
+    },
+    { passive: true },
+  );
+
+  stage.addEventListener(
+    "touchend",
+    (event) => {
+      const touchEndX = event.changedTouches[0].clientX;
+      const touchEndY = event.changedTouches[0].clientY;
+
+      const differenceX = touchEndX - deckTouchStartX;
+      const differenceY = touchEndY - deckTouchStartY;
+
+      // Ignore small movements and vertical scrolling.
+      if (
+        Math.abs(differenceX) < 50 ||
+        Math.abs(differenceX) <= Math.abs(differenceY)
+      ) {
+        return;
+      }
+
+      if (differenceX < 0) {
+        selectCard(currentIndex + 1);
+      } else {
+        selectCard(currentIndex - 1);
+      }
+    },
+    { passive: true },
+  );
+
+  // Recalculate positions when the gallery resizes.
+  const deckObserver = new ResizeObserver(() => {
+    updateDeck();
+  });
+
+  deckObserver.observe(stage);
+
+  // Initialize the deck.
+  updateDeck();
+
+  controls.hidden = false;
+  instructions.hidden = false;
 });
