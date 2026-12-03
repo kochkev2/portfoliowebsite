@@ -619,25 +619,21 @@ columns at desktop screen widths of 900px and above. */
         color: var(--primary-text);
     }
 
-    /* ===== AN ATTEMPT AT PIXEL DECORATIONS -ai assisted for building look of placeholders, NOT positioning, will have custom art in later iteration ===== */
+    /* ===== ORIGINAL NAVIGATION DECORATION ===== */
 
-    header::after,
-    .site-footer::before {
+    header::after {
         content: "";
         position: absolute;
+        top: 100%;
+        left: 20px;
+        width: 128px;
+        height: 64px;
+
+        background: url("images/decorations/pixel-scatter.png")
+            top left / contain no-repeat;
+
+        image-rendering: pixelated;
         pointer-events: none;
-
-        width: 12px;
-        height: 12px;
-
-        background-color: var(--dusty-rose);
-        box-shadow:
-            14px 0 var(--dusty-rose),
-            28px 8px var(--rosy-copper),
-            45px 0 var(--dusty-rose),
-            58px 15px var(--rosy-copper),
-            75px 5px var(--dusty-rose),
-            90px 20px var(--rosy-copper);
     }
 
     header::after {
@@ -646,8 +642,19 @@ columns at desktop screen widths of 900px and above. */
     }
 
     .site-footer::before {
-        top: -12px;
-        right: 110px;
+        content: "";
+        position: absolute;
+        bottom: 100%;
+        right: 20px;
+        width: 128px;
+        height: 64px;
+
+        background: url("images/decorations/pixel-scatter.png")
+            top right / contain no-repeat;
+
+        transform: scaleY(-1);
+        image-rendering: pixelated;
+        pointer-events: none;
     }
 
     #about,
@@ -655,29 +662,30 @@ columns at desktop screen widths of 900px and above. */
         position: relative;
     }
 
+    /* ===== ORIGINAL DECORATIVE FLOWERS ===== */
+
     .pixel-flower {
         position: absolute;
-        width: 12px;
-        height: 12px;
-        background-color: var(--rosy-copper);
-
-        box-shadow:
-            0 -12px var(--dusty-rose),
-            0 12px var(--dusty-rose),
-            -12px 0 var(--dusty-rose),
-            12px 0 var(--dusty-rose);
-
+        width: 64px;
+        height: 64px;
+        background: url("images/decorations/flower.png")
+            center / contain no-repeat;
+        image-rendering: pixelated;
         pointer-events: none;
     }
 
     .flower-top-right {
-        top: 30px;
-        right: 35px;
+        top: 0;
+        right: 0;
     }
 
     .flower-bottom-left {
-        bottom: 30px;
-        left: 35px;
+        bottom: 0;
+        left: 0;
+    }
+
+    .pixel-flower.flower-bottom-left {
+    background-image: url("images/decorations/flower-two.png");
     }
 
     /* ===== INTERACTIVE PROJECT GARDEN ===== */
