@@ -90,7 +90,7 @@ if (themeToggle && themeIcon) {
         });
 
         sr.reveal(".hero-content", { origin: "left" });
-        sr.reveal(".hero-character-placeholder", {
+        sr.reveal(".hero-character", {
             origin: "right",
             delay: 150
         });
@@ -248,4 +248,47 @@ if (projectGarden) {
     updateGardenProgress();
 
     projectGarden.hidden = false;
+}
+
+/* ===== HERO CHARACTER ANIMATION ===== */
+
+const heroSprite = document.querySelector("#hero-sprite");
+const animationToggle = document.querySelector("#hero-animation-toggle");
+
+if (heroSprite && animationToggle) {
+
+    const animatedSprite =
+        "images/decorations/hero-character.gif";
+
+    const staticSprite =
+        "images/decorations/hero-character-static.png";
+
+    const motionPreference = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    );
+
+    let isPlaying = !motionPreference.matches;
+
+    function updateHeroAnimation() {
+        heroSprite.src = isPlaying
+            ? animatedSprite
+            : staticSprite;
+
+        animationToggle.textContent = isPlaying
+            ? "Pause Animation"
+            : "Play Animation";
+    }
+
+    animationToggle.addEventListener("click", function () {
+        isPlaying = !isPlaying;
+        updateHeroAnimation();
+    });
+
+    motionPreference.addEventListener("change", function (event) {
+        isPlaying = !event.matches;
+        updateHeroAnimation();
+    });
+
+    updateHeroAnimation();
+    animationToggle.hidden = false;
 }
