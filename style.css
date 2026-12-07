@@ -129,11 +129,38 @@ nav a:focus-visible {
   border-radius: 25px;
 }
 
-#intro h1 {
-  max-width: 850px;
-  margin: 0;
+#intro .hero-name {
+  font-size: clamp(2.5rem, 7vw, 5.5rem);
+  font-weight: 700;
+  line-height: 1.1;
   text-align: left;
-  line-height: 1.5;
+  margin: 0;
+  color: var(--mauve-bark);
+}
+
+#intro .hero-title {
+  font-size: clamp(1.5rem, 4vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--pacific-cyan);
+  margin: 8px 0 24px;
+}
+
+#intro .hero-welcome {
+  font-size: 1.125rem;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.hero-welcome a {
+  color: var(--mauve-bark);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.hero-welcome a:hover {
+  color: var(--primary-text);
 }
 
 /* ===== ABOUT ===== */
@@ -152,6 +179,14 @@ nav a:focus-visible {
 #about h2 {
   color: var(--primary-text);
   margin-top: 0;
+}
+
+#about p {
+  line-height: 1.7;
+}
+
+#about p:last-child {
+  margin-bottom: 0;
 }
 
 /* ===== PROJECTS ===== */
@@ -373,10 +408,6 @@ columns at desktop screen widths of 900px and above. */
     padding: 65px 55px;
   }
 
-  #intro h1 {
-    font-size: 2.5rem;
-  }
-
   #projects img {
     max-height: 260px;
   }
@@ -412,11 +443,6 @@ columns at desktop screen widths of 900px and above. */
   #intro {
     padding: 80px 70px;
     margin-bottom: 55px;
-  }
-
-  #intro h1 {
-    font-size: 2.8rem;
-    max-width: 950px;
   }
 
   #about {
@@ -534,11 +560,8 @@ columns at desktop screen widths of 900px and above. */
 
 .hero-content {
   flex: 1;
-}
-
-.hero-content p {
-  font-size: 1.1rem;
-  line-height: 1.6;
+  min-width: 0;
+  width: 100%;
 }
 
 @media (min-width: 900px) {
@@ -677,15 +700,13 @@ header::after {
   left: 0;
 }
 
-@media (max-width: 899px) {
-  #about {
-    padding-bottom: 50px;
-  }
+#about .flower-bottom-left {
+  bottom: -8px;
+  left: -8px;
+}
 
-  #about .flower-bottom-left {
-    bottom: -8px;
-    left: -8px;
-  }
+#about {
+  padding-bottom: 50px;
 }
 
 .pixel-flower.flower-bottom-left {
@@ -1052,8 +1073,7 @@ header {
     gap: 10px;
   }
 
-  #intro h1 {
-    font-size: 1.6rem;
+  #intro .hero-name {
     overflow-wrap: break-word;
   }
 
