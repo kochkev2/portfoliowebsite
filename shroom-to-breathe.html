@@ -4,10 +4,8 @@
     <meta charset="UTF-8" />
     <script>
       document.documentElement.classList.add("js");
-
       try {
         const savedTheme = localStorage.getItem("portfolio-theme");
-
         if (savedTheme === "dark") {
           document.documentElement.dataset.theme = "dark";
         }
@@ -17,10 +15,8 @@
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="author" content="Kevin Koch" />
-
     <!-- Third-party JavaScript library: ScrollReveal -->
     <script src="https://unpkg.com/scrollreveal@4.0.9/dist/scrollreveal.min.js"></script>
-
     <!-- Initialize ScrollReveal before the page renders -->
     <script>
       if (
@@ -30,20 +26,15 @@
         ScrollReveal();
       }
     </script>
-
     <link rel="stylesheet" href="style.css" />
     <title>Shroom to Breathe | Kevin Koch</title>
-    <meta
-      name="description"
-      content="Shroom to Breathe project case study by Kevin Koch."
-    />
+    <meta name="description" content="Shroom to Breathe project case study by Kevin Koch." />
   </head>
   <body>
     <header>
       <a href="index.html" aria-label="Kevin Koch home">
         <img src="images/clustresymbol.png" alt="" />
       </a>
-
       <nav id="menu" class="wayfinder" aria-label="Main navigation">
         <ul>
           <li><a href="index.html">About</a></li>
@@ -51,56 +42,81 @@
           <li><a href="resume.html">Resume</a></li>
         </ul>
       </nav>
-
-      <button
-        id="theme-toggle"
-        class="theme-toggle"
-        type="button"
-        aria-label="Switch to dark mode"
-        aria-pressed="false"
-      >
+      <button id="theme-toggle" class="theme-toggle" type="button"
+        aria-label="Switch to dark mode" aria-pressed="false">
         <span class="theme-icon" aria-hidden="true">☾</span>
       </button>
     </header>
-
     <main id="project-case-study">
       <a class="back-to-projects" href="projects.html#shroom-to-breathe">
         &larr; Back to Projects
       </a>
-
       <!-- PROJECT INTRODUCTION -->
       <section class="case-study-intro">
         <h1>Shroom to Breathe</h1>
+        <p class="project-subtitle">Idle Collectathon &amp; Productivity App | iOS and Android</p>
 
-        <p class="project-subtitle">[Genre and platform]</p>
-
-        <figure class="case-study-hero">
-          <img
-            src="images/STBport.png"
-            alt="Shroom to Breathe project artwork"
-          />
-          <figcaption>[Image caption]</figcaption>
-        </figure>
+        <!-- ARTWORK GALLERY -->
+        <div class="artwork-gallery">
+          <div class="sprite-deck" role="group" aria-roledescription="carousel"
+            aria-label="Shroom to Breathe artwork gallery">
+            <div class="deck-stage">
+              <figure class="deck-card">
+                <img src="images/garden/ti-flower.png" alt="Temporary flower sprite" />
+                <figcaption>Sprite 1</figcaption>
+              </figure>
+              <figure class="deck-card">
+                <img src="images/garden/hb-flower.png" alt="Temporary flower sprite" />
+                <figcaption>Sprite 2</figcaption>
+              </figure>
+              <figure class="deck-card">
+                <img src="images/garden/stb-flower.png" alt="Temporary flower sprite" />
+                <figcaption>Sprite 3</figcaption>
+              </figure>
+              <figure class="deck-card">
+                <img src="images/garden/cs-flower.png" alt="Temporary flower sprite" />
+                <figcaption>Sprite 4</figcaption>
+              </figure>
+              <figure class="deck-card">
+                <img src="images/garden/ff-flower.png" alt="Temporary flower sprite" />
+                <figcaption>Sprite 5</figcaption>
+              </figure>
+              <figure class="deck-card">
+                <img src="images/garden/fp-flower.png" alt="Temporary flower sprite" />
+                <figcaption>Sprite 6</figcaption>
+              </figure>
+              <figure class="deck-card">
+                <img src="images/garden/db-flower.png" alt="Temporary flower sprite" />
+                <figcaption>Sprite 7</figcaption>
+              </figure>
+            </div>
+            <div class="deck-controls" hidden>
+              <button class="deck-prev" type="button" aria-label="Previous artwork">&#10094;</button>
+              <span class="deck-counter" role="status" aria-atomic="true">1 / 7</span>
+              <button class="deck-next" type="button" aria-label="Next artwork">&#10095;</button>
+            </div>
+            <p class="deck-instructions" hidden>
+              Select a card, use the navigation buttons or arrow keys, or swipe to browse.
+            </p>
+          </div>
+        </div>
 
         <dl class="case-study-meta">
           <div>
             <dt>My Role</dt>
-            <dd>[Role]</dd>
+            <dd>Game Designer, Lead Artist, UI/UX Designer</dd>
           </div>
-
           <div>
             <dt>Team Size</dt>
-            <dd>[Team size]</dd>
+            <dd>2 developers</dd>
           </div>
-
           <div>
             <dt>Tools</dt>
-            <dd>[Tools used]</dd>
+            <dd>Unity, Xcode, Aseprite, Pixquare, Figma, Google Docs</dd>
           </div>
-
           <div>
             <dt>Timeline</dt>
-            <dd>[Development timeline]</dd>
+            <dd>September 2026 – Present</dd>
           </div>
         </dl>
       </section>
@@ -108,137 +124,99 @@
       <!-- PROJECT OVERVIEW -->
       <section class="case-study-section">
         <h2>Project Overview</h2>
-        <p>[Project overview]</p>
+        <p>
+          Shroom to Breathe was my first experience developing a mobile app
+          from start to finish! I found that many existing productivity apps
+          either lacked meaningful gamification or relied on AI-generated
+          artwork. I wanted to take a crack at creating something that
+          addressed these shortcomings while also being an app I would
+          genuinely enjoy using myself.
+        </p>
       </section>
 
-      <!-- INDIVIDUAL CONTRIBUTIONS -->
+      <!-- REWARDING TIME AWAY -->
       <section class="case-study-section">
-        <h2>My Contributions</h2>
-        <p>[Individual contributions]</p>
+        <h2>Rewarding Time Away</h2>
+        <p>
+          One of our biggest design goals was to reward players for spending
+          time away from their phones rather than encouraging constant
+          interaction. Through timers, streaks, and increasingly rewarding
+          growth sessions, players can expand their collections without
+          feeling pressured by limited-time events or battle passes. They can
+          even lock their phones while their timers remain active!
+        </p>
+
+        <!-- TODO: Process Figure STB-01 — Timer and lock screen. Show an active
+             growth timer alongside the phone's lock screen. -->
       </section>
 
-      <section class="case-study-section artwork-gallery">
-        <h2>Artwork Gallery</h2>
-
-        <div
-          class="sprite-deck"
-          role="group"
-          aria-roledescription="carousel"
-          aria-label="Shroom to Breathe artwork gallery"
-        >
-          <div class="deck-stage">
-            <figure class="deck-card">
-              <img
-                src="images/garden/ti-flower.png"
-                alt="Temporary flower sprite"
-              />
-              <figcaption>Sprite 1</figcaption>
-            </figure>
-
-            <figure class="deck-card">
-              <img
-                src="images/garden/hb-flower.png"
-                alt="Temporary flower sprite"
-              />
-              <figcaption>Sprite 2</figcaption>
-            </figure>
-
-            <figure class="deck-card">
-              <img
-                src="images/garden/stb-flower.png"
-                alt="Temporary flower sprite"
-              />
-              <figcaption>Sprite 3</figcaption>
-            </figure>
-
-            <figure class="deck-card">
-              <img
-                src="images/garden/cs-flower.png"
-                alt="Temporary flower sprite"
-              />
-              <figcaption>Sprite 4</figcaption>
-            </figure>
-
-            <figure class="deck-card">
-              <img
-                src="images/garden/ff-flower.png"
-                alt="Temporary flower sprite"
-              />
-              <figcaption>Sprite 5</figcaption>
-            </figure>
-
-            <figure class="deck-card">
-              <img
-                src="images/garden/fp-flower.png"
-                alt="Temporary flower sprite"
-              />
-              <figcaption>Sprite 6</figcaption>
-            </figure>
-
-            <figure class="deck-card">
-              <img
-                src="images/garden/db-flower.png"
-                alt="Temporary flower sprite"
-              />
-              <figcaption>Sprite 7</figcaption>
-            </figure>
-          </div>
-
-          <div class="deck-controls" hidden>
-            <button
-              class="deck-prev"
-              type="button"
-              aria-label="Previous artwork"
-            >
-              &#10094;
-            </button>
-
-            <span class="deck-counter" role="status" aria-atomic="true">
-              1 / 7
-            </span>
-
-            <button class="deck-next" type="button" aria-label="Next artwork">
-              &#10095;
-            </button>
-          </div>
-
-          <p class="deck-instructions" hidden>
-            Select a card, use the navigation buttons or arrow keys, or swipe to
-            browse.
-          </p>
-        </div>
-      </section>
-
-      <!-- DESIGN PROCESS -->
+      <!-- DESIGNING A COLLECTATHON -->
       <section class="case-study-section">
-        <h2>Design Process</h2>
-        <p>[Design process]</p>
+        <h2>Designing a Collectathon</h2>
+        <p>
+          I designed the collection systems around a balance between
+          randomness and player agency. Inspired in part by Cow Evolution, our
+          merging system allows players to discover new colors and higher-tier
+          Shrümlings, while strategically organizing their Playgrounds
+          influences future growth probabilities. Individual Traits, careers,
+          behaviors, and friendships also give common Shrümlings their own
+          identities and reasons to be cherished.
+        </p>
 
-        <!-- Add supporting process figures here later. -->
+        <!-- TODO: Process Figure STB-02 — Merging progression. Diagram new colors
+             and higher tiers unlocked through merging. -->
+
+        <!-- TODO: Process Figure STB-03 — Playground probabilities. Show original
+             probability documentation alongside an organized Playground. -->
+
+        <!-- TODO: Process Figure STB-04 — Individual Shrümling Traits. Show names,
+             careers, Traits, and rarities. -->
       </section>
 
-      <!-- CHALLENGES AND ITERATION -->
+      <!-- CREATING A COZY EXPERIENCE -->
       <section class="case-study-section">
-        <h2>Challenges and Iteration</h2>
-        <p>[Challenges and iteration]</p>
+        <h2>Creating a Cozy Experience</h2>
+        <p>
+          From soft colors and rounded interfaces to silly mushroom creatures,
+          I wanted every aspect of the app to feel cozy and welcoming. I
+          designed 55 unique Shrümlings, establishing different artistic
+          themes for each tier while maintaining a cohesive pixel art style.
+          To avoid overwhelming players with deeper mechanics, I also designed
+          Tipsy, an optional character who offers helpful information beyond
+          the tutorial.
+        </p>
 
-        <!-- Add supporting iteration figures here later. -->
+        <!-- TODO: Process Figure STB-05 — Wireframes vs. current UI. Compare
+             original wireframes with corresponding app screenshots. -->
+
+        <!-- TODO: Process Figure STB-06 — Shrümling tier identities. Show real-
+             world mushroom inspirations, elemental motifs, and distinct
+             silhouettes. -->
+
+        <!-- TODO: Process Figure STB-07 — Tipsy the sign. Showcase his artwork and
+             optional mechanical guidance. -->
       </section>
 
-      <!-- OUTCOME AND REFLECTION -->
+      <!-- DEVELOPMENT AND REFLECTION -->
       <section class="case-study-section">
-        <h2>Outcome and Reflection</h2>
-        <p>[Outcome and reflection]</p>
+        <h2>Development and Reflection</h2>
+        <p>
+          Our initial playtesters have already expressed interest in
+          additional decorations and environments, which has been incredibly
+          exciting! I'm particularly proud of how consistently we've
+          maintained the game's cozy atmosphere across its artwork, interface,
+          music, and sound effects. With our release planned for early January
+          2027, I'm excited to continue expanding the world of Shroom to
+          Breathe based on player reception.
+        </p>
       </section>
 
       <!-- PROJECT NAVIGATION -->
       <nav class="case-study-navigation" aria-label="Project navigation">
         <a href="hive-blinds.html"> &larr; HiveBlinds </a>
-
         <a href="projects.html">All Projects</a>
       </nav>
     </main>
-
     <footer class="site-footer">
       <div class="footer-content">
         <div class="footer-contact">
@@ -249,11 +227,9 @@
             <a href="https://github.com/kochkev2">GitHub</a>
           </p>
         </div>
-
         <p class="copyright">&copy; 2026 Kevin Koch. All rights reserved.</p>
       </div>
     </footer>
-
     <!-- Local JavaScript -->
     <script src="script.js" defer></script>
   </body>
