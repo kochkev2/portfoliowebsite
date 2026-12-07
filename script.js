@@ -122,52 +122,59 @@ if (projectGarden) {
   const discoveryDescription = document.querySelector("#discovery-description");
   const discoveryLink = document.querySelector("#discovery-link");
 
-  const gardenProjects = {
+    const gardenProjects = {
     "tinted-isle": {
       name: "Tinted Isle",
-      description: "A strategic gardening simulator.",
+      description:
+        "Uncover the world of a pixel-art island by managing a spectrum of colorful crops!",
       sprout: "images/garden/ti-sprout.png",
       flower: "images/garden/ti-flower.png",
     },
 
     "hive-blinds": {
       name: "HiveBlinds",
-      description: "A strategic trick-taking card game.",
+      description:
+        "Shift the balance of power between four competing hiveminds in a battle for control of the galaxy!",
       sprout: "images/garden/hb-sprout.png",
       flower: "images/garden/hb-flower.png",
     },
 
     "shroom-to-breathe": {
       name: "Shroom to Breathe",
-      description: "A productivity and wellness game.",
+      description:
+        "Where Shrümlings help you take back your free time!",
       sprout: "images/garden/stb-sprout.png",
       flower: "images/garden/stb-flower.png",
     },
 
     conswaption: {
       name: "ConSwaption",
-      description: "A magical memory-based card game.",
+      description:
+        "Put your memory to the test, brew powerful potions, and outsmart your fellow wizards!",
       sprout: "images/garden/cs-sprout.png",
       flower: "images/garden/cs-flower.png",
     },
 
     "fish-flop": {
       name: "Fish Flop",
-      description: "A 2.5D puzzle platformer.",
+      description:
+        "Dive into a world of miniature aquariums where a change in perspective can make all the difference!",
       sprout: "images/garden/ff-sprout.png",
       flower: "images/garden/ff-flower.png",
     },
 
     "feathered-peril": {
       name: "Feathered Peril",
-      description: "More project information coming soon.",
+      description:
+        "Take flight through an immersive planetarium world and discover what it takes to survive migration!",
       sprout: "images/garden/fp-sprout.png",
       flower: "images/garden/fp-flower.png",
     },
 
     "dillo-bowling": {
       name: "'Dillo Bowling",
-      description: "More project information coming soon.",
+      description:
+        "Bowl armadillos into hordes of irradiated cacti and set up ridiculously satisfying chain reactions!",
       sprout: "images/garden/db-sprout.png",
       flower: "images/garden/db-flower.png",
     },
