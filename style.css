@@ -11,6 +11,12 @@
   --primary-bg: #fff9f7;
   --primary-text: #382e2b;
   --standard-gap: 24px;
+
+  /* Decorative artwork */
+  --flower-image: url("images/decorations/flower.png");
+  --flower-two-image: url("images/decorations/flower-two.png");
+  --pixel-scatter-image: url("images/decorations/pixel-scatter.png");
+  --pixel-edge-image: url("images/decorations/pixel-edge.png");
 }
 
 /* ===== DARK MODE ===== */
@@ -25,6 +31,12 @@
 
   --primary-bg: #181719;
   --primary-text: #f7f2f0;
+
+  /* Dark mode decorative artwork */
+  --flower-image: url("images/decorations/flower-dark.png");
+  --flower-two-image: url("images/decorations/flower-two-dark.png");
+  --pixel-scatter-image: url("images/decorations/pixel-scatter-dark.png");
+  --pixel-edge-image: url("images/decorations/pixel-edge-dark.png");
 }
 
 /* ===== TYPOGRAPHY ===== */
@@ -652,7 +664,7 @@ header::after {
   width: 128px;
   height: 64px;
 
-  background: url("images/decorations/pixel-scatter.png") top left / contain
+  background: var(--pixel-scatter-image) top left / contain
     no-repeat;
 
   image-rendering: pixelated;
@@ -667,7 +679,7 @@ header::after {
   width: 128px;
   height: 64px;
 
-  background: url("images/decorations/pixel-scatter.png") top right / contain
+  background: var(--pixel-scatter-image) top right / contain
     no-repeat;
 
   transform: scale(-1, -1);
@@ -686,7 +698,7 @@ header::after {
   position: absolute;
   width: 64px;
   height: 64px;
-  background: url("images/decorations/flower.png") center / contain no-repeat;
+  background: var(--flower-image) center / contain no-repeat;
   image-rendering: pixelated;
   pointer-events: none;
 }
@@ -711,7 +723,7 @@ header::after {
 }
 
 .pixel-flower.flower-bottom-left {
-  background-image: url("images/decorations/flower-two.png");
+  background-image: var(--flower-two-image);
 }
 
 /* ===== INTERACTIVE PROJECT GARDEN ===== */
@@ -884,7 +896,7 @@ body::after {
   bottom: 0;
   width: 128px;
 
-  background-image: url("images/decorations/pixel-edge.png");
+  background-image: var(--pixel-edge-image);
   background-size: 128px 256px;
   background-repeat: repeat-y;
 
@@ -1321,12 +1333,40 @@ nav a[aria-current="location"] {
 /* ===== CASE STUDY CONTENT ===== */
 
 .case-study-section {
+  position: relative;
   padding: 24px;
   margin-bottom: var(--standard-gap);
   background-color: var(--soft-cyan);
   border: 2px solid var(--pacific-cyan);
   border-radius: 25px;
   box-shadow: 0 4px 8px rgba(109, 81, 72, 0.15);
+}
+
+
+/* Alternating original case study flowers */
+.case-study-section::after {
+  content: "";
+  position: absolute;
+  width: 64px;
+  height: 64px;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+.case-study-section:nth-child(odd of .case-study-section)::after {
+  top: 0;
+  right: 0;
+  background: var(--flower-image) center / contain no-repeat;
+}
+
+.case-study-section:nth-child(even of .case-study-section)::after {
+  bottom: -8px;
+  left: -8px;
+  background: var(--flower-two-image) center / contain no-repeat;
+}
+
+.case-study-section:nth-child(even of .case-study-section) {
+  padding-bottom: 50px;
 }
 
 .case-study-section h2 {

@@ -40,15 +40,21 @@
   </head>
   <body>
     <header>
-      <a href="index.html" aria-label="Kevin Koch home">
-        <img src="images/clustresymbol.png" alt="" />
+      <a class="site-logo" href="index.html" aria-label="Kevin Koch home">
+        <picture>
+          <source
+            media="(prefers-reduced-motion: no-preference)"
+            srcset="images/clustresymbol.gif"
+          />
+          <img src="images/clustresymbol.png" alt="" />
+        </picture>
       </a>
 
       <nav id="menu" class="wayfinder" aria-label="Main navigation">
         <ul>
-          <li><a href="index.html">About</a></li>
           <li><a href="projects.html">Projects</a></li>
           <li><a href="resume.html" aria-current="page">Resume</a></li>
+          <li><a href="clustre-studio.html">Clustre Studio</a></li>
         </ul>
       </nav>
 
