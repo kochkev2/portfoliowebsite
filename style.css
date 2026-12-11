@@ -647,7 +647,8 @@ header::after {
   content: "";
   position: absolute;
   top: 100%;
-  left: 20px;
+  right: 20px;
+  transform: scaleX(-1);
   width: 128px;
   height: 64px;
 
@@ -662,14 +663,14 @@ header::after {
   content: "";
   position: absolute;
   bottom: 100%;
-  right: 20px;
+  left: 20px;
   width: 128px;
   height: 64px;
 
   background: url("images/decorations/pixel-scatter.png") top right / contain
     no-repeat;
 
-  transform: scaleY(-1);
+  transform: scale(-1, -1);
   image-rendering: pixelated;
   pointer-events: none;
 }
@@ -996,6 +997,14 @@ nav,
     background-color 0.25s ease,
     color 0.25s ease,
     transform 0.2s ease;
+}
+
+.theme-icon {
+  display: block;
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  image-rendering: pixelated;
 }
 
 .theme-toggle:hover {
@@ -1775,5 +1784,89 @@ nav a[aria-current="location"] {
   html.sr .resume-panel,
   html.sr .footer-content {
     visibility: hidden;
+  }
+}
+
+/* ===== COMPACT NAVIGATION AND ANIMATED LOGO ===== */
+
+header {
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 20px;
+  padding: 8px 24px;
+  min-height: 64px;
+  overflow: visible;
+}
+
+.site-logo {
+  position: relative;
+  display: block;
+  flex-shrink: 0;
+  width: 84px;
+  height: 44px;
+}
+
+.site-logo picture {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-25px, -70px) scale(1.25);
+  transform-origin: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 84px;
+  height: 112px;
+}
+
+header .site-logo img {
+  display: block;
+  width: 84px;
+  height: auto;
+  image-rendering: pixelated;
+}
+
+header nav {
+  flex: 1;
+}
+
+header nav ul {
+  gap: 24px;
+}
+
+@media (max-width: 600px) {
+  header {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 8px 16px;
+  }
+
+  header .site-logo {
+    width: 54px;
+    margin-right: auto;
+  }
+
+  .site-logo picture {
+    width: 54px;
+    height: 72px;
+  }
+
+  header .site-logo img {
+    width: 54px;
+  }
+
+  header nav {
+    flex-basis: 100%;
+    order: 3;
+  }
+
+  header nav ul {
+    gap: 16px;
+  }
+
+  header nav a {
+    font-size: 0.9rem;
   }
 }

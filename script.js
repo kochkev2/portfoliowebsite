@@ -28,7 +28,9 @@ function updateThemeButton() {
 
   const isDark = page.dataset.theme === "dark";
 
-  themeIcon.textContent = isDark ? "☀" : "☾";
+  themeIcon.src = isDark
+  ? "images/decorations/theme-sun.png"
+  : "images/decorations/theme-moon.png";
 
   themeToggle.setAttribute(
     "aria-label",

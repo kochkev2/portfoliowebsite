@@ -44,15 +44,26 @@
   </head>
   <body>
     <header>
-      <a href="index.html" aria-label="Kevin Koch home">
-        <img src="images/clustresymbol.png" alt="" />
+      <a
+        class="site-logo"
+        href="index.html"
+        aria-label="Kevin Koch home"
+        aria-current="page"
+      >
+        <picture>
+          <source
+            media="(prefers-reduced-motion: no-preference)"
+            srcset="images/clustresymbol.gif"
+          />
+          <img src="images/clustresymbol.png" alt="" />
+        </picture>
       </a>
 
       <nav id="menu" class="wayfinder" aria-label="Main navigation">
         <ul>
-          <li><a href="index.html" aria-current="page">About</a></li>
           <li><a href="projects.html">Projects</a></li>
           <li><a href="resume.html">Resume</a></li>
+          <li><a href="clustre-studio.html">Clustre Studio</a></li>
         </ul>
       </nav>
 
@@ -63,7 +74,13 @@
         aria-label="Switch to dark mode"
         aria-pressed="false"
       >
-        <span class="theme-icon" aria-hidden="true">☾</span>
+        <img
+          class="theme-icon"
+          src="images/decorations/theme-moon.png"
+          alt=""
+          width="16"
+          height="16"
+        />
       </button>
     </header>
     <main>
