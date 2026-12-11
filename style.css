@@ -1870,3 +1870,153 @@ header nav ul {
     font-size: 0.9rem;
   }
 }
+
+/* ===== CLUSTRE STUDIO PAGE ===== */
+
+#clustre-studio {
+  max-width: 1150px;
+  margin: 40px auto;
+}
+
+/* Studio introduction */
+
+.studio-intro {
+  padding: 35px 20px;
+  margin-bottom: 40px;
+  text-align: center;
+  background-color: var(--primary-bg);
+  border-radius: 25px;
+}
+
+.studio-emblem {
+  display: block;
+  width: 150px;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto 20px;
+  image-rendering: pixelated;
+}
+
+.studio-intro h1 {
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  line-height: 1.1;
+  margin: 0 0 12px;
+}
+
+.studio-intro .studio-tagline {
+  font-size: clamp(1.2rem, 3vw, 1.75rem);
+  font-weight: 700;
+  color: var(--pacific-cyan);
+  margin-bottom: 24px;
+}
+
+.studio-intro p {
+  max-width: 750px;
+  margin: 16px auto;
+  line-height: 1.7;
+}
+
+/* Studio games */
+
+.studio-games h2 {
+  color: var(--mauve-bark);
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.studio-game-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--standard-gap);
+}
+
+.studio-game {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  padding: 25px;
+  background-color: var(--soft-cyan);
+  border: 2px solid var(--pacific-cyan);
+  border-radius: 25px;
+  box-shadow: 0 4px 8px rgba(109, 81, 72, 0.15);
+}
+
+.studio-game h3 {
+  color: var(--mauve-bark);
+  margin-top: 0;
+}
+
+.studio-game img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  border-radius: 12px;
+  background-color: var(--primary-bg);
+}
+
+.studio-game p {
+  line-height: 1.7;
+}
+
+.studio-game-type {
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.studio-game .project-link {
+  margin-top: auto;
+}
+
+/* Upcoming studio website */
+
+.studio-coming-soon {
+  position: relative;
+  padding: 35px 40px;
+  margin: 40px auto;
+  text-align: center;
+  background-color: var(--soft-cyan);
+  border: 2px solid var(--pacific-cyan);
+  border-radius: 25px;
+}
+
+.studio-coming-soon h2 {
+  color: var(--mauve-bark);
+  margin-top: 0;
+}
+
+.studio-coming-soon p {
+  line-height: 1.7;
+  margin-bottom: 0;
+}
+
+/* Responsive studio layout */
+
+@media (min-width: 600px) {
+  .studio-game-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .studio-emblem {
+    width: 180px;
+  }
+
+  .studio-intro {
+    padding: 50px 35px;
+  }
+}
+
+@media (min-width: 900px) {
+  .studio-emblem {
+    width: 210px;
+  }
+
+  .studio-game {
+    padding: 35px;
+  }
+
+  .studio-intro {
+    padding: 60px 45px;
+  }
+}

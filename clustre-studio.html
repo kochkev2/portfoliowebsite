@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <script>
+      /* Prevent a flash of the incorrect color theme.
+       * Reference:
+       * https://css-tricks.com/flash-of-inaccurate-color-theme-fart/
+       */
+      document.documentElement.classList.add("js");
+      try {
+        const savedTheme = localStorage.getItem("portfolio-theme");
+        if (savedTheme === "dark") {
+          document.documentElement.dataset.theme = "dark";
+        }
+      } catch (error) {
+        // Default to light mode if localStorage is unavailable.
+      }
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Clustre Studio is an independent game development studio dedicated to creating colorful and meaningful games." />
+    <meta name="author" content="Kevin Koch" />
+    <!-- Third-party JavaScript library: ScrollReveal -->
+    <script src="https://unpkg.com/scrollreveal@4.0.9/dist/scrollreveal.min.js"></script>
+    <script>
+      if (
+        typeof ScrollReveal !== "undefined" &&
+        !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ) {
+        ScrollReveal();
+      }
+    </script>
+    <link rel="stylesheet" href="style.css" />
+    <title>Clustre Studio | Kevin Koch</title>
+  </head>
+  <body>
+    <header>
+      <a class="site-logo" href="index.html" aria-label="Kevin Koch home">
+        <picture>
+          <source media="(prefers-reduced-motion: no-preference)" srcset="images/clustresymbol.gif" />
+          <img src="images/clustresymbol.png" alt="" />
+        </picture>
+      </a>
+      <nav id="menu" class="wayfinder" aria-label="Main navigation">
+        <ul>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="resume.html">Resume</a></li>
+          <li><a href="clustre-studio.html" aria-current="page">Clustre Studio</a></li>
+        </ul>
+      </nav>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+        <img class="theme-icon" src="images/decorations/theme-moon.png" alt="" width="16" height="16" />
+      </button>
+    </header>
+    <main id="clustre-studio">
+      <section class="studio-intro">
+        <img class="studio-emblem" src="images/clustresymbol.png" alt="" />
+        <h1>Clustre Studio</h1>
+        <p class="studio-tagline">Colorful minds. Meaningful games.</p>
+        <p>A cluster is a collection of things brought together, while lustre represents shine and brilliance. Put the two together and you get Clustre: a collection of creative minds dedicated to making colorful and meaningful games!</p>
+        <p>We're an independent game development studio of over ten passionate developers, bringing together our unique talents and perspectives to create memorable experiences for players.</p>
+      </section>
+      <section class="studio-games" aria-labelledby="studio-games-title">
+        <h2 id="studio-games-title">Our Games</h2>
+        <div class="studio-game-grid">
+          <article class="studio-game">
+            <h3>Tinted Isle</h3>
+            <img src="images/projects/tinted-isle/screenshots/ti-cover.png" alt="Colorful crops growing in Tinted Isle's island garden" />
+            <p class="studio-game-type">Strategic Gardening Simulator | PC</p>
+            <p>Grow colorful crops, trade with a diverse cast of merchants, and expand your very own island garden!</p>
+            <a class="project-link" href="tinted-isle.html">View Tinted Isle</a>
+          </article>
+          <article class="studio-game">
+            <h3>Shroom to Breathe</h3>
+            <img src="images/projects/shroom-to-breathe/screenshots/stb-playground.png" alt="Shrümlings in a Shroom to Breathe Playground" />
+            <p class="studio-game-type">Idle Collectathon &amp; Productivity App | Mobile</p>
+            <p>Grow adorable little mushroom creatures called Shrümlings by spending time away from your phone!</p>
+            <a class="project-link" href="shroom-to-breathe.html">View Shroom to Breathe</a>
+          </article>
+        </div>
+      </section>
+      <section class="studio-coming-soon">
+        <div class="pixel-flower flower-top-right" aria-hidden="true"></div>
+        <div class="pixel-flower flower-bottom-left" aria-hidden="true"></div>
+        <h2>More to Come!</h2>
+        <p>Our official studio website is currently in development. Stay tuned!</p>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-content">
+        <div class="footer-contact">
+          <h2>Contact</h2>
+          <p>
+            <a href="mailto:kochkev2@msu.edu">Email Me</a>
+            <span aria-hidden="true"> | </span>
+            <a href="https://github.com/kochkev2">GitHub</a>
+          </p>
+        </div>
+        <p class="copyright">&copy; 2026 Kevin Koch. All rights reserved.</p>
+      </div>
+    </footer>
+    <!-- Local JavaScript -->
+    <script src="script.js" defer></script>
+  </body>
+</html>
