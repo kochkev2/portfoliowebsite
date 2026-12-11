@@ -29,8 +29,8 @@ function updateThemeButton() {
   const isDark = page.dataset.theme === "dark";
 
   themeIcon.src = isDark
-  ? "images/decorations/theme-sun.png"
-  : "images/decorations/theme-moon.png";
+    ? "images/decorations/theme-sun.png"
+    : "images/decorations/theme-moon.png";
 
   themeToggle.setAttribute(
     "aria-label",
@@ -74,8 +74,14 @@ const prefersReducedMotion = window.matchMedia(
   "(prefers-reduced-motion: reduce)",
 ).matches;
 
-if (typeof ScrollReveal !== "undefined" && !prefersReducedMotion) {
-  const sr = ScrollReveal({
+let sr = null;
+
+if (
+  typeof ScrollReveal !== "undefined" &&
+  !prefersReducedMotion &&
+  page.dataset.motion !== "paused"
+) {
+  sr = ScrollReveal({
     distance: "30px",
     duration: 800,
     easing: "ease-out",
@@ -124,7 +130,7 @@ if (projectGarden) {
   const discoveryDescription = document.querySelector("#discovery-description");
   const discoveryLink = document.querySelector("#discovery-link");
 
-    const gardenProjects = {
+  const gardenProjects = {
     "tinted-isle": {
       name: "Tinted Isle",
       description:
@@ -143,8 +149,7 @@ if (projectGarden) {
 
     "shroom-to-breathe": {
       name: "Shroom to Breathe",
-      description:
-        "Where Shrümlings help you take back your free time!",
+      description: "Where Shrümlings help you take back your free time!",
       sprout: "images/garden/stb-sprout.png",
       flower: "images/garden/stb-flower.png",
     },
@@ -256,44 +261,6 @@ if (projectGarden) {
   updateGardenProgress();
 
   projectGarden.hidden = false;
-}
-
-/* ===== HERO CHARACTER ANIMATION ===== */
-
-const heroSprite = document.querySelector("#hero-sprite");
-const animationToggle = document.querySelector("#hero-animation-toggle");
-
-if (heroSprite && animationToggle) {
-  const animatedSprite = "images/decorations/hero-character.gif";
-
-  const staticSprite = "images/decorations/hero-character-static.png";
-
-  const motionPreference = window.matchMedia(
-    "(prefers-reduced-motion: reduce)",
-  );
-
-  let isPlaying = !motionPreference.matches;
-
-  function updateHeroAnimation() {
-    heroSprite.src = isPlaying ? animatedSprite : staticSprite;
-
-    animationToggle.textContent = isPlaying
-      ? "Pause Animation"
-      : "Play Animation";
-  }
-
-  animationToggle.addEventListener("click", function () {
-    isPlaying = !isPlaying;
-    updateHeroAnimation();
-  });
-
-  motionPreference.addEventListener("change", function (event) {
-    isPlaying = !event.matches;
-    updateHeroAnimation();
-  });
-
-  updateHeroAnimation();
-  animationToggle.hidden = false;
 }
 
 /* ===== PROJECT IMAGE CAROUSELS ===== */
@@ -647,3 +614,133 @@ spriteDecks.forEach((deck) => {
   controls.hidden = false;
   instructions.hidden = false;
 });
+
+
+/* ===== UNIVERSAL WEBSITE CONTROLS ===== */
+// AI-assisted shared motion preference and accessible floating controls.
+
+const siteControls = document.querySelector(".site-controls");
+const backToTop = document.querySelector("#back-to-top");
+const motionToggle = document.querySelector("#motion-toggle");
+const systemMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+if (siteControls && backToTop && motionToggle) {
+  let explicitMotion = null;
+
+  try {
+    explicitMotion = localStorage.getItem("portfolio-motion");
+  } catch (error) {
+    // Storage is optional.
+  }
+
+  const animatedImages = Array.from(
+    document.querySelectorAll("img[data-animated-src]"),
+    (image) => ({
+      image,
+      still: image.getAttribute("src"),
+      animated: image.dataset.animatedSrc,
+    }),
+  );
+
+  // Update the icons to match the current theme and animation state.
+  function updateControlIcons() {
+    const suffix = page.dataset.theme === "dark" ? "-dark" : "";
+    const paused = page.dataset.motion === "paused";
+
+    backToTop.querySelector("img").src =
+      `images/decorations/back${suffix}.png`;
+
+    motionToggle.querySelector("img").src =
+      `images/decorations/${paused ? "play" : "pause"}${suffix}.png`;
+
+    const label = paused ? "Resume animations" : "Pause animations";
+
+    motionToggle.setAttribute("aria-label", label);
+    motionToggle.title = label;
+  }
+
+  // Apply the animation preference across the page.
+  function applyMotion(paused) {
+    page.dataset.motion = paused ? "paused" : "playing";
+
+    if (paused && sr) {
+      sr.destroy();
+      sr = null;
+    }
+
+    if (paused) {
+      page.classList.remove("sr");
+    }
+
+    animatedImages.forEach(({ image, still, animated }) => {
+      const next = paused ? still : animated;
+
+      if (image.getAttribute("src") !== next) {
+        image.src = next;
+      }
+    });
+
+    updateControlIcons();
+  }
+
+  // Pause or resume animations.
+  motionToggle.addEventListener("click", () => {
+    const paused = page.dataset.motion !== "paused";
+
+    explicitMotion = paused ? "paused" : "playing";
+
+    try {
+      localStorage.setItem("portfolio-motion", explicitMotion);
+    } catch (error) {
+      // Storage is optional.
+    }
+
+    applyMotion(paused);
+  });
+
+  // Respect changes to the system motion preference.
+  systemMotion.addEventListener("change", (event) => {
+    if (explicitMotion !== "paused" && explicitMotion !== "playing") {
+      applyMotion(event.matches);
+    }
+  });
+
+  // Update button sprites whenever the theme changes.
+  new MutationObserver(updateControlIcons).observe(page, {
+    attributes: true,
+    attributeFilter: ["data-theme"],
+  });
+
+  // Display Back to Top after scrolling down 300 pixels.
+  function updateBackToTop() {
+    backToTop.hidden =
+      window.scrollY <= 300 &&
+      document.activeElement !== backToTop;
+  }
+
+  window.addEventListener("scroll", updateBackToTop, {
+    passive: true,
+  });
+
+  backToTop.addEventListener("blur", updateBackToTop);
+
+  // Return to the top and restore keyboard focus.
+  backToTop.addEventListener("click", () => {
+    document.querySelector(".site-logo")?.focus({
+      preventScroll: true,
+    });
+
+    window.scrollTo({
+      top: 0,
+      behavior:
+        page.dataset.motion === "paused" || systemMotion.matches
+          ? "instant"
+          : "smooth",
+    });
+  });
+
+  // Initialize the universal controls.
+  applyMotion(page.dataset.motion === "paused");
+  updateBackToTop();
+  siteControls.hidden = false;
+}

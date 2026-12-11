@@ -551,22 +551,7 @@ columns at desktop screen widths of 900px and above. */
   image-rendering: pixelated;
 }
 
-#hero-animation-toggle {
-  margin-top: 12px;
-  padding: 6px 12px;
-  background: transparent;
-  color: var(--primary-text);
-  border: 1px solid var(--pacific-cyan);
-  border-radius: 8px;
-  font: inherit;
-  font-size: 0.8rem;
-  cursor: pointer;
-  min-height: 44px;
-}
 
-#hero-animation-toggle:hover {
-  background-color: var(--soft-cyan);
-}
 
 /* ===== UPDATED HERO LAYOUT ===== */
 
@@ -2059,4 +2044,20 @@ header nav ul {
   .studio-intro {
     padding: 60px 45px;
   }
+}
+/* ===== UNIVERSAL WEBSITE CONTROLS ===== */
+.site-controls { position: fixed; right: 24px; bottom: 24px; z-index: 1100; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.site-control { display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; padding: 6px; background-color: var(--soft-cyan); border: 2px solid var(--pacific-cyan); border-radius: 15px; box-shadow: 0 4px 8px rgba(36,22,19,.15); cursor: pointer; transition: background-color .25s ease, border-color .25s ease, transform .2s ease; }
+.site-control img { display: block; width: 32px; height: 32px; object-fit: contain; image-rendering: pixelated; }
+.site-controls[hidden], .site-control[hidden] { display: none; }
+@media (hover: hover) { .site-control:hover { background-color: var(--dusty-rose); border-color: var(--rosy-copper); transform: translateY(-3px); } }
+@media (max-width: 600px) { .site-controls { right: 12px; bottom: 12px; } }
+html[data-motion="paused"], html[data-motion="paused"] *, html[data-motion="paused"] *::before, html[data-motion="paused"] *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+html[data-motion="paused"] #projects article:hover, html[data-motion="paused"] .site-control:hover, html[data-motion="paused"] .theme-toggle:hover { transform: none; }
+@media (prefers-reduced-motion: reduce) { .site-control { transition: none; } .site-control:hover { transform: none; } }
+
+/* Align the static logo when animations are paused */
+html[data-motion="paused"] .site-logo img {
+  position: relative;
+  top: 14px;
 }

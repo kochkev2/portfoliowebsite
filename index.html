@@ -4,61 +4,43 @@
     <meta charset="UTF-8" />
     <script>
       /* Prevent a flash of the incorrect color theme.
-       * Reference:
-       * https://css-tricks.com/flash-of-inaccurate-color-theme-fart/
+       * Reference: https://css-tricks.com/flash-of-inaccurate-color-theme-fart/
        */
       document.documentElement.classList.add("js");
-
+      let motionPaused = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       try {
-        const savedTheme = localStorage.getItem("portfolio-theme");
-
-        if (savedTheme === "dark") {
+        if (localStorage.getItem("portfolio-theme") === "dark") {
           document.documentElement.dataset.theme = "dark";
         }
+        const savedMotion = localStorage.getItem("portfolio-motion");
+        if (savedMotion === "paused" || savedMotion === "playing") {
+          motionPaused = savedMotion === "paused";
+        }
       } catch (error) {
-        // Default to light mode if localStorage is unavailable.
+        // Use default preferences if storage is unavailable.
       }
+      document.documentElement.dataset.motion = motionPaused ? "paused" : "playing";
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Portfolio of Kevin Koch, a game designer at MSU."
-    />
+    <meta name="description" content="Portfolio of Kevin Koch, a game designer at MSU." />
     <meta name="author" content="Kevin Koch" />
-
     <!-- Third-party JavaScript library: ScrollReveal -->
     <script src="https://unpkg.com/scrollreveal@4.0.9/dist/scrollreveal.min.js"></script>
-
-    <!-- Initialize ScrollReveal before the page renders -->
     <script>
-      if (
-        typeof ScrollReveal !== "undefined" &&
-        !window.matchMedia("(prefers-reduced-motion: reduce)").matches
-      ) {
+      if (typeof ScrollReveal !== "undefined" && document.documentElement.dataset.motion !== "paused") {
         ScrollReveal();
       }
     </script>
-
     <link rel="stylesheet" href="style.css" />
     <title>Kevin Koch</title>
   </head>
   <body>
     <header>
-      <a
-        class="site-logo"
-        href="index.html"
-        aria-label="Kevin Koch home"
-        aria-current="page"
-      >
+      <a class="site-logo" href="index.html" aria-label="Kevin Koch home" aria-current="page">
         <picture>
-          <source
-            media="(prefers-reduced-motion: no-preference)"
-            srcset="images/clustresymbol.gif"
-          />
-          <img src="images/clustresymbol.png" alt="" />
+          <img src="images/clustresymbol.png" data-animated-src="images/clustresymbol.gif" alt="" />
         </picture>
       </a>
-
       <nav id="menu" class="wayfinder" aria-label="Main navigation">
         <ul>
           <li><a href="projects.html">Projects</a></li>
@@ -66,21 +48,8 @@
           <li><a href="clustre-studio.html">Clustre Studio</a></li>
         </ul>
       </nav>
-
-      <button
-        id="theme-toggle"
-        class="theme-toggle"
-        type="button"
-        aria-label="Switch to dark mode"
-        aria-pressed="false"
-      >
-        <img
-          class="theme-icon"
-          src="images/decorations/theme-moon.png"
-          alt=""
-          width="16"
-          height="16"
-        />
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+        <img class="theme-icon" src="images/decorations/theme-moon.png" alt="" width="16" height="16" />
       </button>
     </header>
     <main>
@@ -95,28 +64,14 @@
             through my eyes!
           </p>
         </div>
-
         <div class="hero-character">
-          <img
-            id="hero-sprite"
-            src="images/decorations/hero-character-static.png"
-            alt="Original pixel art robot character"
-            width="420"
-            height="500"
-          />
-
-          <button id="hero-animation-toggle" type="button" hidden>
-            Pause Animation
-          </button>
+          <img id="hero-sprite" src="images/decorations/hero-character-static.png" data-animated-src="images/decorations/hero-character.gif" alt="Original pixel art robot character" width="420" height="500" />
         </div>
       </section>
-
       <section id="about">
         <div class="pixel-flower flower-top-right" aria-hidden="true"></div>
         <div class="pixel-flower flower-bottom-left" aria-hidden="true"></div>
-
         <h2>About Me</h2>
-
         <p>
           I've always absolutely loved pixel art games and how so much vibrance
           can come from so few squares of color. My passion for making games
@@ -125,14 +80,12 @@
           constantly working to improve and develop my own unique pixel art
           style!
         </p>
-
         <p>
           I'm no stranger to leading multidisciplinary teams. I currently lead
           Clustre Studio, an independent game studio of over ten developers
           working towards releasing several games in 2027, including a mobile
           app, a card game, and a Steam game!
         </p>
-
         <p>
           I've spent four years studying game design at Michigan State
           University, where I'm graduating this winter with degrees in Games and
@@ -140,14 +93,12 @@
           taken on roles in 2D and 3D design, UI/UX design, narrative design,
           systems design, and production.
         </p>
-
         <p>
           One day, I hope to be recognized for my unique pixel art style and
           create games that inspire the next generation of game designers!
         </p>
       </section>
     </main>
-
     <footer class="site-footer">
       <div class="footer-content">
         <div class="footer-contact">
@@ -158,10 +109,18 @@
             <a href="https://github.com/kochkev2">GitHub</a>
           </p>
         </div>
-
         <p class="copyright">&copy; 2026 Kevin Koch. All rights reserved.</p>
       </div>
     </footer>
+    <!-- Universal website controls -->
+    <div class="site-controls" hidden>
+      <button id="back-to-top" class="site-control" type="button" aria-label="Back to top" title="Back to top" hidden>
+        <img src="images/decorations/back.png" alt="" width="16" height="16" />
+      </button>
+      <button id="motion-toggle" class="site-control" type="button" aria-label="Pause animations" title="Pause animations">
+        <img src="images/decorations/pause.png" alt="" width="16" height="16" />
+      </button>
+    </div>
     <!-- Local JavaScript -->
     <script src="script.js" defer></script>
   </body>
