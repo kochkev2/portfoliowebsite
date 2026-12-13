@@ -519,10 +519,24 @@ spriteDecks.forEach((deck) => {
     selectCard(currentIndex + 1);
   });
 
-  // Select individual cards.
+  // Select side cards or enlarge the active card.
   cards.forEach((card, index) => {
+    card.setAttribute("role", "button");
+    card.setAttribute("aria-haspopup", "dialog");
+
     card.addEventListener("click", () => {
-      selectCard(index);
+      if (index === currentIndex) {
+        openImageLightbox(card.querySelector("img"));
+      } else {
+        selectCard(index);
+      }
+    });
+
+    card.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        card.click();
+      }
     });
   });
 
@@ -612,6 +626,10 @@ spriteDecks.forEach((deck) => {
   updateDeck();
 
   controls.hidden = false;
+
+  instructions.textContent =
+    "Browse using the arrows, side cards, or swipe. Select the center card to enlarge.";
+
   instructions.hidden = false;
 });
 
@@ -790,3 +808,181 @@ window.addEventListener("scroll", updateHeaderLogo, {
 });
 
 updateHeaderLogo();
+
+/* ===== FULLSCREEN ARTWORK LIGHTBOX ===== */
+// AI-assisted accessible image enlargement.
+
+const imageLightbox = document.createElement("dialog");
+
+imageLightbox.className = "image-lightbox";
+imageLightbox.setAttribute("aria-label", "Enlarged artwork");
+
+imageLightbox.innerHTML = `
+  <button
+    class="lightbox-close"
+    type="button"
+    aria-label="Close enlarged image"
+    autofocus
+  >
+    &times;
+  </button>
+
+  <figure class="lightbox-content">
+    <img class="lightbox-image" alt="" />
+    <figcaption class="lightbox-caption"></figcaption>
+  </figure>
+`;
+
+document.body.appendChild(imageLightbox);
+
+const lightboxImage = imageLightbox.querySelector(".lightbox-image");
+
+const lightboxCaption = imageLightbox.querySelector(".lightbox-caption");
+
+const lightboxClose = imageLightbox.querySelector(".lightbox-close");
+
+let lightboxPreviousFocus = null;
+
+function openImageLightbox(image) {
+  if (!image || imageLightbox.open) return;
+
+  lightboxPreviousFocus = document.activeElement;
+
+  lightboxImage.src = image.currentSrc || image.src;
+  lightboxImage.alt = image.alt;
+  // Individual lightbox artwork sizing.
+  const largerArtwork = image.matches(
+    [
+      "#tinted-isle .carousel-slide img",
+      'img[src$="ti-cover.png"]',
+      "#conswaption .carousel-slide:first-child img",
+      "#fish-flop .carousel-slide:nth-child(3) img",
+      "#fish-flop .carousel-slide:nth-child(5) img",
+      ".carousel-slide img[src*='/dillo-bowling/']:is(:not([src$='db-sketches.png']))",
+    ]
+      .slice(0, 5)
+      .join(","),
+  );
+
+  const largerDilloArtwork =
+    image.matches(".carousel-slide img[src*='/dillo-bowling/']") &&
+    image.closest(".carousel-slide").matches(":nth-child(1), :nth-child(2)");
+
+  const artworkSource = image.dataset.animatedSrc || image.src;
+
+  const largerProcessArtwork = [
+    "ti-evolution.png",
+    "hb-languages.png",
+    "stb-wireframes.png",
+  ].some((filename) => artworkSource.endsWith(filename));
+
+  const slightlyLargerArtwork = /stb-designs\.(gif|png)$/.test(artworkSource);
+
+  lightboxImage.classList.toggle(
+    "lightbox-large",
+    largerArtwork || largerDilloArtwork || largerProcessArtwork,
+  );
+
+  lightboxImage.classList.toggle("lightbox-medium", slightlyLargerArtwork);
+
+  const caption = image.closest("figure")?.querySelector("figcaption");
+
+  lightboxCaption.textContent = caption?.textContent.trim() || image.alt;
+
+  lightboxImage.classList.toggle(
+    "pixel-art",
+    Boolean(image.closest(".deck-card")),
+  );
+
+  imageLightbox.showModal();
+
+  document.body.classList.add("lightbox-open");
+
+  lightboxClose.focus();
+}
+
+// Close using the visible close button.
+lightboxClose.addEventListener("click", () => {
+  imageLightbox.close();
+});
+
+// Close by clicking outside the artwork.
+imageLightbox.addEventListener("click", (event) => {
+  if (event.target === imageLightbox) {
+    imageLightbox.close();
+  }
+});
+
+// Restore scrolling and keyboard focus after closing.
+// Native dialog also supports the Escape key.
+imageLightbox.addEventListener("close", () => {
+  document.body.classList.remove("lightbox-open");
+
+  lightboxImage.removeAttribute("src");
+
+  lightboxPreviousFocus?.focus({
+    preventScroll: true,
+  });
+});
+
+// Enable enlargement for project and process images.
+const expandableImages = document.querySelectorAll(
+  ".carousel-slide img, .case-study-hero img, .case-study-figure img, .studio-game img",
+);
+
+expandableImages.forEach((image) => {
+  image.classList.add("expandable-image");
+
+  image.tabIndex = 0;
+  image.setAttribute("role", "button");
+  image.setAttribute("aria-haspopup", "dialog");
+
+  image.setAttribute(
+    "aria-label",
+    `Enlarge image: ${image.alt || "Project artwork"}`,
+  );
+
+  image.title = "Click or tap to enlarge";
+
+  image.addEventListener("click", () => {
+    image.focus({ preventScroll: true });
+    openImageLightbox(image);
+  });
+
+  image.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      openImageLightbox(image);
+    }
+  });
+});
+
+// Add visible enlargement instructions to standard carousels.
+document.querySelectorAll(".project-carousel").forEach((carousel) => {
+  const hint = document.createElement("p");
+
+  hint.className = "image-enlarge-hint";
+  hint.textContent = "Click or tap an image to enlarge.";
+
+  carousel.appendChild(hint);
+});
+
+// Add enlargement instructions beneath process and studio images.
+document
+  .querySelectorAll(
+    ".case-study-hero img, .case-study-figure img, .studio-game img",
+  )
+  .forEach((image) => {
+    const hint = document.createElement("span");
+
+    hint.className = "image-enlarge-hint";
+    hint.textContent = "Click or tap to enlarge.";
+
+    const caption = image.closest("figure")?.querySelector("figcaption");
+
+    if (caption) {
+      caption.appendChild(hint);
+    } else {
+      image.after(hint);
+    }
+  });

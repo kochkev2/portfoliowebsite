@@ -2138,3 +2138,311 @@ header.is-scrolled .site-logo picture {
   header nav a { font-size: clamp(0.75rem, 3.4vw, 0.9rem); }
   header .theme-toggle { margin-left: 0; }
 }
+
+/* ===== HOMEPAGE PIXEL ART SHOWCASE ===== */
+
+#art-showcase {
+  max-width: 1150px;
+  margin: 30px auto 40px;
+  padding: 15px 0;
+  text-align: center;
+}
+
+#art-showcase h2 {
+  margin-bottom: 15px;
+}
+
+#art-showcase .deck-card img {
+  width: 100%;
+  min-height: 0;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+/* Individual homepage artwork sizing */
+#art-showcase img[src$="FFcharacters.png"],
+#art-showcase img[src$="DBchars.png"],
+#art-showcase img[src$="Pinkchars3.png"] {
+  width: 115%;
+  max-width: none;
+}
+
+@media (max-width: 600px) {
+  #art-showcase {
+    margin: 20px auto 30px;
+    padding: 10px 0;
+  }
+}
+
+
+/* ===== FULLSCREEN ARTWORK LIGHTBOX ===== */
+
+.expandable-image,
+.deck-card.is-active {
+  cursor: zoom-in;
+}
+
+.expandable-image:focus-visible {
+  outline: 3px solid var(--pacific-cyan);
+  outline-offset: 4px;
+}
+
+.image-enlarge-hint {
+  display: block;
+  margin: 10px 0 0;
+  font-size: 0.85rem;
+  font-style: italic;
+  font-weight: normal;
+  text-align: center;
+  color: var(--primary-text);
+  opacity: 0.85;
+}
+
+/* Prevent background scrolling while viewing artwork. */
+body.lightbox-open {
+  overflow: hidden;
+}
+
+/* Fullscreen image viewer. */
+.image-lightbox {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 65px 24px 24px;
+  border: none;
+  box-sizing: border-box;
+  background: transparent;
+  color: #fff9f7;
+  overflow: auto;
+}
+
+.image-lightbox[open] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.image-lightbox::backdrop {
+  background: rgba(15, 13, 16, 0.94);
+}
+
+.lightbox-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  max-width: 100%;
+  max-height: 100%;
+  margin: 0;
+}
+
+.lightbox-image {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 75vh;
+  object-fit: contain;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.lightbox-image.pixel-art {
+  width: 600px;
+  max-width: 85vw;
+  max-height: 70vh;
+  image-rendering: pixelated;
+}
+
+.lightbox-caption {
+  max-width: 800px;
+  font-size: 1rem;
+  line-height: 1.5;
+  text-align: center;
+  color: #fff9f7;
+}
+
+/* Close button matches the existing website controls. */
+.lightbox-close {
+  position: fixed;
+  top: 20px;
+  right: 24px;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 2px solid var(--pacific-cyan);
+  border-radius: 15px;
+  background: var(--soft-cyan);
+  color: var(--primary-text);
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.lightbox-close:hover {
+  background: var(--dusty-rose);
+  border-color: var(--rosy-copper);
+}
+
+.lightbox-close:focus-visible {
+  outline: 3px solid var(--pacific-cyan);
+  outline-offset: 4px;
+}
+
+@media (max-width: 600px) {
+  .image-lightbox {
+    padding: 60px 12px 20px;
+  }
+
+  .lightbox-close {
+    top: 12px;
+    right: 12px;
+    width: 44px;
+    height: 44px;
+  }
+
+  .lightbox-image {
+    max-height: 70vh;
+  }
+
+  .lightbox-caption {
+    font-size: 0.85rem;
+  }
+}
+
+/* ===== SHROOM TO BREATHE CAROUSEL PREVIEWS ===== */
+
+#shroom-to-breathe .carousel-slide img {
+  display: block;
+  margin-inline: auto;
+  width: 195px;
+  height: 260px;
+  max-width: 100%;
+  object-fit: cover;
+  object-position: center;
+  image-rendering: pixelated;
+}
+
+/* ===== CONSISTENT CAROUSEL CAPTION HEIGHT ===== */
+
+#projects .carousel-slide figcaption {
+  box-sizing: content-box;
+  line-height: 1.5;
+  min-height: 3em;
+  padding: 10px 0;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  #projects .carousel-slide figcaption {
+    min-height: 4.5em;
+  }
+}
+
+/* ===== DILLO BOWLING CONCEPT SKETCH PREVIEW ===== */
+
+#projects .carousel-slide img[src$="db-sketches.png"] {
+  object-view-box: inset(16.67%);
+  object-fit: contain;
+  image-rendering: auto;
+}
+
+/* ===== HIVEBLINDS PROCESS ARTWORK SIZING ===== */
+
+img[src$="hb-languages.png"] {
+  display: block;
+  width: 50%;
+  height: auto;
+  margin-inline: auto;
+}
+
+img[src$="hb-playtest.jpg"] {
+  display: block;
+  width: 75%;
+  height: auto;
+  margin-inline: auto;
+}
+
+/* ===== SHROOM TO BREATHE PROCESS ARTWORK SIZING ===== */
+
+.case-study-figure img[src$="stb-inspiration.png"] {
+  width: 50%;
+}
+
+.case-study-figure img[src$="stb-chances.png"] {
+  width: 403px;
+}
+
+.case-study-figure img[data-animated-src$="stb-tipsy.gif"],
+.case-study-figure img[src$="stb-tipsy.gif"] {
+  width: 259px;
+}
+
+.case-study-figure img[data-animated-src$="stb-designs.gif"],
+.case-study-figure img[src$="stb-designs.gif"] {
+  width: 320px;
+}
+
+/* Center resized process artwork. */
+.case-study-figure img {
+  display: block;
+  margin-inline: auto;
+  height: auto;
+  max-width: 100%;
+}
+
+/* ===== CLUSTRE STUDIO ARTWORK SIZING ===== */
+
+.studio-game img[src*="shroom-to-breathe"] {
+  display: block;
+  margin-inline: auto;
+  width: 56.25%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: center;
+  background: transparent;
+  image-rendering: pixelated;
+}
+
+.studio-game .image-enlarge-hint {
+  text-align: center;
+}
+
+/* ===== INDIVIDUAL LIGHTBOX ARTWORK SIZING ===== */
+
+.lightbox-image.lightbox-large {
+  width: min(1200px, 90vw);
+  height: 75vh;
+  max-width: 100%;
+  max-height: 75vh;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.lightbox-image.lightbox-medium {
+  width: min(900px, 85vw);
+  height: 82vh;
+  max-width: 100%;
+  max-height: 82vh;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+@media (max-width: 600px) {
+  .lightbox-image.lightbox-large,
+  .lightbox-image.lightbox-medium {
+    width: 92vw;
+    height: 70vh;
+    max-height: 70vh;
+  }
+}

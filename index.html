@@ -7,7 +7,9 @@
        * Reference: https://css-tricks.com/flash-of-inaccurate-color-theme-fart/
        */
       document.documentElement.classList.add("js");
-      let motionPaused = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let motionPaused = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
       try {
         if (localStorage.getItem("portfolio-theme") === "dark") {
           document.documentElement.dataset.theme = "dark";
@@ -19,15 +21,23 @@
       } catch (error) {
         // Use default preferences if storage is unavailable.
       }
-      document.documentElement.dataset.motion = motionPaused ? "paused" : "playing";
+      document.documentElement.dataset.motion = motionPaused
+        ? "paused"
+        : "playing";
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Portfolio of Kevin Koch, a game designer at MSU." />
+    <meta
+      name="description"
+      content="Portfolio of Kevin Koch, a game designer at MSU."
+    />
     <meta name="author" content="Kevin Koch" />
     <!-- Third-party JavaScript library: ScrollReveal -->
     <script src="https://unpkg.com/scrollreveal@4.0.9/dist/scrollreveal.min.js"></script>
     <script>
-      if (typeof ScrollReveal !== "undefined" && document.documentElement.dataset.motion !== "paused") {
+      if (
+        typeof ScrollReveal !== "undefined" &&
+        document.documentElement.dataset.motion !== "paused"
+      ) {
         ScrollReveal();
       }
     </script>
@@ -36,9 +46,18 @@
   </head>
   <body>
     <header>
-      <a class="site-logo" href="index.html" aria-label="Kevin Koch home" aria-current="page">
+      <a
+        class="site-logo"
+        href="index.html"
+        aria-label="Kevin Koch home"
+        aria-current="page"
+      >
         <picture>
-          <img src="images/clustresymbol-nav.png" data-animated-src="images/clustresymbol.gif" alt="" />
+          <img
+            src="images/clustresymbol-nav.png"
+            data-animated-src="images/clustresymbol.gif"
+            alt=""
+          />
         </picture>
       </a>
       <nav id="menu" class="wayfinder" aria-label="Main navigation">
@@ -48,8 +67,20 @@
           <li><a href="clustre-studio.html">Clustre Studio</a></li>
         </ul>
       </nav>
-      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
-        <img class="theme-icon" src="images/decorations/theme-moon.png" alt="" width="16" height="16" />
+      <button
+        id="theme-toggle"
+        class="theme-toggle"
+        type="button"
+        aria-label="Switch to dark mode"
+        aria-pressed="false"
+      >
+        <img
+          class="theme-icon"
+          src="images/decorations/theme-moon.png"
+          alt=""
+          width="16"
+          height="16"
+        />
       </button>
     </header>
     <main>
@@ -65,9 +96,111 @@
           </p>
         </div>
         <div class="hero-character">
-          <img id="hero-sprite" src="images/decorations/hero-character-static.png" data-animated-src="images/decorations/hero-character.gif" alt="Original pixel art robot character" width="420" height="500" />
+          <img
+            id="hero-sprite"
+            src="images/decorations/hero-character-static.png"
+            data-animated-src="images/decorations/hero-character.gif"
+            alt="Original pixel art robot character"
+            width="420"
+            height="500"
+          />
         </div>
       </section>
+
+      <section id="art-showcase" aria-labelledby="showcase-title">
+        <h2 id="showcase-title">Pixel Art Showcase</h2>
+
+        <div class="artwork-gallery">
+          <div
+            class="sprite-deck"
+            role="group"
+            aria-roledescription="carousel"
+            aria-label="Personal pixel art showcase"
+          >
+            <div class="deck-stage">
+              <figure class="deck-card">
+                <img
+                  src="images/projects/tinted-isle/sprites/brownboat.png"
+                  alt="Brown merchant ship pixel art from Tinted Isle"
+                />
+                <figcaption>Tinted Isle</figcaption>
+              </figure>
+
+              <figure class="deck-card">
+                <img
+                  src="images/projects/hive-blinds/sprites/cardsizetestqh.png"
+                  alt="Illustrated Queen of Hearts playing card from HiveBlinds"
+                />
+                <figcaption>HiveBlinds</figcaption>
+              </figure>
+
+              <figure class="deck-card">
+                <img
+                  src="images/showcase/AppIcon.png"
+                  alt="Three colorful mushroom creatures on a grassy app icon"
+                />
+                <figcaption>Shroom to Breathe</figcaption>
+              </figure>
+
+              <figure class="deck-card">
+                <img
+                  src="images/showcase/PotionCard.png"
+                  alt="Pixel art potion bottle on an illustrated playing card"
+                />
+                <figcaption>ConSwaption</figcaption>
+              </figure>
+
+              <figure class="deck-card">
+                <img
+                  src="images/showcase/FFcharacters.png"
+                  alt="Two aquatic pixel art characters wearing green and blue outfits"
+                />
+                <figcaption>Fish Flop</figcaption>
+              </figure>
+
+              <figure class="deck-card">
+                <img
+                  src="images/showcase/DBchars.png"
+                  alt="Three cartoon cactus characters with distinctive outfits"
+                />
+                <figcaption>'Dillo Bowling</figcaption>
+              </figure>
+
+              <figure class="deck-card">
+                <img
+                  src="images/showcase/Pinkchars3.png"
+                  alt="Three fantasy pixel art characters in pink and purple palettes"
+                />
+                <figcaption>Additional Pixel Art</figcaption>
+              </figure>
+            </div>
+
+            <div class="deck-controls" hidden>
+              <button
+                class="deck-prev"
+                type="button"
+                aria-label="Previous artwork"
+              >
+                &#10094;
+              </button>
+
+              <span class="deck-counter" role="status" aria-atomic="true">
+                1 / 7
+              </span>
+
+              <button class="deck-next" type="button" aria-label="Next artwork">
+                &#10095;
+              </button>
+            </div>
+
+            <p class="deck-instructions" hidden>
+              Select a card, use the navigation buttons or arrow keys, or swipe
+              to browse.
+            </p>
+          </div>
+        </div>
+      </section>
+
       <section id="about">
         <div class="pixel-flower flower-top-right" aria-hidden="true"></div>
         <div class="pixel-flower flower-bottom-left" aria-hidden="true"></div>
@@ -114,10 +247,23 @@
     </footer>
     <!-- Universal website controls -->
     <div class="site-controls" hidden>
-      <button id="back-to-top" class="site-control" type="button" aria-label="Back to top" title="Back to top" hidden>
+      <button
+        id="back-to-top"
+        class="site-control"
+        type="button"
+        aria-label="Back to top"
+        title="Back to top"
+        hidden
+      >
         <img src="images/decorations/back.png" alt="" width="16" height="16" />
       </button>
-      <button id="motion-toggle" class="site-control" type="button" aria-label="Pause animations" title="Pause animations">
+      <button
+        id="motion-toggle"
+        class="site-control"
+        type="button"
+        aria-label="Pause animations"
+        title="Pause animations"
+      >
         <img src="images/decorations/pause.png" alt="" width="16" height="16" />
       </button>
     </div>
