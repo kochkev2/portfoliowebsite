@@ -7,7 +7,9 @@
        * Reference: https://css-tricks.com/flash-of-inaccurate-color-theme-fart/
        */
       document.documentElement.classList.add("js");
-      let motionPaused = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let motionPaused = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
       try {
         if (localStorage.getItem("portfolio-theme") === "dark") {
           document.documentElement.dataset.theme = "dark";
@@ -19,12 +21,14 @@
       } catch (error) {
         // Use default preferences if storage is unavailable.
       }
-      document.documentElement.dataset.motion = motionPaused ? "paused" : "playing";
+      document.documentElement.dataset.motion = motionPaused
+        ? "paused"
+        : "playing";
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Game design and pixel art projects by Kevin Koch."
+      content="Explore seven game development projects by Kevin Koch, featuring original pixel art, gameplay systems, tabletop games, and interactive experiences."
     />
     <meta name="author" content="Kevin Koch" />
 
@@ -33,7 +37,10 @@
 
     <!-- Initialize ScrollReveal before the page renders -->
     <script>
-      if (typeof ScrollReveal !== "undefined" && document.documentElement.dataset.motion !== "paused") {
+      if (
+        typeof ScrollReveal !== "undefined" &&
+        document.documentElement.dataset.motion !== "paused"
+      ) {
         ScrollReveal();
       }
     </script>
@@ -46,7 +53,11 @@
     <header>
       <a class="site-logo" href="index.html" aria-label="Kevin Koch home">
         <picture>
-          <img src="images/clustresymbol-nav.png" data-animated-src="images/clustresymbol.gif" alt="" />
+          <img
+            src="images/clustresymbol-nav.png"
+            data-animated-src="images/clustresymbol.gif"
+            alt=""
+          />
         </picture>
       </a>
 
@@ -573,7 +584,8 @@
             <div class="carousel-viewport">
               <figure class="carousel-slide">
                 <img
-                  src="images/projects/shroom-to-breathe/screenshots/stb-grow-static.png" data-animated-src="images/projects/shroom-to-breathe/screenshots/stb-grow.gif"
+                  src="images/projects/shroom-to-breathe/screenshots/stb-grow-static.png"
+                  data-animated-src="images/projects/shroom-to-breathe/screenshots/stb-grow.gif"
                   alt="Animated celebration revealing newly grown Shrümlings"
                   width="432"
                   height="864"
@@ -1230,7 +1242,8 @@
             <div class="carousel-viewport">
               <figure class="carousel-slide">
                 <img
-                  src="images/projects/dillo-bowling/db-firing-static.png" data-animated-src="images/projects/dillo-bowling/db-firing.gif"
+                  src="images/projects/dillo-bowling/db-firing-static.png"
+                  data-animated-src="images/projects/dillo-bowling/db-firing.gif"
                   alt="Armadillos launched toward cactus enemies across bowling lanes"
                 />
                 <figcaption>
@@ -1241,7 +1254,8 @@
 
               <figure class="carousel-slide">
                 <img
-                  src="images/projects/dillo-bowling/db-selection-static.png" data-animated-src="images/projects/dillo-bowling/db-selection.gif"
+                  src="images/projects/dillo-bowling/db-selection-static.png"
+                  data-animated-src="images/projects/dillo-bowling/db-selection.gif"
                   alt="Armadillo selection screen with wanted posters for cactus enemies"
                 />
                 <figcaption>
@@ -1385,13 +1399,25 @@
       </div>
     </footer>
 
-    <!-- Local JavaScript -->
     <!-- Universal website controls -->
     <div class="site-controls" hidden>
-      <button id="back-to-top" class="site-control" type="button" aria-label="Back to top" title="Back to top" hidden>
+      <button
+        id="back-to-top"
+        class="site-control"
+        type="button"
+        aria-label="Back to top"
+        title="Back to top"
+        hidden
+      >
         <img src="images/decorations/back.png" alt="" width="16" height="16" />
       </button>
-      <button id="motion-toggle" class="site-control" type="button" aria-label="Pause animations" title="Pause animations">
+      <button
+        id="motion-toggle"
+        class="site-control"
+        type="button"
+        aria-label="Pause animations"
+        title="Pause animations"
+      >
         <img src="images/decorations/pause.png" alt="" width="16" height="16" />
       </button>
     </div>

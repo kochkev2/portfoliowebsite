@@ -7,7 +7,9 @@
        * Reference: https://css-tricks.com/flash-of-inaccurate-color-theme-fart/
        */
       document.documentElement.classList.add("js");
-      let motionPaused = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let motionPaused = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
       try {
         if (localStorage.getItem("portfolio-theme") === "dark") {
           document.documentElement.dataset.theme = "dark";
@@ -19,7 +21,9 @@
       } catch (error) {
         // Use default preferences if storage is unavailable.
       }
-      document.documentElement.dataset.motion = motionPaused ? "paused" : "playing";
+      document.documentElement.dataset.motion = motionPaused
+        ? "paused"
+        : "playing";
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="author" content="Kevin Koch" />
@@ -29,24 +33,31 @@
 
     <!-- Initialize ScrollReveal before the page renders -->
     <script>
-      if (typeof ScrollReveal !== "undefined" && document.documentElement.dataset.motion !== "paused") {
+      if (
+        typeof ScrollReveal !== "undefined" &&
+        document.documentElement.dataset.motion !== "paused"
+      ) {
         ScrollReveal();
       }
     </script>
-    
+
     <link rel="icon" type="image/png" href="images/decorations/flower.png" />
     <link rel="stylesheet" href="style.css" />
     <title>HiveBlinds | Kevin Koch</title>
     <meta
       name="description"
-      content="HiveBlinds project case study by Kevin Koch."
+      content="Explore the mechanics, original card artwork, worldbuilding, and playtesting behind HiveBlinds, a strategic trick-taking card game."
     />
   </head>
   <body>
     <header>
       <a class="site-logo" href="index.html" aria-label="Kevin Koch home">
         <picture>
-          <img src="images/clustresymbol-nav.png" data-animated-src="images/clustresymbol.gif" alt="" />
+          <img
+            src="images/clustresymbol-nav.png"
+            data-animated-src="images/clustresymbol.gif"
+            alt=""
+          />
         </picture>
       </a>
 
@@ -97,82 +108,162 @@
           >
             <div class="deck-stage">
               <figure class="deck-card">
-                <img src="images/projects/hive-blinds/sprites/cardsizetestah.png" alt="Vesapid Ace pixel art playing card" width="726" height="1014" />
+                <img
+                  src="images/projects/hive-blinds/sprites/cardsizetestah.png"
+                  alt="Vesapid Ace pixel art playing card"
+                  width="726"
+                  height="1014"
+                />
                 <figcaption>Vesapid Ace</figcaption>
               </figure>
 
               <figure class="deck-card">
-                <img src="images/projects/hive-blinds/sprites/cardsizetestkh.png" alt="Vesapid King pixel art playing card" width="726" height="1014" />
+                <img
+                  src="images/projects/hive-blinds/sprites/cardsizetestkh.png"
+                  alt="Vesapid King pixel art playing card"
+                  width="726"
+                  height="1014"
+                />
                 <figcaption>Vesapid King</figcaption>
               </figure>
 
               <figure class="deck-card">
-                <img src="images/projects/hive-blinds/sprites/cardsizetestqh.png" alt="Vesapid Queen pixel art playing card" width="726" height="1014" />
+                <img
+                  src="images/projects/hive-blinds/sprites/cardsizetestqh.png"
+                  alt="Vesapid Queen pixel art playing card"
+                  width="726"
+                  height="1014"
+                />
                 <figcaption>Vesapid Queen</figcaption>
               </figure>
 
               <figure class="deck-card">
-                <img src="images/projects/hive-blinds/sprites/cardsizetestjh.png" alt="Vesapid Jack pixel art playing card" width="726" height="1014" />
+                <img
+                  src="images/projects/hive-blinds/sprites/cardsizetestjh.png"
+                  alt="Vesapid Jack pixel art playing card"
+                  width="726"
+                  height="1014"
+                />
                 <figcaption>Vesapid Jack</figcaption>
               </figure>
 
               <figure class="deck-card">
-                <img src="images/projects/hive-blinds/sprites/cardsizetestac.png" alt="Mycot Ace pixel art playing card" width="726" height="1014" />
+                <img
+                  src="images/projects/hive-blinds/sprites/cardsizetestac.png"
+                  alt="Mycot Ace pixel art playing card"
+                  width="726"
+                  height="1014"
+                />
                 <figcaption>Mycot Ace</figcaption>
               </figure>
 
               <figure class="deck-card">
-                <img src="images/projects/hive-blinds/sprites/cardsizetestkc.png" alt="Mycot King pixel art playing card" width="726" height="1014" />
+                <img
+                  src="images/projects/hive-blinds/sprites/cardsizetestkc.png"
+                  alt="Mycot King pixel art playing card"
+                  width="726"
+                  height="1014"
+                />
                 <figcaption>Mycot King</figcaption>
               </figure>
 
               <figure class="deck-card">
-                <img src="images/projects/hive-blinds/sprites/cardsizetestqc.png" alt="Mycot Queen pixel art playing card" width="726" height="1014" />
+                <img
+                  src="images/projects/hive-blinds/sprites/cardsizetestqc.png"
+                  alt="Mycot Queen pixel art playing card"
+                  width="726"
+                  height="1014"
+                />
                 <figcaption>Mycot Queen</figcaption>
               </figure>
 
               <figure class="deck-card">
-                <img src="images/projects/hive-blinds/sprites/cardsizetestjc.png" alt="Mycot Jack pixel art playing card" width="726" height="1014" />
+                <img
+                  src="images/projects/hive-blinds/sprites/cardsizetestjc.png"
+                  alt="Mycot Jack pixel art playing card"
+                  width="726"
+                  height="1014"
+                />
                 <figcaption>Mycot Jack</figcaption>
               </figure>
 
               <figure class="deck-card">
-                <img src="images/projects/hive-blinds/sprites/cardsizetestad.png" alt="Cybien Ace pixel art playing card" width="726" height="1014" />
+                <img
+                  src="images/projects/hive-blinds/sprites/cardsizetestad.png"
+                  alt="Cybien Ace pixel art playing card"
+                  width="726"
+                  height="1014"
+                />
                 <figcaption>Cybien Ace</figcaption>
               </figure>
 
               <figure class="deck-card">
-                <img src="images/projects/hive-blinds/sprites/cardsizetestkd.png" alt="Cybien King pixel art playing card" width="726" height="1014" />
+                <img
+                  src="images/projects/hive-blinds/sprites/cardsizetestkd.png"
+                  alt="Cybien King pixel art playing card"
+                  width="726"
+                  height="1014"
+                />
                 <figcaption>Cybien King</figcaption>
               </figure>
 
               <figure class="deck-card">
-                <img src="images/projects/hive-blinds/sprites/cardsizetestqd.png" alt="Cybien Queen pixel art playing card" width="726" height="1014" />
+                <img
+                  src="images/projects/hive-blinds/sprites/cardsizetestqd.png"
+                  alt="Cybien Queen pixel art playing card"
+                  width="726"
+                  height="1014"
+                />
                 <figcaption>Cybien Queen</figcaption>
               </figure>
 
               <figure class="deck-card">
-                <img src="images/projects/hive-blinds/sprites/cardsizetestjd.png" alt="Cybien Jack pixel art playing card" width="726" height="1014" />
+                <img
+                  src="images/projects/hive-blinds/sprites/cardsizetestjd.png"
+                  alt="Cybien Jack pixel art playing card"
+                  width="726"
+                  height="1014"
+                />
                 <figcaption>Cybien Jack</figcaption>
               </figure>
 
               <figure class="deck-card">
-                <img src="images/projects/hive-blinds/sprites/cardsizetestas.png" alt="Esodoxy Ace pixel art playing card" width="726" height="1014" />
+                <img
+                  src="images/projects/hive-blinds/sprites/cardsizetestas.png"
+                  alt="Esodoxy Ace pixel art playing card"
+                  width="726"
+                  height="1014"
+                />
                 <figcaption>Esodoxy Ace</figcaption>
               </figure>
 
               <figure class="deck-card">
-                <img src="images/projects/hive-blinds/sprites/cardsizetestks.png" alt="Esodoxy King pixel art playing card" width="726" height="1014" />
+                <img
+                  src="images/projects/hive-blinds/sprites/cardsizetestks.png"
+                  alt="Esodoxy King pixel art playing card"
+                  width="726"
+                  height="1014"
+                />
                 <figcaption>Esodoxy King</figcaption>
               </figure>
 
               <figure class="deck-card">
-                <img src="images/projects/hive-blinds/sprites/cardsizetestqs.png" alt="Esodoxy Queen pixel art playing card" width="726" height="1014" />
+                <img
+                  src="images/projects/hive-blinds/sprites/cardsizetestqs.png"
+                  alt="Esodoxy Queen pixel art playing card"
+                  width="726"
+                  height="1014"
+                />
                 <figcaption>Esodoxy Queen</figcaption>
               </figure>
 
               <figure class="deck-card">
-                <img src="images/projects/hive-blinds/sprites/cardsizetestjs.png" alt="Esodoxy Jack pixel art playing card" width="726" height="1014" />
+                <img
+                  src="images/projects/hive-blinds/sprites/cardsizetestjs.png"
+                  alt="Esodoxy Jack pixel art playing card"
+                  width="726"
+                  height="1014"
+                />
                 <figcaption>Esodoxy Jack</figcaption>
               </figure>
             </div>
@@ -196,8 +287,8 @@
             </div>
 
             <p class="deck-instructions" hidden>
-              Select a card, use the navigation buttons or arrow keys, or swipe to
-              browse.
+              Select a card, use the navigation buttons or arrow keys, or swipe
+              to browse.
             </p>
           </div>
         </div>
@@ -215,7 +306,10 @@
 
           <div>
             <dt>Tools</dt>
-            <dd>Aseprite, Pixquare, Tabletop Simulator, The Game Crafter, Component Studio 3, Google Docs</dd>
+            <dd>
+              Aseprite, Pixquare, Tabletop Simulator, The Game Crafter,
+              Component Studio 3, Google Docs
+            </dd>
           </div>
 
           <div>
@@ -231,15 +325,22 @@
         <p>
           The inspiration for HiveBlinds came from my time in Spain, where I
           spent a lot of time playing different card games, alongside playing
-          quite a bit of Balatro on my phone! I wanted to explore how much
-          could be done within the limitations of a standard deck of 52 cards,
+          quite a bit of Balatro on my phone! I wanted to explore how much could
+          be done within the limitations of a standard deck of 52 cards,
           creating a game that felt entirely unique while remaining accessible
           to anyone with a deck of cards.
         </p>
 
         <figure class="case-study-figure">
-          <img src="images/projects/hive-blinds/process/hb-comparison.png" alt="Standard ace of spades beside the illustrated Esodoxy ace" width="726" height="487" />
-          <figcaption>A standard playing card alongside its HiveBlinds equivalent.</figcaption>
+          <img
+            src="images/projects/hive-blinds/process/hb-comparison.png"
+            alt="Standard ace of spades beside the illustrated Esodoxy ace"
+            width="726"
+            height="487"
+          />
+          <figcaption>
+            A standard playing card alongside its HiveBlinds equivalent.
+          </figcaption>
         </figure>
       </section>
 
@@ -247,18 +348,25 @@
         <h2>Reinventing Trick-Taking</h2>
 
         <p>
-          Rather than establishing a permanent hierarchy of cards, we designed
-          a system where their strengths change depending on which faction is
+          Rather than establishing a permanent hierarchy of cards, we designed a
+          system where their strengths change depending on which faction is
           currently in power. We also experimented with using the cards
           themselves to construct a playing board, allowing players to
           manipulate both the political and physical landscape of the galaxy
           throughout the game.
         </p>
 
-        <!-- TODO: Add early and current board comparison when available. -->
         <figure class="case-study-figure">
-          <img src="images/projects/hive-blinds/process/hb-scoring.png" alt="Faction scoring chart showing four different card rank orders" width="1120" height="595" />
-          <figcaption>Faction-specific card hierarchies change the relative strength of cards.</figcaption>
+          <img
+            src="images/projects/hive-blinds/process/hb-scoring.png"
+            alt="Faction scoring chart showing four different card rank orders"
+            width="1120"
+            height="595"
+          />
+          <figcaption>
+            Faction-specific card hierarchies change the relative strength of
+            cards.
+          </figcaption>
         </figure>
       </section>
 
@@ -266,17 +374,23 @@
         <h2>Designing Four Civilizations</h2>
 
         <p>
-          One of my favorite parts of HiveBlinds has been developing four
-          vastly different hivemind civilizations, each with its own
-          philosophy: conquest, contamination, control, and conversion. I
-          wanted these philosophies to influence not only their visual
-          identities and cultures, but also how they function mechanically
-          within the game.
+          One of my favorite parts of HiveBlinds has been developing four vastly
+          different hivemind civilizations, each with its own philosophy:
+          conquest, contamination, control, and conversion. I wanted these
+          philosophies to influence not only their visual identities and
+          cultures, but also how they function mechanically within the game.
         </p>
 
         <figure class="case-study-figure">
-          <img src="images/projects/hive-blinds/process/hb-civilizations.png" alt="Written descriptions of the four factions and their philosophies" width="802" height="479" />
-          <figcaption>The four civilizations and their original written descriptions.</figcaption>
+          <img
+            src="images/projects/hive-blinds/process/hb-civilizations.png"
+            alt="Written descriptions of the four factions and their philosophies"
+            width="802"
+            height="479"
+          />
+          <figcaption>
+            The four civilizations and their original written descriptions.
+          </figcaption>
         </figure>
       </section>
 
@@ -288,15 +402,20 @@
           artistic identities was an incredibly rewarding challenge! Alongside
           designing nearly all of the card artwork, I developed unique writing
           systems for each civilization, drawing inspiration from everything
-          from the movements of bees to binary code. I wanted the deck itself
-          to feel like an artifact from the universe we had created.
+          from the movements of bees to binary code. I wanted the deck itself to
+          feel like an artifact from the universe we had created.
         </p>
 
-
-
         <figure class="case-study-figure">
-          <img src="images/projects/hive-blinds/process/hb-languages.png" alt="Handwritten glyphs and language construction notes for four factions" width="2048" height="2048" />
-          <figcaption>Original development sketches for the four writing systems.</figcaption>
+          <img
+            src="images/projects/hive-blinds/process/hb-languages.png"
+            alt="Handwritten glyphs and language construction notes for four factions"
+            width="2048"
+            height="2048"
+          />
+          <figcaption>
+            Original development sketches for the four writing systems.
+          </figcaption>
         </figure>
       </section>
 
@@ -304,19 +423,25 @@
         <h2>Playtesting and Iteration</h2>
 
         <p>
-          HiveBlinds has easily been one of my most iterative projects.
-          Through dozens of playtests, we have completely reworked several of
-          its core systems, reducing the game's duration by roughly half while
-          preserving its strategic depth. With our first professionally
-          manufactured decks ordered, I'm excited to continue refining both
-          the gameplay and the physical experience!
+          HiveBlinds has easily been one of my most iterative projects. Through
+          dozens of playtests, we have completely reworked several of its core
+          systems, reducing the game's duration by roughly half while preserving
+          its strategic depth. With our first professionally manufactured decks
+          ordered, I'm excited to continue refining both the gameplay and the
+          physical experience!
         </p>
 
         <figure class="case-study-figure">
-          <img src="images/projects/hive-blinds/process/hb-playtest.jpg" alt="Players holding illustrated HiveBlinds cards around a tabletop galaxy board" width="2048" height="1536" />
-          <figcaption>Physical playtesting using the custom-illustrated HiveBlinds deck.</figcaption>
+          <img
+            src="images/projects/hive-blinds/process/hb-playtest.jpg"
+            alt="Players holding illustrated HiveBlinds cards around a tabletop galaxy board"
+            width="2048"
+            height="1536"
+          />
+          <figcaption>
+            Physical playtesting using the custom-illustrated HiveBlinds deck.
+          </figcaption>
         </figure>
-
       </section>
 
       <!-- PROJECT NAVIGATION -->
@@ -344,13 +469,25 @@
       </div>
     </footer>
 
-    <!-- Local JavaScript -->
     <!-- Universal website controls -->
     <div class="site-controls" hidden>
-      <button id="back-to-top" class="site-control" type="button" aria-label="Back to top" title="Back to top" hidden>
+      <button
+        id="back-to-top"
+        class="site-control"
+        type="button"
+        aria-label="Back to top"
+        title="Back to top"
+        hidden
+      >
         <img src="images/decorations/back.png" alt="" width="16" height="16" />
       </button>
-      <button id="motion-toggle" class="site-control" type="button" aria-label="Pause animations" title="Pause animations">
+      <button
+        id="motion-toggle"
+        class="site-control"
+        type="button"
+        aria-label="Pause animations"
+        title="Pause animations"
+      >
         <img src="images/decorations/pause.png" alt="" width="16" height="16" />
       </button>
     </div>

@@ -1,24 +1,11 @@
 /* ===== LIGHT / DARK THEME TOGGLE ===== */
-/* AI PROMPT: How can I use JavaScript localStorage to remember
- * a user's light or dark theme preference across multiple HTML
- * pages, while keeping the theme toggle functional if browser
- * storage is unavailable? */
 
 const themeToggle = document.getElementById("theme-toggle");
 const themeIcon = document.querySelector(".theme-icon");
 const page = document.documentElement;
 
-// Retrieve the visitor's previously selected theme.
-let savedTheme = null;
-
-try {
-  savedTheme = localStorage.getItem("portfolio-theme");
-} catch (error) {
-  // Continue without saved preferences if storage is unavailable.
-}
-
-// Apply the saved theme, or default to light mode.
-page.dataset.theme = savedTheme === "dark" ? "dark" : "light";
+// Use the theme initialized before the page renders.
+page.dataset.theme = page.dataset.theme === "dark" ? "dark" : "light";
 
 // Update the button's icon and accessibility information.
 function updateThemeButton() {
@@ -65,22 +52,10 @@ if (themeToggle && themeIcon) {
 }
 
 /* ===== SCROLLREVEAL ANIMATIONS ===== */
-/* AI PROMPT: How can I integrate the ScrollReveal JavaScript
- * library into my portfolio as users
- * scroll, while having reduced-motion preferences
- */
-
-const prefersReducedMotion = window.matchMedia(
-  "(prefers-reduced-motion: reduce)",
-).matches;
 
 let sr = null;
 
-if (
-  typeof ScrollReveal !== "undefined" &&
-  !prefersReducedMotion &&
-  page.dataset.motion !== "paused"
-) {
+if (typeof ScrollReveal !== "undefined" && page.dataset.motion !== "paused") {
   sr = ScrollReveal({
     distance: "30px",
     duration: 800,
@@ -111,24 +86,19 @@ if (
 
 /* ===== INTERACTIVE PROJECT GARDEN ===== */
 
-/*
- * AI PROMPT:
- * How can I create an accessible interactive project garden
- * where visitors water plants, discover projects,
- * track their progress, and reset the garden?
- */
-
 const projectGarden = document.querySelector("#project-garden");
 
 if (projectGarden) {
   const gardenPlants = projectGarden.querySelectorAll(".garden-plant");
-  const gardenCounter = document.querySelector("#garden-counter");
-  const gardenProgress = document.querySelector("#garden-progress");
-  const gardenReset = document.querySelector("#garden-reset");
+  const gardenCounter = projectGarden.querySelector("#garden-counter");
+  const gardenProgress = projectGarden.querySelector("#garden-progress");
+  const gardenReset = projectGarden.querySelector("#garden-reset");
 
-  const discoveryTitle = document.querySelector("#discovery-title");
-  const discoveryDescription = document.querySelector("#discovery-description");
-  const discoveryLink = document.querySelector("#discovery-link");
+  const discoveryTitle = projectGarden.querySelector("#discovery-title");
+  const discoveryDescription = projectGarden.querySelector(
+    "#discovery-description",
+  );
+  const discoveryLink = projectGarden.querySelector("#discovery-link");
 
   const gardenProjects = {
     "tinted-isle": {
@@ -188,14 +158,15 @@ if (projectGarden) {
   };
 
   const discoveredProjects = new Set();
+  const totalProjects = gardenPlants.length;
+
+  gardenProgress.max = totalProjects;
 
   function updateGardenProgress() {
     const discovered = discoveredProjects.size;
-    const total = gardenPlants.length;
 
-    gardenCounter.textContent = `${discovered} of ${total} projects discovered`;
+    gardenCounter.textContent = `${discovered} of ${totalProjects} projects discovered`;
 
-    gardenProgress.max = total;
     gardenProgress.value = discovered;
   }
 
@@ -241,6 +212,10 @@ if (projectGarden) {
       const projectId = plant.dataset.project;
       const project = gardenProjects[projectId];
 
+      if (!project) {
+        return;
+      }
+
       plant.querySelector(".plant-sprite").src = project.sprout;
 
       plant.querySelector(".plant-label").textContent = `Plant ${index + 1}`;
@@ -274,6 +249,7 @@ projectCarousels.forEach((carousel) => {
   const nextButton = carousel.querySelector(".carousel-next");
   const counter = carousel.querySelector(".carousel-counter");
   const indicators = carousel.querySelector(".carousel-indicators");
+  const viewport = carousel.querySelector(".carousel-viewport");
 
   if (
     slides.length < 2 ||
@@ -281,7 +257,8 @@ projectCarousels.forEach((carousel) => {
     !previousButton ||
     !nextButton ||
     !counter ||
-    !indicators
+    !indicators ||
+    !viewport
   ) {
     return;
   }
@@ -348,30 +325,43 @@ projectCarousels.forEach((carousel) => {
 
   // Keyboard navigation within the carousel.
   carousel.addEventListener("keydown", (event) => {
-    if (event.key === "ArrowLeft") {
-      event.preventDefault();
-      showSlide(currentIndex - 1);
+    let targetIndex;
+
+    switch (event.key) {
+      case "ArrowLeft":
+        targetIndex = currentIndex - 1;
+        break;
+
+      case "ArrowRight":
+        targetIndex = currentIndex + 1;
+        break;
+
+      case "Home":
+        targetIndex = 0;
+        break;
+
+      case "End":
+        targetIndex = slides.length - 1;
+        break;
+
+      default:
+        return;
     }
 
-    if (event.key === "ArrowRight") {
-      event.preventDefault();
-      showSlide(currentIndex + 1);
-    }
+    event.preventDefault();
 
-    if (event.key === "Home") {
-      event.preventDefault();
-      showSlide(0);
-    }
+    const imageHadFocus = slides[currentIndex].contains(document.activeElement);
 
-    if (event.key === "End") {
-      event.preventDefault();
-      showSlide(slides.length - 1);
+    showSlide(targetIndex);
+
+    if (imageHadFocus) {
+      slides[currentIndex]
+        .querySelector(".expandable-image")
+        ?.focus({ preventScroll: true });
     }
   });
 
   // Touchscreen swipe navigation.
-
-  const viewport = carousel.querySelector(".carousel-viewport");
 
   let touchStartX = 0;
   let touchStartY = 0;
@@ -411,7 +401,7 @@ projectCarousels.forEach((carousel) => {
     { passive: true },
   );
 
-  // Initialise the carousel.
+  // Initialize the carousel.
   showSlide(0);
 
   controls.hidden = false;
@@ -490,6 +480,21 @@ spriteDecks.forEach((deck) => {
 
       card.classList.toggle("is-active", isActive);
       card.tabIndex = isActive ? 0 : -1;
+
+      const artworkLabel =
+        card.querySelector("figcaption")?.textContent.trim() ||
+        `Artwork ${index + 1}`;
+
+      card.setAttribute(
+        "aria-label",
+        `${isActive ? "Enlarge" : "Select"} artwork: ${artworkLabel}`,
+      );
+
+      if (isActive) {
+        card.setAttribute("aria-haspopup", "dialog");
+      } else {
+        card.removeAttribute("aria-haspopup");
+      }
     });
 
     const artworkName = cards[currentIndex]
@@ -522,7 +527,6 @@ spriteDecks.forEach((deck) => {
   // Select side cards or enlarge the active card.
   cards.forEach((card, index) => {
     card.setAttribute("role", "button");
-    card.setAttribute("aria-haspopup", "dialog");
 
     card.addEventListener("click", () => {
       if (index === currentIndex) {
@@ -616,11 +620,12 @@ spriteDecks.forEach((deck) => {
   );
 
   // Recalculate positions when the gallery resizes.
-  const deckObserver = new ResizeObserver(() => {
-    updateDeck();
-  });
-
-  deckObserver.observe(stage);
+  if (typeof ResizeObserver !== "undefined") {
+    const deckObserver = new ResizeObserver(updateDeck);
+    deckObserver.observe(stage);
+  } else {
+    window.addEventListener("resize", updateDeck);
+  }
 
   // Initialize the deck.
   updateDeck();
@@ -634,7 +639,6 @@ spriteDecks.forEach((deck) => {
 });
 
 /* ===== UNIVERSAL WEBSITE CONTROLS ===== */
-// AI-assisted shared motion preference and accessible floating controls.
 
 const siteControls = document.querySelector(".site-controls");
 const backToTop = document.querySelector("#back-to-top");
@@ -663,6 +667,9 @@ if (siteControls && backToTop && motionToggle) {
   const navLogo = animatedImages.find(({ image }) =>
     image.closest(".site-logo"),
   );
+  const LOGO_PLAY_DURATION = 2800;
+  const LOGO_REST_DURATION = 30000;
+
   let logoTimer;
   let logoCycle = 0;
 
@@ -681,13 +688,16 @@ if (siteControls && backToTop && motionToggle) {
 
     logoTimer = setTimeout(() => {
       navLogo.image.src = navLogo.still;
-      logoTimer = setTimeout(playLogo, 30000);
-    }, 2800);
+      logoTimer = setTimeout(playLogo, LOGO_REST_DURATION);
+    }, LOGO_PLAY_DURATION);
   }
 
   document.addEventListener("visibilitychange", () => {
-    if (document.hidden) stopLogo();
-    else playLogo();
+    if (document.hidden) {
+      stopLogo();
+    } else if (page.dataset.motion !== "paused") {
+      playLogo();
+    }
   });
 
   // Update the icons to match the current theme and animation state.
@@ -782,10 +792,7 @@ if (siteControls && backToTop && motionToggle) {
 
     window.scrollTo({
       top: 0,
-      behavior:
-        page.dataset.motion === "paused" || systemMotion.matches
-          ? "instant"
-          : "smooth",
+      behavior: page.dataset.motion === "paused" ? "instant" : "smooth",
     });
   });
 
@@ -810,7 +817,6 @@ window.addEventListener("scroll", updateHeaderLogo, {
 updateHeaderLogo();
 
 /* ===== FULLSCREEN ARTWORK LIGHTBOX ===== */
-// AI-assisted accessible image enlargement.
 
 const imageLightbox = document.createElement("dialog");
 
@@ -846,7 +852,7 @@ let lightboxPreviousFocus = null;
 function openImageLightbox(image) {
   if (!image || imageLightbox.open) return;
 
-  lightboxPreviousFocus = document.activeElement;
+  lightboxPreviousFocus = image.closest(".deck-card") || image;
 
   lightboxImage.src = image.currentSrc || image.src;
   lightboxImage.alt = image.alt;
@@ -858,10 +864,7 @@ function openImageLightbox(image) {
       "#conswaption .carousel-slide:first-child img",
       "#fish-flop .carousel-slide:nth-child(3) img",
       "#fish-flop .carousel-slide:nth-child(5) img",
-      ".carousel-slide img[src*='/dillo-bowling/']:is(:not([src$='db-sketches.png']))",
-    ]
-      .slice(0, 5)
-      .join(","),
+    ].join(","),
   );
 
   const largerDilloArtwork =
@@ -886,8 +889,13 @@ function openImageLightbox(image) {
   lightboxImage.classList.toggle("lightbox-medium", slightlyLargerArtwork);
 
   const caption = image.closest("figure")?.querySelector("figcaption");
+  const captionCopy = caption?.cloneNode(true);
 
-  lightboxCaption.textContent = caption?.textContent.trim() || image.alt;
+  captionCopy
+    ?.querySelectorAll(".image-enlarge-hint")
+    .forEach((hint) => hint.remove());
+
+  lightboxCaption.textContent = captionCopy?.textContent.trim() || image.alt;
 
   lightboxImage.classList.toggle(
     "pixel-art",
@@ -926,8 +934,15 @@ imageLightbox.addEventListener("close", () => {
 });
 
 // Enable enlargement for project and process images.
+const standaloneArtworkSelector = [
+  ".case-study-hero img",
+  ".case-study-figure img",
+  ".studio-game img",
+  ".featured-project-art img",
+].join(", ");
+
 const expandableImages = document.querySelectorAll(
-  ".carousel-slide img, .case-study-hero img, .case-study-figure img, .studio-game img, .featured-project-art img",
+  `.carousel-slide img, ${standaloneArtworkSelector}`,
 );
 
 expandableImages.forEach((image) => {
@@ -968,21 +983,17 @@ document.querySelectorAll(".project-carousel").forEach((carousel) => {
 });
 
 // Add enlargement instructions beneath process and studio images.
-document
-  .querySelectorAll(
-    ".case-study-hero img, .case-study-figure img, .studio-game img, .featured-project-art img",
-  )
-  .forEach((image) => {
-    const hint = document.createElement("span");
+document.querySelectorAll(standaloneArtworkSelector).forEach((image) => {
+  const hint = document.createElement("span");
 
-    hint.className = "image-enlarge-hint";
-    hint.textContent = "Click or tap to enlarge.";
+  hint.className = "image-enlarge-hint";
+  hint.textContent = "Click or tap to enlarge.";
 
-    const caption = image.closest("figure")?.querySelector("figcaption");
+  const caption = image.closest("figure")?.querySelector("figcaption");
 
-    if (caption) {
-      caption.appendChild(hint);
-    } else {
-      image.after(hint);
-    }
-  });
+  if (caption) {
+    caption.appendChild(hint);
+  } else {
+    image.after(hint);
+  }
+});
