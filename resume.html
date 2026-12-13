@@ -3,17 +3,23 @@
   <head>
     <meta charset="UTF-8" />
     <script>
+      /* Prevent a flash of the incorrect color theme.
+       * Reference: https://css-tricks.com/flash-of-inaccurate-color-theme-fart/
+       */
       document.documentElement.classList.add("js");
-
+      let motionPaused = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       try {
-        const savedTheme = localStorage.getItem("portfolio-theme");
-
-        if (savedTheme === "dark") {
+        if (localStorage.getItem("portfolio-theme") === "dark") {
           document.documentElement.dataset.theme = "dark";
         }
+        const savedMotion = localStorage.getItem("portfolio-motion");
+        if (savedMotion === "paused" || savedMotion === "playing") {
+          motionPaused = savedMotion === "paused";
+        }
       } catch (error) {
-        // Default to light mode if localStorage is unavailable.
+        // Use default preferences if storage is unavailable.
       }
+      document.documentElement.dataset.motion = motionPaused ? "paused" : "playing";
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
@@ -27,10 +33,7 @@
 
     <!-- Initialize ScrollReveal before the page renders -->
     <script>
-      if (
-        typeof ScrollReveal !== "undefined" &&
-        !window.matchMedia("(prefers-reduced-motion: reduce)").matches
-      ) {
+      if (typeof ScrollReveal !== "undefined" && document.documentElement.dataset.motion !== "paused") {
         ScrollReveal();
       }
     </script>
@@ -42,11 +45,7 @@
     <header>
       <a class="site-logo" href="index.html" aria-label="Kevin Koch home">
         <picture>
-          <source
-            media="(prefers-reduced-motion: no-preference)"
-            srcset="images/clustresymbol.gif"
-          />
-          <img src="images/clustresymbol.png" alt="" />
+          <img src="images/clustresymbol-nav.png" data-animated-src="images/clustresymbol.gif" alt="" />
         </picture>
       </a>
 
@@ -289,6 +288,15 @@
     </footer>
 
     <!-- Local JavaScript -->
+    <!-- Universal website controls -->
+    <div class="site-controls" hidden>
+      <button id="back-to-top" class="site-control" type="button" aria-label="Back to top" title="Back to top" hidden>
+        <img src="images/decorations/back.png" alt="" width="16" height="16" />
+      </button>
+      <button id="motion-toggle" class="site-control" type="button" aria-label="Pause animations" title="Pause animations">
+        <img src="images/decorations/pause.png" alt="" width="16" height="16" />
+      </button>
+    </div>
     <script src="script.js" defer></script>
   </body>
 </html>

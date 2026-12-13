@@ -615,7 +615,6 @@ spriteDecks.forEach((deck) => {
   instructions.hidden = false;
 });
 
-
 /* ===== UNIVERSAL WEBSITE CONTROLS ===== */
 // AI-assisted shared motion preference and accessible floating controls.
 
@@ -642,13 +641,43 @@ if (siteControls && backToTop && motionToggle) {
     }),
   );
 
+  // Play the navigation logo once, then rest for 30 seconds.
+  const navLogo = animatedImages.find(({ image }) =>
+    image.closest(".site-logo"),
+  );
+  let logoTimer;
+  let logoCycle = 0;
+
+  function stopLogo() {
+    clearTimeout(logoTimer);
+    if (navLogo) navLogo.image.src = navLogo.still;
+  }
+
+  function playLogo() {
+    stopLogo();
+
+    if (!navLogo || page.dataset.motion === "paused" || document.hidden) return;
+
+    // A distinct URL restarts the GIF rather than reusing its playback state.
+    navLogo.image.src = `${navLogo.animated}?cycle=${Date.now()}-${++logoCycle}`;
+
+    logoTimer = setTimeout(() => {
+      navLogo.image.src = navLogo.still;
+      logoTimer = setTimeout(playLogo, 30000);
+    }, 2800);
+  }
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) stopLogo();
+    else playLogo();
+  });
+
   // Update the icons to match the current theme and animation state.
   function updateControlIcons() {
     const suffix = page.dataset.theme === "dark" ? "-dark" : "";
     const paused = page.dataset.motion === "paused";
 
-    backToTop.querySelector("img").src =
-      `images/decorations/back${suffix}.png`;
+    backToTop.querySelector("img").src = `images/decorations/back${suffix}.png`;
 
     motionToggle.querySelector("img").src =
       `images/decorations/${paused ? "play" : "pause"}${suffix}.png`;
@@ -673,12 +702,16 @@ if (siteControls && backToTop && motionToggle) {
     }
 
     animatedImages.forEach(({ image, still, animated }) => {
+      if (image === navLogo?.image) return;
       const next = paused ? still : animated;
 
       if (image.getAttribute("src") !== next) {
         image.src = next;
       }
     });
+
+    if (paused) stopLogo();
+    else playLogo();
 
     updateControlIcons();
   }
@@ -714,8 +747,7 @@ if (siteControls && backToTop && motionToggle) {
   // Display Back to Top after scrolling down 300 pixels.
   function updateBackToTop() {
     backToTop.hidden =
-      window.scrollY <= 300 &&
-      document.activeElement !== backToTop;
+      window.scrollY <= 300 && document.activeElement !== backToTop;
   }
 
   window.addEventListener("scroll", updateBackToTop, {
@@ -744,3 +776,17 @@ if (siteControls && backToTop && motionToggle) {
   updateBackToTop();
   siteControls.hidden = false;
 }
+
+/* ===== COMPACT LOGO ON SCROLL ===== */
+
+const siteHeader = document.querySelector("header");
+
+function updateHeaderLogo() {
+  siteHeader?.classList.toggle("is-scrolled", window.scrollY > 40);
+}
+
+window.addEventListener("scroll", updateHeaderLogo, {
+  passive: true,
+});
+
+updateHeaderLogo();

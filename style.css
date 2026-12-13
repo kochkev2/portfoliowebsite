@@ -2056,8 +2056,19 @@ html[data-motion="paused"], html[data-motion="paused"] *, html[data-motion="paus
 html[data-motion="paused"] #projects article:hover, html[data-motion="paused"] .site-control:hover, html[data-motion="paused"] .theme-toggle:hover { transform: none; }
 @media (prefers-reduced-motion: reduce) { .site-control { transition: none; } .site-control:hover { transform: none; } }
 
-/* Align the static logo when animations are paused */
-html[data-motion="paused"] .site-logo img {
-  position: relative;
-  top: 14px;
+
+/* ===== SCROLL-RESPONSIVE NAVIGATION LOGO ===== */
+.site-logo picture { transition: transform 0.25s ease; }
+header.is-scrolled .site-logo picture {
+  transform: translate(-50%, -59%) scale(0.70);
+}
+
+@media (max-width: 600px) {
+  header.is-scrolled .site-logo picture {
+    transform: translate(-50%, -50%) scale(0.60);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-logo picture { transition: none; }
 }
