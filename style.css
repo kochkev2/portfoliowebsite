@@ -2072,3 +2072,69 @@ header.is-scrolled .site-logo picture {
 @media (prefers-reduced-motion: reduce) {
   .site-logo picture { transition: none; }
 }
+
+/* ===== MOBILE LAYOUT AND ORIGINAL BORDER ARTWORK ===== */
+/* AI-assisted responsive refinements using original mobile sprites. */
+@media (max-width: 600px) {
+  :root { --pixel-edge-image: url("images/decorations/pixel-edge-mobile.png"); }
+  [data-theme="dark"] { --pixel-edge-image: url("images/decorations/pixel-edge-mobile-dark.png"); }
+
+  body {
+    min-height: 100vh;
+    padding: 12px 18px 76px;
+  }
+  body::before, body::after {
+    width: 32px;
+    background-size: 32px 128px;
+    background-position: top left;
+  }
+  header {
+    top: 8px;
+    padding: 6px 10px;
+    gap: 4px 8px;
+    margin-bottom: 24px;
+    min-height: 0;
+    border-radius: 20px;
+  }
+  header .site-logo { width: 44px; height: 44px; }
+  .site-logo picture {
+    width: 54px;
+    height: 72px;
+    transform: translate(-50%, -59%) scale(0.85);
+  }
+  header.is-scrolled .site-logo picture {
+    transform: translate(-50%, -59%) scale(0.70);
+  }
+  header nav ul { gap: 4px 12px; }
+  header nav a { display: inline-block; padding: 8px 0; font-size: 0.9rem; }
+  header::after, .site-footer::before { width: 64px; height: 32px; }
+  header::after { right: 12px; }
+  .site-footer::before { left: 12px; }
+  #intro { padding: 22px 14px; gap: 8px; margin-bottom: 24px; }
+  #intro .hero-title { margin-bottom: 16px; }
+  #intro .hero-welcome { font-size: 1rem; }
+  #about { margin-top: 24px; }
+  #projects { grid-template-columns: minmax(0, 1fr); }
+  #projects article { scroll-margin-top: 125px; }
+  .case-study-intro, .case-study-section, .studio-game { padding: 18px; }
+  .case-study-section:nth-child(even of .case-study-section) { padding-bottom: 50px; }
+  .case-study-meta { padding: 16px; }
+  .studio-coming-soon { padding: 24px 18px; }
+  .case-study-navigation a { max-width: 100%; overflow-wrap: anywhere; }
+  main { min-width: 0; overflow-wrap: break-word; }
+  .site-controls {
+    right: max(6px, env(safe-area-inset-right));
+    bottom: max(8px, env(safe-area-inset-bottom));
+    gap: 8px;
+  }
+  .site-control { width: 44px; height: 44px; }
+  .site-control img { width: 28px; height: 28px; }
+}
+@media (min-width: 360px) and (max-width: 600px) {
+  header { flex-wrap: nowrap; }
+  header .site-logo { margin-right: 0; }
+  header nav { order: 0; flex: 1; width: auto; min-width: 0; }
+  header nav ul { gap: 2px 8px; }
+  header nav a { font-size: clamp(0.75rem, 3.4vw, 0.9rem); }
+  header .theme-toggle { margin-left: 0; }
+}
