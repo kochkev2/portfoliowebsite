@@ -7,7 +7,9 @@
        * Reference: https://css-tricks.com/flash-of-inaccurate-color-theme-fart/
        */
       document.documentElement.classList.add("js");
-      let motionPaused = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let motionPaused = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
       try {
         if (localStorage.getItem("portfolio-theme") === "dark") {
           document.documentElement.dataset.theme = "dark";
@@ -19,7 +21,9 @@
       } catch (error) {
         // Use default preferences if storage is unavailable.
       }
-      document.documentElement.dataset.motion = motionPaused ? "paused" : "playing";
+      document.documentElement.dataset.motion = motionPaused
+        ? "paused"
+        : "playing";
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
@@ -33,7 +37,10 @@
 
     <!-- Initialize ScrollReveal before the page renders -->
     <script>
-      if (typeof ScrollReveal !== "undefined" && document.documentElement.dataset.motion !== "paused") {
+      if (
+        typeof ScrollReveal !== "undefined" &&
+        document.documentElement.dataset.motion !== "paused"
+      ) {
         ScrollReveal();
       }
     </script>
@@ -46,7 +53,11 @@
     <header>
       <a class="site-logo" href="index.html" aria-label="Kevin Koch home">
         <picture>
-          <img src="images/clustresymbol-nav.png" data-animated-src="images/clustresymbol.gif" alt="" />
+          <img
+            src="images/clustresymbol-nav.png"
+            data-animated-src="images/clustresymbol.gif"
+            alt=""
+          />
         </picture>
       </a>
 
@@ -526,10 +537,10 @@
             <p>
               The original concept for HiveBlinds came from my time in Spain,
               where I spent a lot of time playing different card games and quite
-              a bit of Balatro on my phone. I wanted to
-              see just how much we could accomplish with an ordinary deck of
-              cards. Our official deck is meant to look super cool and bring the
-              world to life, but anyone can play without it!
+              a bit of Balatro on my phone. I wanted to see just how much we
+              could accomplish with an ordinary deck of cards. Our official deck
+              is meant to look super cool and bring the world to life, but
+              anyone can play without it!
             </p>
           </details>
 
@@ -573,7 +584,8 @@
             <div class="carousel-viewport">
               <figure class="carousel-slide">
                 <img
-                  src="images/projects/shroom-to-breathe/screenshots/stb-grow-static.png" data-animated-src="images/projects/shroom-to-breathe/screenshots/stb-grow.gif"
+                  src="images/projects/shroom-to-breathe/screenshots/stb-grow-static.png"
+                  data-animated-src="images/projects/shroom-to-breathe/screenshots/stb-grow.gif"
                   alt="Animated celebration revealing newly grown Shrümlings"
                   width="432"
                   height="864"
@@ -672,7 +684,8 @@
           <h4>My Contributions</h4>
           <ul class="project-contributions">
             <li>
-              Developed the original concept and designed the app’s core gameplay systems.
+              Developed the original concept and designed the app’s core
+              gameplay systems.
             </li>
             <li>
               Created 55 unique Shrümlings, alongside their animations,
@@ -932,7 +945,8 @@
                   height="361"
                 />
                 <figcaption>
-                  A darker aquarium level showcasing light and contrasting artwork.
+                  A darker aquarium level showcasing light and contrasting
+                  artwork.
                 </figcaption>
               </figure>
 
@@ -1027,9 +1041,8 @@
               could work alongside 3D artwork. Most of my sprites needed
               alternate orientations to properly communicate which way they were
               facing when flipped, which was a really interesting challenge! I
-              loved seeing
-              the two art styles come together to create our little aquarium
-              worlds.
+              loved seeing the two art styles come together to create our little
+              aquarium worlds.
             </p>
           </details>
 
@@ -1230,7 +1243,8 @@
             <div class="carousel-viewport">
               <figure class="carousel-slide">
                 <img
-                  src="images/projects/dillo-bowling/db-firing-static.png" data-animated-src="images/projects/dillo-bowling/db-firing.gif"
+                  src="images/projects/dillo-bowling/db-firing-static.png"
+                  data-animated-src="images/projects/dillo-bowling/db-firing.gif"
                   alt="Armadillos launched toward cactus enemies across bowling lanes"
                 />
                 <figcaption>
@@ -1240,7 +1254,8 @@
 
               <figure class="carousel-slide">
                 <img
-                  src="images/projects/dillo-bowling/db-selection-static.png" data-animated-src="images/projects/dillo-bowling/db-selection.gif"
+                  src="images/projects/dillo-bowling/db-selection-static.png"
+                  data-animated-src="images/projects/dillo-bowling/db-selection.gif"
                   alt="Armadillo selection screen with wanted posters for cactus enemies"
                 />
                 <figcaption>
@@ -1271,7 +1286,8 @@
 
               <figure class="carousel-slide">
                 <img
-                  src="images/projects/dillo-bowling/db-sketches.png"
+                  src="images/projects/dillo-bowling/db-sketches-cropped.png"
+                  data-full-src="images/projects/dillo-bowling/db-sketches.png"
                   alt="Hand-drawn world map and character concept sketches"
                 />
                 <figcaption>
@@ -1385,10 +1401,23 @@
 
     <!-- Universal website controls -->
     <div class="site-controls" hidden>
-      <button id="back-to-top" class="site-control" type="button" aria-label="Back to top" title="Back to top" hidden>
+      <button
+        id="back-to-top"
+        class="site-control"
+        type="button"
+        aria-label="Back to top"
+        title="Back to top"
+        hidden
+      >
         <img src="images/decorations/back.png" alt="" width="16" height="16" />
       </button>
-      <button id="motion-toggle" class="site-control" type="button" aria-label="Pause animations" title="Pause animations">
+      <button
+        id="motion-toggle"
+        class="site-control"
+        type="button"
+        aria-label="Pause animations"
+        title="Pause animations"
+      >
         <img src="images/decorations/pause.png" alt="" width="16" height="16" />
       </button>
     </div>

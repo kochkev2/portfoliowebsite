@@ -854,7 +854,7 @@ function openImageLightbox(image) {
 
   lightboxPreviousFocus = image.closest(".deck-card") || image;
 
-  lightboxImage.src = image.currentSrc || image.src;
+  lightboxImage.src = image.dataset.fullSrc || image.currentSrc || image.src;
   lightboxImage.alt = image.alt;
   // Individual lightbox artwork sizing.
   const largerArtwork = image.matches(
