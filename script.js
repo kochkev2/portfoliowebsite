@@ -104,7 +104,7 @@ if (projectGarden) {
     "tinted-isle": {
       name: "Tinted Isle",
       description:
-        "Uncover the world of a pixel-art island by managing a spectrum of colorful crops!",
+        "Uncover the world of a secret island by managing a spectrum of colorful crops!",
       sprout: "images/garden/ti-sprout.png",
       flower: "images/garden/ti-flower.png",
     },
@@ -135,7 +135,7 @@ if (projectGarden) {
     "fish-flop": {
       name: "Fish Flop",
       description:
-        "Dive into a world of miniature aquariums where a change in perspective can make all the difference!",
+        "Dive into a playground of miniature aquariums where a change in perspective can make all the difference!",
       sprout: "images/garden/ff-sprout.png",
       flower: "images/garden/ff-flower.png",
     },

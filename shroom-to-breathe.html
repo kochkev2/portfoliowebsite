@@ -7,9 +7,7 @@
        * Reference: https://css-tricks.com/flash-of-inaccurate-color-theme-fart/
        */
       document.documentElement.classList.add("js");
-      let motionPaused = window.matchMedia(
-        "(prefers-reduced-motion: reduce)",
-      ).matches;
+      let motionPaused = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       try {
         if (localStorage.getItem("portfolio-theme") === "dark") {
           document.documentElement.dataset.theme = "dark";
@@ -21,9 +19,7 @@
       } catch (error) {
         // Use default preferences if storage is unavailable.
       }
-      document.documentElement.dataset.motion = motionPaused
-        ? "paused"
-        : "playing";
+      document.documentElement.dataset.motion = motionPaused ? "paused" : "playing";
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="author" content="Kevin Koch" />
@@ -31,10 +27,7 @@
     <script src="https://unpkg.com/scrollreveal@4.0.9/dist/scrollreveal.min.js"></script>
     <!-- Initialize ScrollReveal before the page renders -->
     <script>
-      if (
-        typeof ScrollReveal !== "undefined" &&
-        document.documentElement.dataset.motion !== "paused"
-      ) {
+      if (typeof ScrollReveal !== "undefined" && document.documentElement.dataset.motion !== "paused") {
         ScrollReveal();
       }
     </script>
@@ -51,11 +44,7 @@
     <header>
       <a class="site-logo" href="index.html" aria-label="Kevin Koch home">
         <picture>
-          <img
-            src="images/clustresymbol-nav.png"
-            data-animated-src="images/clustresymbol.gif"
-            alt=""
-          />
+          <img src="images/clustresymbol-nav.png" data-animated-src="images/clustresymbol.gif" alt="" />
         </picture>
       </a>
 
@@ -253,7 +242,8 @@
           start to finish! I found that many existing productivity apps either
           lacked meaningful gamification or relied on AI-generated artwork. I
           wanted to take a crack at creating something that addressed these
-          shortcomings while also being an app I would genuinely enjoy using
+          shortcomings by combining rewarding gameplay, original pixel art, and
+          healthy productivity habits into an app I would genuinely enjoy using
           myself.
         </p>
 
@@ -338,8 +328,7 @@
 
         <figure class="case-study-figure">
           <img
-            src="images/projects/shroom-to-breathe/process/stb-tipsy-static.png"
-            data-animated-src="images/projects/shroom-to-breathe/process/stb-tipsy.gif"
+            src="images/projects/shroom-to-breathe/process/stb-tipsy-static.png" data-animated-src="images/projects/shroom-to-breathe/process/stb-tipsy.gif"
             alt="Animated in-game view of Tipsy the Sign and optional guidance"
             width="432"
             height="864"
@@ -360,14 +349,13 @@
           particularly proud of how consistently we've maintained the game's
           cozy atmosphere across its artwork, interface, music, and sound
           effects. With our release planned for early January 2027, I'm excited
-          to continue expanding the world of Shroom to Breathe based on player
-          reception.
+          to see how players make their Playgrounds their own and continue
+          expanding the world of Shroom to Breathe based on their feedback.
         </p>
 
         <figure class="case-study-figure">
           <img
-            src="images/projects/shroom-to-breathe/process/stb-designs-static.png"
-            data-animated-src="images/projects/shroom-to-breathe/process/stb-designs.gif"
+            src="images/projects/shroom-to-breathe/process/stb-designs-static.png" data-animated-src="images/projects/shroom-to-breathe/process/stb-designs.gif"
             alt="Animated sheet of 55 pixel art mushroom characters arranged by color and tier"
             width="640"
             height="1408"
@@ -399,23 +387,10 @@
     </footer>
     <!-- Universal website controls -->
     <div class="site-controls" hidden>
-      <button
-        id="back-to-top"
-        class="site-control"
-        type="button"
-        aria-label="Back to top"
-        title="Back to top"
-        hidden
-      >
+      <button id="back-to-top" class="site-control" type="button" aria-label="Back to top" title="Back to top" hidden>
         <img src="images/decorations/back.png" alt="" width="16" height="16" />
       </button>
-      <button
-        id="motion-toggle"
-        class="site-control"
-        type="button"
-        aria-label="Pause animations"
-        title="Pause animations"
-      >
+      <button id="motion-toggle" class="site-control" type="button" aria-label="Pause animations" title="Pause animations">
         <img src="images/decorations/pause.png" alt="" width="16" height="16" />
       </button>
     </div>

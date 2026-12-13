@@ -7,9 +7,7 @@
        * Reference: https://css-tricks.com/flash-of-inaccurate-color-theme-fart/
        */
       document.documentElement.classList.add("js");
-      let motionPaused = window.matchMedia(
-        "(prefers-reduced-motion: reduce)",
-      ).matches;
+      let motionPaused = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       try {
         if (localStorage.getItem("portfolio-theme") === "dark") {
           document.documentElement.dataset.theme = "dark";
@@ -21,9 +19,7 @@
       } catch (error) {
         // Use default preferences if storage is unavailable.
       }
-      document.documentElement.dataset.motion = motionPaused
-        ? "paused"
-        : "playing";
+      document.documentElement.dataset.motion = motionPaused ? "paused" : "playing";
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="author" content="Kevin Koch" />
@@ -33,10 +29,7 @@
 
     <!-- Initialize ScrollReveal before the page renders -->
     <script>
-      if (
-        typeof ScrollReveal !== "undefined" &&
-        document.documentElement.dataset.motion !== "paused"
-      ) {
+      if (typeof ScrollReveal !== "undefined" && document.documentElement.dataset.motion !== "paused") {
         ScrollReveal();
       }
     </script>
@@ -53,11 +46,7 @@
     <header>
       <a class="site-logo" href="index.html" aria-label="Kevin Koch home">
         <picture>
-          <img
-            src="images/clustresymbol-nav.png"
-            data-animated-src="images/clustresymbol.gif"
-            alt=""
-          />
+          <img src="images/clustresymbol-nav.png" data-animated-src="images/clustresymbol.gif" alt="" />
         </picture>
       </a>
 
@@ -262,7 +251,9 @@
           crops solely around their profitability, I designed them around the
           concept of <strong>setup and reward</strong>, encouraging players to
           experiment with crop combinations, environmental conditions, and
-          garden layouts.
+          garden layouts. I want players to feel rewarded for discovering clever
+          interactions between crops rather than simply planting whichever crop
+          makes the most money.
         </p>
 
         <figure class="case-study-hero">
@@ -309,10 +300,10 @@
         <h2>Artistic Direction</h2>
 
         <p>
-          I have created nearly all of the game's artwork, with around 60 crops
-          illustrated so far. Having grown considerably as a pixel artist
-          throughout development, I am revisiting my original assets with
-          stronger hue contrast, improved coloration, and greater detail. I'm
+          I have created the vast majority of the game's artwork, with around 60
+          crops illustrated so far. Having grown considerably as a pixel artist
+          throughout development, I've been revisiting my original assets with
+          stronger hue contrast, more vibrant colors, and greater detail. I'm
           particularly proud of how our merchant ships have turned out!
         </p>
 
@@ -343,8 +334,7 @@
 
         <figure class="case-study-hero">
           <img
-            src="images/projects/tinted-isle/process/ti-uiwork-static.png"
-            data-animated-src="images/projects/tinted-isle/process/ti-uiwork.gif"
+            src="images/projects/tinted-isle/process/ti-uiwork-static.png" data-animated-src="images/projects/tinted-isle/process/ti-uiwork.gif"
             alt="Animated development build showing the gardening grid and updated pixel art interface"
             width="800"
             height="450"
@@ -381,23 +371,10 @@
 
     <!-- Universal website controls -->
     <div class="site-controls" hidden>
-      <button
-        id="back-to-top"
-        class="site-control"
-        type="button"
-        aria-label="Back to top"
-        title="Back to top"
-        hidden
-      >
+      <button id="back-to-top" class="site-control" type="button" aria-label="Back to top" title="Back to top" hidden>
         <img src="images/decorations/back.png" alt="" width="16" height="16" />
       </button>
-      <button
-        id="motion-toggle"
-        class="site-control"
-        type="button"
-        aria-label="Pause animations"
-        title="Pause animations"
-      >
+      <button id="motion-toggle" class="site-control" type="button" aria-label="Pause animations" title="Pause animations">
         <img src="images/decorations/pause.png" alt="" width="16" height="16" />
       </button>
     </div>
