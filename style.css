@@ -2446,3 +2446,82 @@ img[src$="hb-playtest.jpg"] {
     max-height: 70vh;
   }
 }
+
+/* ===== HOMEPAGE FEATURED PROJECT ===== */
+
+#featured-project {
+  max-width: 1150px;
+  margin: 40px auto;
+}
+
+#featured-project > h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.featured-project-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+
+  padding: 24px;
+  background-color: var(--soft-cyan);
+  border: 2px solid var(--pacific-cyan);
+  border-radius: 25px;
+  box-shadow: 0 4px 8px rgba(36, 22, 19, 0.15);
+}
+
+.featured-project-art {
+  margin: 0;
+  min-width: 0;
+}
+
+.featured-project-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 15px;
+  image-rendering: pixelated;
+}
+
+.featured-project-content {
+  min-width: 0;
+}
+
+.featured-project-content h3 {
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+
+.featured-project-content p {
+  line-height: 1.6;
+}
+
+.featured-project-content .project-link {
+  display: inline-block;
+  margin-top: 12px;
+}
+
+@media (min-width: 900px) {
+  .featured-project-card {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    padding: 35px;
+    gap: 35px;
+  }
+}
+
+.featured-project-card {
+  position: relative;
+}
+
+.featured-project-card .flower-top-right {
+  top: 0;
+  right: 0;
+}
+
+.featured-project-card .flower-bottom-left {
+  bottom: -8px;
+  left: -8px;
+}

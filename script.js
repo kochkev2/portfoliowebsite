@@ -927,7 +927,7 @@ imageLightbox.addEventListener("close", () => {
 
 // Enable enlargement for project and process images.
 const expandableImages = document.querySelectorAll(
-  ".carousel-slide img, .case-study-hero img, .case-study-figure img, .studio-game img",
+  ".carousel-slide img, .case-study-hero img, .case-study-figure img, .studio-game img, .featured-project-art img",
 );
 
 expandableImages.forEach((image) => {
@@ -970,7 +970,7 @@ document.querySelectorAll(".project-carousel").forEach((carousel) => {
 // Add enlargement instructions beneath process and studio images.
 document
   .querySelectorAll(
-    ".case-study-hero img, .case-study-figure img, .studio-game img",
+    ".case-study-hero img, .case-study-figure img, .studio-game img, .featured-project-art img",
   )
   .forEach((image) => {
     const hint = document.createElement("span");
