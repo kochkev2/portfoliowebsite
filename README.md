@@ -1,54 +1,111 @@
-# Kevin Koch Portfolio
 
-This repository contains my personal game design and development portfolio.
+# Kevin Koch | Game Development Portfolio
 
-## About Me
+[Live Portfolio](https://kevinkochportfolio.netlify.app/)
 
-I am a Games & Interactive Media and Spanish student at Michigan State University with interests in game design, pixel art, UI/UX design, and collaborative game development.
+## About
+- Game designer, developer, and pixel artist at Michigan State University.
+- Degrees in Games and Interactive Media and Spanish.
+- Portfolio purpose: showcase artwork, games, design processes, and leadership.
+- Personal goal: make the website itself a playful, memorable experience.
 
-## Featured Projects
+## Technologies
+- HTML5, CSS3, and vanilla JavaScript
+- CSS Grid, Flexbox, custom properties, and media queries
+- ScrollReveal and DM Sans
+- GitHub Codespaces, Git, Netlify, and Prettier
+- Aseprite and Pixquare for original artwork
 
-The portfolio currently showcases five projects:
+## Website Structure
+- Home — introduction, pixel art showcase, about me, featured project
+- Projects — interactive Project Garden and seven game previews
+- Case Studies — Tinted Isle, HiveBlinds, and Shroom to Breathe
+- Resume — professional experience and downloadable PDF
+- Clustre Studio — studio identity and ongoing projects
 
-- **Tinted Isle** — A strategic point-and-click gardening simulator focused on growing, discovering, and trading unique plants.
-- **ConSwaption** — A physical memory card game about matching ingredients and crafting potions to defeat rival wizards.
-- **Hive Blinds** — A strategic trick-taking card game built around influencing four competing hivemind races.
-- **Shroom to Breathe** — A time-management and mental wellness app that rewards productivity with collectible mushroom creatures.
-- **Fish Flop** — A 2.5D pixel-art puzzle platformer built around rotating fish tanks and changing perspective to solve puzzles.
+## Features
+- Interactive Project Garden with seven discoverable plants.
+- Seven independent project carousels and four fanned artwork galleries.
+- Fullscreen artwork lightboxes with keyboard and touch support.
+- Persistent light and dark themes with original decorative artwork.
+- Universal animation controls and reduced-motion support.
+- Animated navigation logo that periodically plays and shrinks on scroll.
+- Mobile-first layouts with breakpoints at 600, 900, 1100, and 1200px.
 
-## Technologies Used
+## Design and Development
+- Original pixel art branding, warm rose colors, and cyan accents.
+- Game-like interactions reflecting my background as a game designer.
+- Three detailed case studies showcasing my development process.
+- Professor feedback: improved navigation, artwork presentation,
+  homepage content, resume organization, and accessibility.
+- Performance improvements: lossless WebP conversion, lazy loading,
+  deferred animations, layout stabilization, and font optimization.
+- Repository cleanup: 19 obsolete assets removed, reducing size by 38%.
 
-- HTML5 for semantic page structure
-- CSS3 for styling and responsive design
-- CSS Grid for project card layouts
-- Flexbox for navigation and header layouts
-- CSS custom properties for consistent colors and spacing
-- Media queries for responsive design
-- Git and GitHub for version control
-- Netlify for website deployment
+## Testing and Accessibility
+- Semantic HTML, descriptive alt text, ARIA labels, and skip links.
+- Keyboard navigation, focus management, and motion preferences.
+- Tested across six viewport sizes, Chrome, Firefox, Edge, and iPhone Safari.
+- All seven HTML pages and the shared stylesheet passed W3C validation.
 
-## Responsive Design
+| Page | Desktop Performance | Mobile Performance |
+| --- | ---: | ---: |
+| Home | 100 | 98 |
+| Projects | 100 | 99 |
+| Tinted Isle | 100 | 99 |
+| HiveBlinds | 100 | 96 |
+| Shroom to Breathe | 100 | 100 |
+| Resume | 100 | 100 |
+| Clustre Studio | 100 | 100 |
+| Average | 100 | 98.9 |
 
-This portfolio uses a mobile-first approach
+All 14 final PageSpeed assessments:
+- Accessibility: 100
+- Best Practices: 100
+- SEO: 100
 
-- **Mobile (below 600px):** Single-column project layout with the logo and navigation stacked vertically.
-- **Tablet (600px and above):** Two-column project layout with adjusted spacing and image sizes.
-- **Desktop (900px and above):** Tinted Isle spans both columns as the featured project, and the header displays the logo and navigation horizontally.
-- **Large Desktop (1200px and above):** Increased padding, spacing, and typography sizes for larger screens.
+Additional documentation: [Accessibility](ACCESSIBILITY.md) and
+[Content Inventory](CONTENT.md).
 
-CSS Grid organizes the project cards, while Flexbox controls the header and navigation. Project images resize automatically while maintaining their original proportions.
+## Artwork and Credits
+- Original portfolio artwork, branding, sprites, and animations by Kevin Koch.
+- Permission obtained to showcase collaborative projects.
+- Fish Flop team credits: https://starrcat.itch.io/fish-flop
+- No AI-generated artwork.
 
-## Portfolio
+## Resources
+- [ScrollReveal](https://scrollrevealjs.org/)
+- [DM Sans](https://fonts.google.com/specimen/DM+Sans)
+- [CSS-Tricks — Theme Flash Prevention](https://css-tricks.com/flash-of-inaccurate-color-theme-fart/)
+- [MDN — Set](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set)
+- [MDN — Progress](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/progress)
+- [MDN — Dataset](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/dataset)
+- [The Odin Project](https://www.theodinproject.com/)
+- [Modern CSS Solutions](https://moderncss.dev/)
+- [Strider Toll — Portfolio Inspiration](https://stridertoll.com/#projects)
+- [PageSpeed Insights](https://pagespeed.web.dev/)
+- [W3C HTML Validator](https://validator.w3.org/nu/)
+- [W3C CSS Validator](https://jigsaw.w3.org/css-validator/)
 
-**Live Site:** [View my portfolio on Netlify](https://kevinkochportfolio.netlify.app/)
+## AI Usage
+Tool: ChatGPT (OpenAI) — https://chatgpt.com/
 
-## Contact
+Scope of assistance:
+- HTML: page structure, semantic markup, and reusable components.
+- CSS: styling, responsive layouts, themes, and artwork integration.
+- JavaScript: interactive systems, debugging, and code refinement.
+- Accessibility: auditing, keyboard interactions, ARIA, and focus management.
+- Performance: image conversion, loading optimization, and layout stability.
+- Testing: regression checklists, result analysis, and repository auditing.
+- Documentation: CONTENT.md, ACCESSIBILITY.md, and README planning.
 
-- **Email:** kochkev2@msu.edu
-- **GitHub:** [kochkev2](https://github.com/kochkev2)
+Affected files: all seven HTML pages, style.css, script.js,
+image asset processing, CONTENT.md, and ACCESSIBILITY.md.
 
-## Author
+Personal contributions:
+- Original artwork, creative direction, game designs, and project information.
+- Reviewing, understanding, implementing, modifying, and testing AI-assisted code.
+- Content approval, professor feedback, version control, and deployment.
+- Personal authorship of the final README.
 
-Kevin Koch  
-Games & Interactive Media and Spanish  
-Michigan State University
+All documentation is based on my own artwork, development experiences, design decisions, and testing results. ChatGPT assisted with organizing this information, including drafting portions of CONTENT.md and ACCESSIBILITY.md. All documentation has been personally reviewed and approved by me.
