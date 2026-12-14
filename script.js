@@ -663,6 +663,57 @@ if (siteControls && backToTop && motionToggle) {
     }),
   );
 
+  // Track animated artwork near the visible area.
+const nearbyAnimatedImages = new Set();
+
+function updateAnimatedArtwork() {
+  const paused = page.dataset.motion === "paused";
+
+  animatedImages.forEach(({ image, still, animated }) => {
+    if (image.closest(".site-logo")) return;
+
+    const isNearby =
+      image.id === "hero-sprite" ||
+      nearbyAnimatedImages.has(image);
+
+    const next = !paused && isNearby ? animated : still;
+
+    if (image.getAttribute("src") !== next) {
+      image.src = next;
+    }
+  });
+}
+
+if ("IntersectionObserver" in window) {
+  const animationObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          nearbyAnimatedImages.add(entry.target);
+        } else {
+          nearbyAnimatedImages.delete(entry.target);
+        }
+      });
+
+      updateAnimatedArtwork();
+    },
+    {
+      rootMargin: "200px 0px",
+      threshold: 0,
+    },
+  );
+
+  animatedImages.forEach(({ image }) => {
+    if (!image.closest(".site-logo")) {
+      animationObserver.observe(image);
+    }
+  });
+} else {
+  animatedImages.forEach(({ image }) => {
+    nearbyAnimatedImages.add(image);
+  });
+}
+
   // Play the navigation logo once, then rest for 30 seconds.
   const navLogo = animatedImages.find(({ image }) =>
     image.closest(".site-logo"),
@@ -729,14 +780,7 @@ if (siteControls && backToTop && motionToggle) {
       page.classList.remove("sr");
     }
 
-    animatedImages.forEach(({ image, still, animated }) => {
-      if (image === navLogo?.image) return;
-      const next = paused ? still : animated;
-
-      if (image.getAttribute("src") !== next) {
-        image.src = next;
-      }
-    });
+    updateAnimatedArtwork();
 
     if (paused) stopLogo();
     else playLogo();

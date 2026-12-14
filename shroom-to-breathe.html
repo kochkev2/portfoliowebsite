@@ -24,13 +24,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="author" content="Kevin Koch" />
     <!-- Third-party JavaScript library: ScrollReveal -->
-    <script src="https://unpkg.com/scrollreveal@4.0.9/dist/scrollreveal.min.js"></script>
-    <!-- Initialize ScrollReveal before the page renders -->
-    <script>
-      if (typeof ScrollReveal !== "undefined" && document.documentElement.dataset.motion !== "paused") {
-        ScrollReveal();
-      }
-    </script>
+    <script
+      src="https://unpkg.com/scrollreveal@4.0.9/dist/scrollreveal.min.js"
+      defer
+    ></script>
 
     <link rel="icon" type="image/png" href="images/decorations/flower.png" />
     <link rel="stylesheet" href="style.css" />
@@ -45,7 +42,7 @@
     <header>
       <a class="site-logo" href="index.html" aria-label="Kevin Koch home">
         <picture>
-          <img src="images/clustresymbol-nav.png" data-animated-src="images/clustresymbol.gif" alt="" />
+          <img src="images/clustresymbol-nav.png" data-animated-src="images/clustresymbol.gif" alt="" width="192" height="256" />
         </picture>
       </a>
 
@@ -249,7 +246,7 @@
         </p>
 
         <figure class="case-study-figure">
-          <img
+          <img loading="lazy"
             src="images/projects/shroom-to-breathe/process/stb-inspiration.webp"
             alt="Hand-drawn app screens, color progression and early gameplay notes"
             width="2048"
@@ -275,7 +272,7 @@
         </p>
 
         <figure class="case-study-figure">
-          <img
+          <img loading="lazy"
             src="images/projects/shroom-to-breathe/process/stb-wireframes.png"
             alt="Early Playground sketch beside two in-game screens showing the interface and growth reward"
             width="544"
@@ -302,7 +299,7 @@
         </p>
 
         <figure class="case-study-figure">
-          <img
+          <img loading="lazy"
             src="images/projects/shroom-to-breathe/process/stb-chances.png"
             alt="Early probability bars and a two-roll diagram for finding a shiny red Shrümling"
             width="620"
@@ -328,7 +325,7 @@
         </p>
 
         <figure class="case-study-figure">
-          <img
+          <img loading="lazy"
             src="images/projects/shroom-to-breathe/process/stb-tipsy-static.webp" data-animated-src="images/projects/shroom-to-breathe/process/stb-tipsy.gif"
             alt="Animated in-game view of Tipsy the Sign and optional guidance"
             width="432"
@@ -355,7 +352,7 @@
         </p>
 
         <figure class="case-study-figure">
-          <img
+          <img loading="lazy"
             src="images/projects/shroom-to-breathe/process/stb-designs-static.png" data-animated-src="images/projects/shroom-to-breathe/process/stb-designs.gif"
             alt="Animated sheet of 55 pixel art mushroom characters arranged by color and tier"
             width="640"

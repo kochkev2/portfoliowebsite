@@ -28,12 +28,10 @@
     />
     <meta name="author" content="Kevin Koch" />
     <!-- Third-party JavaScript library: ScrollReveal -->
-    <script src="https://unpkg.com/scrollreveal@4.0.9/dist/scrollreveal.min.js"></script>
-    <script>
-      if (typeof ScrollReveal !== "undefined" && document.documentElement.dataset.motion !== "paused") {
-        ScrollReveal();
-      }
-    </script>
+    <script
+      src="https://unpkg.com/scrollreveal@4.0.9/dist/scrollreveal.min.js"
+      defer
+    ></script>
     <link rel="icon" type="image/png" href="images/decorations/flower.png" />
     <link rel="stylesheet" href="style.css" />
     <title>Clustre Studio | Kevin Koch</title>
@@ -43,7 +41,7 @@
     <header>
       <a class="site-logo" href="index.html" aria-label="Kevin Koch home">
         <picture>
-          <img src="images/clustresymbol-nav.png" data-animated-src="images/clustresymbol.gif" alt="" />
+          <img src="images/clustresymbol-nav.png" data-animated-src="images/clustresymbol.gif" alt="" width="192" height="256" />
         </picture>
       </a>
       <nav id="menu" class="wayfinder" aria-label="Main navigation">
@@ -59,7 +57,7 @@
     </header>
     <main id="clustre-studio" tabindex="-1">
       <section class="studio-intro">
-        <img class="studio-emblem" src="images/clustresymbol.png" alt="" />
+        <img class="studio-emblem" src="images/clustresymbol.png" alt="" width="192" height="192" />
         <h1>Clustre Studio</h1>
         <p class="studio-tagline">Colorful minds. Meaningful games.</p>
         <p>Cluster, as in a unique collection of things brought together. Lustre, as in shine and brilliance. Together, you get Clustre: a collaboration of creative minds dedicated to making colorful and meaningful games!</p>
@@ -70,14 +68,14 @@
         <div class="studio-game-grid">
           <article class="studio-game">
             <h3>Tinted Isle</h3>
-            <img src="images/projects/tinted-isle/screenshots/ti-cover.png" alt="Colorful crops growing in Tinted Isle's island garden" />
+            <img loading="lazy" src="images/projects/tinted-isle/screenshots/ti-cover.png" alt="Colorful crops growing in Tinted Isle's island garden" width="768" height="432" />
             <p class="studio-game-type">Strategic Gardening Simulator | PC</p>
             <p>Grow colorful crops, trade with a diverse cast of merchants, and expand your very own island garden!</p>
             <a class="project-link" href="tinted-isle.html">View Tinted Isle</a>
           </article>
           <article class="studio-game">
             <h3>Shroom to Breathe</h3>
-            <img src="images/projects/shroom-to-breathe/screenshots/stb-playground.png" alt="Shrümlings in a Shroom to Breathe Playground" />
+            <img loading="lazy" src="images/projects/shroom-to-breathe/screenshots/stb-playground.png" alt="Shrümlings in a Shroom to Breathe Playground" width="1080" height="2160" />
             <p class="studio-game-type">Idle Collectathon &amp; Productivity App | Mobile</p>
             <p>Grow adorable little mushroom creatures called Shrümlings by spending time away from your phone!</p>
             <a class="project-link" href="shroom-to-breathe.html">View Shroom to Breathe</a>

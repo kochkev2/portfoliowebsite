@@ -25,14 +25,10 @@
     <meta name="author" content="Kevin Koch" />
 
     <!-- Third-party JavaScript library: ScrollReveal -->
-    <script src="https://unpkg.com/scrollreveal@4.0.9/dist/scrollreveal.min.js"></script>
-
-    <!-- Initialize ScrollReveal before the page renders -->
-    <script>
-      if (typeof ScrollReveal !== "undefined" && document.documentElement.dataset.motion !== "paused") {
-        ScrollReveal();
-      }
-    </script>
+    <script
+      src="https://unpkg.com/scrollreveal@4.0.9/dist/scrollreveal.min.js"
+      defer
+    ></script>
 
     <link rel="icon" type="image/png" href="images/decorations/flower.png" />
     <link rel="stylesheet" href="style.css" />
@@ -47,7 +43,7 @@
     <header>
       <a class="site-logo" href="index.html" aria-label="Kevin Koch home">
         <picture>
-          <img src="images/clustresymbol-nav.png" data-animated-src="images/clustresymbol.gif" alt="" />
+          <img src="images/clustresymbol-nav.png" data-animated-src="images/clustresymbol.gif" alt="" width="192" height="256" />
         </picture>
       </a>
 
@@ -240,7 +236,7 @@
         </p>
 
         <figure class="case-study-figure">
-          <img src="images/projects/hive-blinds/process/hb-comparison.webp" alt="Standard ace of spades beside the illustrated Esodoxy ace" width="726" height="487" />
+          <img loading="lazy" src="images/projects/hive-blinds/process/hb-comparison.webp" alt="Standard ace of spades beside the illustrated Esodoxy ace" width="726" height="487" />
           <figcaption>A standard playing card alongside its HiveBlinds equivalent.</figcaption>
         </figure>
       </section>
@@ -258,7 +254,7 @@
         </p>
 
         <figure class="case-study-figure">
-          <img src="images/projects/hive-blinds/process/hb-scoring.png" alt="Faction scoring chart showing four different card rank orders" width="1120" height="595" />
+          <img loading="lazy" src="images/projects/hive-blinds/process/hb-scoring.png" alt="Faction scoring chart showing four different card rank orders" width="1120" height="595" />
           <figcaption>Faction-specific card hierarchies change the relative strength of cards.</figcaption>
         </figure>
       </section>
@@ -276,7 +272,7 @@
         </p>
 
         <figure class="case-study-figure">
-          <img src="images/projects/hive-blinds/process/hb-civilizations.png" alt="Written descriptions of the four factions and their philosophies" width="802" height="479" />
+          <img loading="lazy" src="images/projects/hive-blinds/process/hb-civilizations.png" alt="Written descriptions of the four factions and their philosophies" width="802" height="479" />
           <figcaption>The four civilizations and their original written descriptions.</figcaption>
         </figure>
       </section>
@@ -294,7 +290,7 @@
         </p>
 
         <figure class="case-study-figure">
-          <img src="images/projects/hive-blinds/process/hb-languages.webp" alt="Handwritten glyphs and language construction notes for four factions" width="2048" height="2048" />
+          <img loading="lazy" src="images/projects/hive-blinds/process/hb-languages.webp" alt="Handwritten glyphs and language construction notes for four factions" width="2048" height="2048" />
           <figcaption>Original development sketches for the four writing systems.</figcaption>
         </figure>
       </section>
@@ -312,7 +308,7 @@
         </p>
 
         <figure class="case-study-figure">
-          <img src="images/projects/hive-blinds/process/hb-playtest.jpg" alt="Players holding illustrated HiveBlinds cards around a tabletop galaxy board" width="2048" height="1536" />
+          <img loading="lazy" src="images/projects/hive-blinds/process/hb-playtest.jpg" alt="Players holding illustrated HiveBlinds cards around a tabletop galaxy board" width="2048" height="1536" />
           <figcaption>Physical playtesting using the custom-illustrated HiveBlinds deck.</figcaption>
         </figure>
 

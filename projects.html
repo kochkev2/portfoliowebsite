@@ -33,17 +33,10 @@
     <meta name="author" content="Kevin Koch" />
 
     <!-- Third-party JavaScript library: ScrollReveal -->
-    <script src="https://unpkg.com/scrollreveal@4.0.9/dist/scrollreveal.min.js"></script>
-
-    <!-- Initialize ScrollReveal before the page renders -->
-    <script>
-      if (
-        typeof ScrollReveal !== "undefined" &&
-        document.documentElement.dataset.motion !== "paused"
-      ) {
-        ScrollReveal();
-      }
-    </script>
+    <script
+      src="https://unpkg.com/scrollreveal@4.0.9/dist/scrollreveal.min.js"
+      defer
+    ></script>
 
     <link rel="icon" type="image/png" href="images/decorations/flower.png" />
     <link rel="stylesheet" href="style.css" />
@@ -58,6 +51,8 @@
             src="images/clustresymbol-nav.png"
             data-animated-src="images/clustresymbol.gif"
             alt=""
+            width="192"
+            height="256"
           />
         </picture>
       </a>
@@ -269,7 +264,7 @@
               </figure>
 
               <figure class="carousel-slide">
-                <img
+                <img loading="lazy"
                   src="images/projects/tinted-isle/screenshots/ti-merchants.png"
                   alt="Nine colorful merchant ships viewed from above"
                   width="874"
@@ -279,7 +274,7 @@
               </figure>
 
               <figure class="carousel-slide">
-                <img
+                <img loading="lazy"
                   src="images/projects/tinted-isle/screenshots/ti-merchants2.png"
                   alt="Nine pixel art merchant characters in different colors"
                   width="352"
@@ -291,7 +286,7 @@
               </figure>
 
               <figure class="carousel-slide">
-                <img
+                <img loading="lazy"
                   src="images/projects/tinted-isle/screenshots/ti-crops.png"
                   alt="Nine crop colors shown across growth stages"
                   width="576"
@@ -303,7 +298,7 @@
               </figure>
 
               <figure class="carousel-slide">
-                <img
+                <img loading="lazy"
                   src="images/projects/tinted-isle/screenshots/ti-crops2.png"
                   alt="Rows of earlier crops in varied color combinations"
                   width="704"
@@ -423,7 +418,7 @@
           >
             <div class="carousel-viewport">
               <figure class="carousel-slide">
-                <img
+                <img loading="lazy"
                   src="images/projects/hive-blinds/screenshots/hb-coverplay.jpg"
                   alt="A hand of illustrated HiveBlinds cards in front of a multiplayer tabletop game"
                   width="2048"
@@ -436,9 +431,11 @@
               </figure>
 
               <figure class="carousel-slide">
-                <img
+                <img loading="lazy"
                   src="images/projects/hive-blinds/screenshots/hb-cards.webp"
                   alt="All 52 pixel art playing cards across four colored suits"
+                  width="4074"
+                  height="3392"
                 />
                 <figcaption>
                   The complete HiveBlinds playing card deck.
@@ -446,9 +443,11 @@
               </figure>
 
               <figure class="carousel-slide">
-                <img
+                <img loading="lazy"
                   src="images/projects/hive-blinds/screenshots/hb-board.jpg"
                   alt="Playing cards arranged on a virtual tabletop in Tabletop Simulator"
+                  width="1920"
+                  height="1080"
                 />
                 <figcaption>
                   A HiveBlinds playtesting setup in Tabletop Simulator.
@@ -456,9 +455,11 @@
               </figure>
 
               <figure class="carousel-slide">
-                <img
+                <img loading="lazy"
                   src="images/projects/hive-blinds/screenshots/hb-symbols.png"
                   alt="Four pixel art suit symbols representing the four hivemind civilizations"
+                  width="1032"
+                  height="384"
                 />
                 <figcaption>
                   Custom suit symbols for the four competing civilizations.
@@ -466,9 +467,11 @@
               </figure>
 
               <figure class="carousel-slide">
-                <img
+                <img loading="lazy"
                   src="images/projects/hive-blinds/screenshots/cardsizetestback.png"
                   alt="HiveBlinds playing card back design"
+                  width="726"
+                  height="1014"
                 />
                 <figcaption>
                   The reverse side of the official HiveBlinds deck.
@@ -584,7 +587,7 @@
           >
             <div class="carousel-viewport">
               <figure class="carousel-slide">
-                <img
+                <img loading="lazy"
                   src="images/projects/shroom-to-breathe/screenshots/stb-grow-static.png"
                   data-animated-src="images/projects/shroom-to-breathe/screenshots/stb-grow.gif"
                   alt="Animated celebration revealing newly grown Shrümlings"
@@ -597,7 +600,7 @@
               </figure>
 
               <figure class="carousel-slide">
-                <img
+                <img loading="lazy"
                   src="images/projects/shroom-to-breathe/screenshots/stb-playground.png"
                   alt="Colorful mushroom creatures roaming a grassy Playground"
                   width="1024"
@@ -610,7 +613,7 @@
               </figure>
 
               <figure class="carousel-slide">
-                <img
+                <img loading="lazy"
                   src="images/projects/shroom-to-breathe/screenshots/stb-timer.png"
                   alt="Mystery mushroom silhouette above a countdown reading 29:49"
                   width="1024"
@@ -623,7 +626,7 @@
               </figure>
 
               <figure class="carousel-slide">
-                <img
+                <img loading="lazy"
                   src="images/projects/shroom-to-breathe/screenshots/stb-merging.png"
                   alt="Two yellow Shrümlings on tree stumps with arrows pointing toward a third stump"
                   width="1024"
@@ -636,7 +639,7 @@
               </figure>
 
               <figure class="carousel-slide">
-                <img
+                <img loading="lazy"
                   src="images/projects/shroom-to-breathe/screenshots/stb-collection.png"
                   alt="Collection grid showing discovered mushrooms and silhouettes of undiscovered designs"
                   width="1024"
@@ -758,15 +761,17 @@
           >
             <div class="carousel-viewport">
               <figure class="carousel-slide">
-                <img
+                <img loading="lazy"
                   src="images/projects/conswaption/cs-cover.png"
                   alt="ConSwaption promotional artwork featuring the game logo"
+                  width="445"
+                  height="157"
                 />
                 <figcaption>ConSwaption promotional artwork.</figcaption>
               </figure>
 
               <figure class="carousel-slide">
-                <img
+                <img loading="lazy"
                   src="images/projects/conswaption/cs-design.webp"
                   alt="Color-coded potion and ingredient cards arranged in a large sheet"
                   width="2048"
@@ -778,7 +783,7 @@
               </figure>
 
               <figure class="carousel-slide">
-                <img
+                <img loading="lazy"
                   src="images/projects/conswaption/cs-ingredients.png"
                   alt="Rows of original pixel art ingredients grouped by color"
                   width="1344"
@@ -790,7 +795,7 @@
               </figure>
 
               <figure class="carousel-slide">
-                <img
+                <img loading="lazy"
                   src="images/projects/conswaption/cs-potions.png"
                   alt="Three potion recipes with ingredient combinations and gameplay effects"
                   width="716"
@@ -802,7 +807,7 @@
               </figure>
 
               <figure class="carousel-slide">
-                <img
+                <img loading="lazy"
                   src="images/projects/conswaption/cs-gameplay.jpg"
                   alt="Players handling printed cards around a tabletop memory grid"
                   width="2048"
@@ -916,7 +921,7 @@
           >
             <div class="carousel-viewport">
               <figure class="carousel-slide">
-                <img
+                <img loading="lazy"
                   src="images/projects/fish-flop/ff-cover.png"
                   alt="Fish Flop logo between two colorful fish against a blue bubble background"
                   width="1193"
@@ -926,7 +931,7 @@
               </figure>
 
               <figure class="carousel-slide">
-                <img
+                <img loading="lazy"
                   src="images/projects/fish-flop/ff-tank.webp"
                   alt="Two pixel art divers among three-dimensional aquarium decorations"
                   width="1420"
@@ -939,7 +944,7 @@
               </figure>
 
               <figure class="carousel-slide">
-                <img
+                <img loading="lazy"
                   src="images/projects/fish-flop/ff-dark.png"
                   alt="Dark aquarium with an anglerfish, illuminated objects and a diver"
                   width="724"
@@ -952,7 +957,7 @@
               </figure>
 
               <figure class="carousel-slide">
-                <img
+                <img loading="lazy"
                   src="images/projects/fish-flop/ff-characters.png"
                   alt="Green and blue pixel art divers alongside matching colored objects"
                   width="958"
@@ -965,7 +970,7 @@
               </figure>
 
               <figure class="carousel-slide">
-                <img
+                <img loading="lazy"
                   src="images/projects/fish-flop/ff-sprites.webp"
                   alt="Pixel art sheet of aquarium textures, decorations and alternate object orientations"
                   width="703"
@@ -1081,9 +1086,11 @@
           >
             <div class="carousel-viewport">
               <figure class="carousel-slide">
-                <img
+                <img loading="lazy"
                   src="images/projects/feathered-peril/fp-cover.png"
                   alt="Feathered Peril promotional artwork featuring the game logo"
+                  width="886"
+                  height="892"
                 />
                 <figcaption>
                   Feathered Peril promotional artwork and logo.
@@ -1091,7 +1098,7 @@
               </figure>
 
               <figure class="carousel-slide">
-                <img
+                <img loading="lazy"
                   src="images/projects/feathered-peril/fp-infographic.webp"
                   alt="Promotional infographic showing the dome experience and mobile quiz interface"
                   width="1151"
@@ -1104,7 +1111,7 @@
               </figure>
 
               <figure class="carousel-slide">
-                <img
+                <img loading="lazy"
                   src="images/projects/feathered-peril/fp-storyboard.webp"
                   alt="Projected storyboard showing forest, city and beach migration phases"
                   width="946"
@@ -1117,7 +1124,7 @@
               </figure>
 
               <figure class="carousel-slide">
-                <img
+                <img loading="lazy"
                   src="images/projects/feathered-peril/fp-flowsheet.png"
                   alt="Flowchart showing player choices, bird survival, points and emotional responses"
                   width="1153"
@@ -1130,7 +1137,7 @@
               </figure>
 
               <figure class="carousel-slide">
-                <img
+                <img loading="lazy"
                   src="images/projects/feathered-peril/fp-scoreboard.png"
                   alt="Leaderboard mockup with player scores and a mobile phone preview"
                   width="956"
@@ -1243,10 +1250,12 @@
           >
             <div class="carousel-viewport">
               <figure class="carousel-slide">
-                <img
+                <img loading="lazy"
                   src="images/projects/dillo-bowling/db-firing-static.png"
                   data-animated-src="images/projects/dillo-bowling/db-firing.gif"
                   alt="Armadillos launched toward cactus enemies across bowling lanes"
+                  width="800"
+                  height="450"
                 />
                 <figcaption>
                   Current gameplay prototype showcasing physics-based combat.
@@ -1254,10 +1263,12 @@
               </figure>
 
               <figure class="carousel-slide">
-                <img
+                <img loading="lazy"
                   src="images/projects/dillo-bowling/db-selection-static.png"
                   data-animated-src="images/projects/dillo-bowling/db-selection.gif"
                   alt="Armadillo selection screen with wanted posters for cactus enemies"
+                  width="800"
+                  height="450"
                 />
                 <figcaption>
                   The armadillo selection interface and enemy preview system.
@@ -1265,9 +1276,11 @@
               </figure>
 
               <figure class="carousel-slide">
-                <img
+                <img loading="lazy"
                   src="images/projects/dillo-bowling/db-dillosprites.png"
                   alt="Pixel art armadillos with varied costumes, poses and abilities"
+                  width="1536"
+                  height="768"
                 />
                 <figcaption>
                   Original armadillo character designs featuring exaggerated
@@ -1276,9 +1289,11 @@
               </figure>
 
               <figure class="carousel-slide">
-                <img
+                <img loading="lazy"
                   src="images/projects/dillo-bowling/db-cacti.png"
                   alt="Colorful pixel art cactus enemies with varied shapes and textures"
+                  width="1468"
+                  height="984"
                 />
                 <figcaption>
                   Original cactus enemy designs featuring colorful mutations.
@@ -1286,10 +1301,12 @@
               </figure>
 
               <figure class="carousel-slide">
-                <img
+                <img loading="lazy"
                   src="images/projects/dillo-bowling/db-sketches-cropped.png"
                   data-full-src="images/projects/dillo-bowling/db-sketches.webp"
                   alt="Hand-drawn world map and character concept sketches"
+                  width="875"
+                  height="638"
                 />
                 <figcaption>
                   Early concept sketches exploring character designs and the

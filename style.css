@@ -1867,6 +1867,7 @@ header nav ul {
 .studio-game img {
   display: block;
   width: 100%;
+  height: auto;
   aspect-ratio: 16 / 9;
   object-fit: contain;
   border-radius: 12px;

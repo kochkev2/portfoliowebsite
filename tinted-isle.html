@@ -25,14 +25,10 @@
     <meta name="author" content="Kevin Koch" />
 
     <!-- Third-party JavaScript library: ScrollReveal -->
-    <script src="https://unpkg.com/scrollreveal@4.0.9/dist/scrollreveal.min.js"></script>
-
-    <!-- Initialize ScrollReveal before the page renders -->
-    <script>
-      if (typeof ScrollReveal !== "undefined" && document.documentElement.dataset.motion !== "paused") {
-        ScrollReveal();
-      }
-    </script>
+    <script
+      src="https://unpkg.com/scrollreveal@4.0.9/dist/scrollreveal.min.js"
+      defer
+    ></script>
 
     <link rel="icon" type="image/png" href="images/decorations/flower.png" />
     <link rel="stylesheet" href="style.css" />
@@ -47,7 +43,7 @@
     <header>
       <a class="site-logo" href="index.html" aria-label="Kevin Koch home">
         <picture>
-          <img src="images/clustresymbol-nav.png" data-animated-src="images/clustresymbol.gif" alt="" />
+          <img src="images/clustresymbol-nav.png" data-animated-src="images/clustresymbol.gif" alt="" width="192" height="256" />
         </picture>
       </a>
 
@@ -101,6 +97,8 @@
                 <img
                   src="images/projects/tinted-isle/sprites/redboat.png"
                   alt="Red merchant ship pixel art"
+                  width="126"
+                  height="224"
                 />
                 <figcaption>Red merchant ship</figcaption>
               </figure>
@@ -109,6 +107,8 @@
                 <img
                   src="images/projects/tinted-isle/sprites/orangeboat.png"
                   alt="Orange merchant ship pixel art"
+                  width="126"
+                  height="204"
                 />
                 <figcaption>Orange merchant ship</figcaption>
               </figure>
@@ -117,6 +117,8 @@
                 <img
                   src="images/projects/tinted-isle/sprites/yellowboat.png"
                   alt="Yellow merchant ship pixel art"
+                  width="156"
+                  height="212"
                 />
                 <figcaption>Yellow merchant ship</figcaption>
               </figure>
@@ -125,6 +127,8 @@
                 <img
                   src="images/projects/tinted-isle/sprites/greenboat.png"
                   alt="Green merchant ship pixel art"
+                  width="124"
+                  height="212"
                 />
                 <figcaption>Green merchant ship</figcaption>
               </figure>
@@ -133,6 +137,8 @@
                 <img
                   src="images/projects/tinted-isle/sprites/blueboat.png"
                   alt="Blue merchant ship pixel art"
+                  width="96"
+                  height="214"
                 />
                 <figcaption>Blue merchant ship</figcaption>
               </figure>
@@ -141,6 +147,8 @@
                 <img
                   src="images/projects/tinted-isle/sprites/indigoboat.png"
                   alt="Indigo merchant ship pixel art"
+                  width="110"
+                  height="220"
                 />
                 <figcaption>Indigo merchant ship</figcaption>
               </figure>
@@ -149,6 +157,8 @@
                 <img
                   src="images/projects/tinted-isle/sprites/purpleboat.png"
                   alt="Purple merchant ship pixel art"
+                  width="114"
+                  height="218"
                 />
                 <figcaption>Violet merchant ship</figcaption>
               </figure>
@@ -157,6 +167,8 @@
                 <img
                   src="images/projects/tinted-isle/sprites/pinkboat.png"
                   alt="Pink merchant ship pixel art"
+                  width="156"
+                  height="180"
                 />
                 <figcaption>Pink merchant ship</figcaption>
               </figure>
@@ -165,6 +177,8 @@
                 <img
                   src="images/projects/tinted-isle/sprites/brownboat.png"
                   alt="Brown merchant ship pixel art"
+                  width="114"
+                  height="224"
                 />
                 <figcaption>Brown merchant ship</figcaption>
               </figure>
@@ -231,7 +245,7 @@
         </p>
 
         <figure class="case-study-hero">
-          <img
+          <img loading="lazy"
             src="images/projects/tinted-isle/process/ti-tools.png"
             alt="Pixel art gardening tools with alternate outlines and effects"
             width="768"
@@ -258,7 +272,7 @@
         </p>
 
         <figure class="case-study-hero">
-          <img
+          <img loading="lazy"
             src="images/projects/tinted-isle/process/ti-design.png"
             alt="Spreadsheet listing crop entries, color traits and primary and secondary effects"
             width="1558"
@@ -284,7 +298,7 @@
         </p>
 
         <figure class="case-study-hero">
-          <img
+          <img loading="lazy"
             src="images/projects/tinted-isle/process/ti-mechanics.png"
             alt="Terminology spreadsheet with shorthand and colored grid diagrams of affected plots"
             width="1053"
@@ -309,7 +323,7 @@
         </p>
 
         <figure class="case-study-hero">
-          <img
+          <img loading="lazy"
             src="images/projects/tinted-isle/process/ti-evolution.png"
             alt="Earlier and updated greenhouse and shop sprites side by side"
             width="352"
@@ -334,7 +348,7 @@
         </p>
 
         <figure class="case-study-hero">
-          <img
+          <img loading="lazy"
             src="images/projects/tinted-isle/process/ti-uiwork-static.png" data-animated-src="images/projects/tinted-isle/process/ti-uiwork.gif"
             alt="Animated development build showing the gardening grid and updated pixel art interface"
             width="800"
