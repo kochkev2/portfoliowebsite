@@ -1,38 +1,145 @@
-# Kevin Koch Portfolio
+# Kevin Koch Portfolio — Content Inventory
 
-Kevin is a game designer, developer, and pixel artist studying Games & Interactive Media and Spanish at Michigan State University.
+## Purpose
 
-My interest in game development comes from wanting to create experiences that are fun, memorable, and especially meaningful to players. I have worked on projects individually and as part of multidisciplinary teams, taking on roles in 2D and 3D design, UI/UX design, production, leadership, and development.
+A professional game development portfolio showcasing my work as a game designer, developer, pixel artist, and multidisciplinary team leader.
 
-I am very fond of pixel art and am always actively working to improve my own pixel style for the games I design.
+The portfolio emphasizes original artwork, meaningful game mechanics, creative problem-solving, and the development process behind each project.
 
-## Projects
+## Target Audience
+
+- Game development studios and recruiters
+- Game designers, artists, and potential collaborators
+- Academic and professional contacts
+- Players interested in my projects
+
+## Homepage — index.html
+
+- Personal introduction
+- Original animated pixel art character
+- Interactive Pixel Art Showcase featuring seven artwork collections
+- About Me section covering my interests, education, and leadership experience
+- Featured Project: Tinted Isle
+- Contact information
+
+## Projects — projects.html
+
+An interactive Project Garden allows visitors to discover seven games by growing individual plants.
+
+Each project includes an overview, development information, personal contributions, artwork galleries, and design reflections.
 
 ### Tinted Isle
 
-A puzzly gardening simulator
+Strategic top-down gardening simulator for PC.
 
-### ConSwaption
+Players cultivate colorful crops, discover unique plant combinations, and trade with merchants to expand their island.
 
-A fast-paced magical card game
+### HiveBlinds
 
-### Hive Blinds
+Strategic trick-taking tabletop card game.
 
-A strategic invasion card game
+Players manipulate the balance of power between four fictional hivemind civilizations through changing card hierarchies and alliances.
 
 ### Shroom to Breathe
 
-A cozy mental wellness app
+Idle collectathon and productivity app for iOS and Android.
+
+Players earn rewards for spending time away from their phones, discovering Shrümlings and customizing their Playgrounds.
+
+### ConSwaption
+
+Strategic memory and potion-crafting tabletop card game.
+
+Players collect ingredients and craft magical potions in a competitive alchemy duel.
 
 ### Fish Flop
 
-A silly platformer with a twist
+2.5D pixel art puzzle platformer for PC and browser.
+
+Players manipulate their perspective, switch characters, and interact with miniature aquarium environments.
 
 ### Feathered Peril
 
-An ecological dome-projected game
+Educational multiplayer game show designed for a planetarium dome and mobile devices.
+
+Players learn about bird migration through collaborative and competitive gameplay.
+
+### 'Dillo Bowling
+
+Physics-based arcade and tower defense game.
+
+Players launch armadillos against irradiated cactus enemies in a colorful world inspired by mid-century American advertising.
+
+## Detailed Case Studies
+
+### Tinted Isle — tinted-isle.html
+
+- Project Overview
+- Designing 280+ Unique Crops
+- Managing Mechanical Complexity
+- Artistic Direction
+- Production and Leadership
+
+### HiveBlinds — hive-blinds.html
+
+- Project Overview
+- Reinventing Trick-Taking
+- Designing Four Civilizations
+- Artistic Direction and Worldbuilding
+- Playtesting and Iteration
+
+### Shroom to Breathe — shroom-to-breathe.html
+
+- Project Overview
+- Rewarding Time Away
+- Designing a Collectathon
+- Creating a Cozy Experience
+- Development and Reflection
+
+Each case study includes project metadata, original artwork, development documentation, design decisions, and navigation between related projects.
+
+## Resume — resume.html
+
+- Game Development Experience
+- Skills
+- Leadership & Service
+- Education
+- Honors & Awards
+- Downloadable PDF resume
+
+The website resume prioritizes experience relevant to game development. The downloadable PDF retains additional employment experience.
+
+## Clustre Studio — clustre-studio.html
+
+- Studio introduction and name origin
+- Studio identity and creative mission
+- Tinted Isle
+- Shroom to Breathe
+- Future studio developments
+
+## Shared Content and Features
+
+- Consistent navigation and footer
+- Original pixel art branding and decorative elements
+- Light and dark themes
+- Animation playback controls
+- Interactive artwork galleries
+- Fullscreen image lightboxes
+- Responsive layouts
+- Back-to-top navigation
 
 ## Contact
 
 Kevin Koch
-kochkev2@msu.edu
+
+- Email: kochkev2@msu.edu
+- GitHub: https://github.com/kochkev2
+
+## Content Maintenance
+
+- Update project development statuses as milestones are reached.
+- Update resume information following graduation and professional developments.
+- Maintain accurate descriptions of individual and collaborative contributions.
+- Preserve descriptive alternative text when replacing artwork.
+- Update project links when games become publicly available.
+- Keep artwork attribution and development documentation current.
