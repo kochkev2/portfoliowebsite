@@ -875,7 +875,7 @@ function openImageLightbox(image) {
 
   const largerProcessArtwork = [
     "ti-evolution.png",
-    "hb-languages.png",
+    "hb-languages.webp",
     "stb-wireframes.png",
   ].some((filename) => artworkSource.endsWith(filename));
 
