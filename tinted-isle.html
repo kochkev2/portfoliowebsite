@@ -7,7 +7,9 @@
        * Reference: https://css-tricks.com/flash-of-inaccurate-color-theme-fart/
        */
       document.documentElement.classList.add("js");
-      let motionPaused = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let motionPaused = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
       try {
         if (localStorage.getItem("portfolio-theme") === "dark") {
           document.documentElement.dataset.theme = "dark";
@@ -19,7 +21,9 @@
       } catch (error) {
         // Use default preferences if storage is unavailable.
       }
-      document.documentElement.dataset.motion = motionPaused ? "paused" : "playing";
+      document.documentElement.dataset.motion = motionPaused
+        ? "paused"
+        : "playing";
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="author" content="Kevin Koch" />
@@ -31,6 +35,12 @@
     ></script>
 
     <link rel="icon" type="image/png" href="images/decorations/flower.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;display=swap"
+    />
     <link rel="stylesheet" href="style.css" />
     <title>Tinted Isle | Kevin Koch</title>
     <meta
@@ -43,7 +53,13 @@
     <header>
       <a class="site-logo" href="index.html" aria-label="Kevin Koch home">
         <picture>
-          <img src="images/clustresymbol-nav.png" data-animated-src="images/clustresymbol.gif" alt="" width="192" height="256" />
+          <img
+            src="images/clustresymbol-nav.png"
+            data-animated-src="images/clustresymbol.gif"
+            alt=""
+            width="192"
+            height="256"
+          />
         </picture>
       </a>
 
@@ -203,8 +219,8 @@
             </div>
 
             <p class="deck-instructions" hidden>
-              Select a card, use the navigation buttons or arrow keys, or swipe
-              to browse.
+              Browse using the arrows, side cards, or swipe. Select the center
+              card to enlarge.
             </p>
           </div>
         </div>
@@ -245,7 +261,8 @@
         </p>
 
         <figure class="case-study-hero">
-          <img loading="lazy"
+          <img
+            loading="lazy"
             src="images/projects/tinted-isle/process/ti-tools.png"
             alt="Pixel art gardening tools with alternate outlines and effects"
             width="768"
@@ -272,7 +289,8 @@
         </p>
 
         <figure class="case-study-hero">
-          <img loading="lazy"
+          <img
+            loading="lazy"
             src="images/projects/tinted-isle/process/ti-design.png"
             alt="Spreadsheet listing crop entries, color traits and primary and secondary effects"
             width="1558"
@@ -298,7 +316,8 @@
         </p>
 
         <figure class="case-study-hero">
-          <img loading="lazy"
+          <img
+            loading="lazy"
             src="images/projects/tinted-isle/process/ti-mechanics.png"
             alt="Terminology spreadsheet with shorthand and colored grid diagrams of affected plots"
             width="1053"
@@ -323,7 +342,8 @@
         </p>
 
         <figure class="case-study-hero">
-          <img loading="lazy"
+          <img
+            loading="lazy"
             src="images/projects/tinted-isle/process/ti-evolution.png"
             alt="Earlier and updated greenhouse and shop sprites side by side"
             width="352"
@@ -348,8 +368,10 @@
         </p>
 
         <figure class="case-study-hero">
-          <img loading="lazy"
-            src="images/projects/tinted-isle/process/ti-uiwork-static.png" data-animated-src="images/projects/tinted-isle/process/ti-uiwork.gif"
+          <img
+            loading="lazy"
+            src="images/projects/tinted-isle/process/ti-uiwork-static.png"
+            data-animated-src="images/projects/tinted-isle/process/ti-uiwork.gif"
             alt="Animated development build showing the gardening grid and updated pixel art interface"
             width="800"
             height="450"
@@ -386,10 +408,23 @@
 
     <!-- Universal website controls -->
     <div class="site-controls" hidden>
-      <button id="back-to-top" class="site-control" type="button" aria-label="Back to top" title="Back to top" hidden>
+      <button
+        id="back-to-top"
+        class="site-control"
+        type="button"
+        aria-label="Back to top"
+        title="Back to top"
+        hidden
+      >
         <img src="images/decorations/back.png" alt="" width="16" height="16" />
       </button>
-      <button id="motion-toggle" class="site-control" type="button" aria-label="Pause animations" title="Pause animations">
+      <button
+        id="motion-toggle"
+        class="site-control"
+        type="button"
+        aria-label="Pause animations"
+        title="Pause animations"
+      >
         <img src="images/decorations/pause.png" alt="" width="16" height="16" />
       </button>
     </div>

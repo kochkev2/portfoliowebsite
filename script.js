@@ -235,7 +235,7 @@ if (projectGarden) {
 
   updateGardenProgress();
 
-  projectGarden.hidden = false;
+  projectGarden.inert = false;
 }
 
 /* ===== PROJECT IMAGE CAROUSELS ===== */
@@ -435,6 +435,14 @@ spriteDecks.forEach((deck) => {
 
   let currentIndex = 0;
 
+  const cardButtons = cards.map((card) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "deck-card-button";
+    card.appendChild(button);
+    return button;
+  });
+
   deck.classList.add("is-enhanced");
 
   function updateDeck() {
@@ -479,21 +487,22 @@ spriteDecks.forEach((deck) => {
       card.style.setProperty("--card-layer", cards.length - distance);
 
       card.classList.toggle("is-active", isActive);
-      card.tabIndex = isActive ? 0 : -1;
+      const button = cardButtons[index];
+      button.tabIndex = isActive ? 0 : -1;
 
       const artworkLabel =
         card.querySelector("figcaption")?.textContent.trim() ||
         `Artwork ${index + 1}`;
 
-      card.setAttribute(
+      button.setAttribute(
         "aria-label",
         `${isActive ? "Enlarge" : "Select"} artwork: ${artworkLabel}`,
       );
 
       if (isActive) {
-        card.setAttribute("aria-haspopup", "dialog");
+        button.setAttribute("aria-haspopup", "dialog");
       } else {
-        card.removeAttribute("aria-haspopup");
+        button.removeAttribute("aria-haspopup");
       }
     });
 
@@ -525,21 +534,15 @@ spriteDecks.forEach((deck) => {
   });
 
   // Select side cards or enlarge the active card.
-  cards.forEach((card, index) => {
-    card.setAttribute("role", "button");
-
-    card.addEventListener("click", () => {
+  cardButtons.forEach((button, index) => {
+    button.addEventListener("click", () => {
       if (index === currentIndex) {
-        openImageLightbox(card.querySelector("img"));
+        openImageLightbox(cards[index].querySelector("img"));
       } else {
         selectCard(index);
-      }
-    });
-
-    card.addEventListener("keydown", (event) => {
-      if (event.key === "Enter" || event.key === " ") {
-        event.preventDefault();
-        card.click();
+        cardButtons[currentIndex].focus({
+          preventScroll: true,
+        });
       }
     });
   });
@@ -571,12 +574,12 @@ spriteDecks.forEach((deck) => {
 
     event.preventDefault();
 
-    const cardHadFocus = cards.includes(document.activeElement);
+    const cardHadFocus = cardButtons.includes(document.activeElement);
 
     selectCard(targetIndex);
 
     if (cardHadFocus) {
-      cards[currentIndex].focus({ preventScroll: true });
+      cardButtons[currentIndex].focus({ preventScroll: true });
     }
   });
 
@@ -664,55 +667,54 @@ if (siteControls && backToTop && motionToggle) {
   );
 
   // Track animated artwork near the visible area.
-const nearbyAnimatedImages = new Set();
+  const nearbyAnimatedImages = new Set();
 
-function updateAnimatedArtwork() {
-  const paused = page.dataset.motion === "paused";
+  function updateAnimatedArtwork() {
+    const paused = page.dataset.motion === "paused";
 
-  animatedImages.forEach(({ image, still, animated }) => {
-    if (image.closest(".site-logo")) return;
+    animatedImages.forEach(({ image, still, animated }) => {
+      if (image.closest(".site-logo")) return;
 
-    const isNearby =
-      image.id === "hero-sprite" ||
-      nearbyAnimatedImages.has(image);
+      const isNearby =
+        image.id === "hero-sprite" || nearbyAnimatedImages.has(image);
 
-    const next = !paused && isNearby ? animated : still;
+      const next = !paused && isNearby ? animated : still;
 
-    if (image.getAttribute("src") !== next) {
-      image.src = next;
-    }
-  });
-}
+      if (image.getAttribute("src") !== next) {
+        image.src = next;
+      }
+    });
+  }
 
-if ("IntersectionObserver" in window) {
-  const animationObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          nearbyAnimatedImages.add(entry.target);
-        } else {
-          nearbyAnimatedImages.delete(entry.target);
-        }
-      });
+  if ("IntersectionObserver" in window) {
+    const animationObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            nearbyAnimatedImages.add(entry.target);
+          } else {
+            nearbyAnimatedImages.delete(entry.target);
+          }
+        });
 
-      updateAnimatedArtwork();
-    },
-    {
-      rootMargin: "200px 0px",
-      threshold: 0,
-    },
-  );
+        updateAnimatedArtwork();
+      },
+      {
+        rootMargin: "200px 0px",
+        threshold: 0,
+      },
+    );
 
-  animatedImages.forEach(({ image }) => {
-    if (!image.closest(".site-logo")) {
-      animationObserver.observe(image);
-    }
-  });
-} else {
-  animatedImages.forEach(({ image }) => {
-    nearbyAnimatedImages.add(image);
-  });
-}
+    animatedImages.forEach(({ image }) => {
+      if (!image.closest(".site-logo")) {
+        animationObserver.observe(image);
+      }
+    });
+  } else {
+    animatedImages.forEach(({ image }) => {
+      nearbyAnimatedImages.add(image);
+    });
+  }
 
   // Play the navigation logo once, then rest for 30 seconds.
   const navLogo = animatedImages.find(({ image }) =>
@@ -896,7 +898,9 @@ let lightboxPreviousFocus = null;
 function openImageLightbox(image) {
   if (!image || imageLightbox.open) return;
 
-  lightboxPreviousFocus = image.closest(".deck-card") || image;
+  lightboxPreviousFocus =
+  image.closest(".deck-card")?.querySelector(".deck-card-button") ||
+  image;
 
   lightboxImage.src = image.dataset.fullSrc || image.currentSrc || image.src;
   lightboxImage.alt = image.alt;

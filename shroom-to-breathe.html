@@ -7,7 +7,9 @@
        * Reference: https://css-tricks.com/flash-of-inaccurate-color-theme-fart/
        */
       document.documentElement.classList.add("js");
-      let motionPaused = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let motionPaused = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
       try {
         if (localStorage.getItem("portfolio-theme") === "dark") {
           document.documentElement.dataset.theme = "dark";
@@ -19,7 +21,9 @@
       } catch (error) {
         // Use default preferences if storage is unavailable.
       }
-      document.documentElement.dataset.motion = motionPaused ? "paused" : "playing";
+      document.documentElement.dataset.motion = motionPaused
+        ? "paused"
+        : "playing";
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="author" content="Kevin Koch" />
@@ -30,6 +34,12 @@
     ></script>
 
     <link rel="icon" type="image/png" href="images/decorations/flower.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;display=swap"
+    />
     <link rel="stylesheet" href="style.css" />
     <title>Shroom to Breathe | Kevin Koch</title>
     <meta
@@ -42,7 +52,13 @@
     <header>
       <a class="site-logo" href="index.html" aria-label="Kevin Koch home">
         <picture>
-          <img src="images/clustresymbol-nav.png" data-animated-src="images/clustresymbol.gif" alt="" width="192" height="256" />
+          <img
+            src="images/clustresymbol-nav.png"
+            data-animated-src="images/clustresymbol.gif"
+            alt=""
+            width="192"
+            height="256"
+          />
         </picture>
       </a>
 
@@ -206,8 +222,8 @@
               </button>
             </div>
             <p class="deck-instructions" hidden>
-              Select a card, use the navigation buttons or arrow keys, or swipe
-              to browse.
+              Browse using the arrows, side cards, or swipe. Select the center
+              card to enlarge.
             </p>
           </div>
         </div>
@@ -246,7 +262,8 @@
         </p>
 
         <figure class="case-study-figure">
-          <img loading="lazy"
+          <img
+            loading="lazy"
             src="images/projects/shroom-to-breathe/process/stb-inspiration.webp"
             alt="Hand-drawn app screens, color progression and early gameplay notes"
             width="2048"
@@ -272,7 +289,8 @@
         </p>
 
         <figure class="case-study-figure">
-          <img loading="lazy"
+          <img
+            loading="lazy"
             src="images/projects/shroom-to-breathe/process/stb-wireframes.png"
             alt="Early Playground sketch beside two in-game screens showing the interface and growth reward"
             width="544"
@@ -299,7 +317,8 @@
         </p>
 
         <figure class="case-study-figure">
-          <img loading="lazy"
+          <img
+            loading="lazy"
             src="images/projects/shroom-to-breathe/process/stb-chances.png"
             alt="Early probability bars and a two-roll diagram for finding a shiny red Shrümling"
             width="620"
@@ -325,8 +344,10 @@
         </p>
 
         <figure class="case-study-figure">
-          <img loading="lazy"
-            src="images/projects/shroom-to-breathe/process/stb-tipsy-static.webp" data-animated-src="images/projects/shroom-to-breathe/process/stb-tipsy.gif"
+          <img
+            loading="lazy"
+            src="images/projects/shroom-to-breathe/process/stb-tipsy-static.webp"
+            data-animated-src="images/projects/shroom-to-breathe/process/stb-tipsy.gif"
             alt="Animated in-game view of Tipsy the Sign and optional guidance"
             width="432"
             height="864"
@@ -352,8 +373,10 @@
         </p>
 
         <figure class="case-study-figure">
-          <img loading="lazy"
-            src="images/projects/shroom-to-breathe/process/stb-designs-static.png" data-animated-src="images/projects/shroom-to-breathe/process/stb-designs.gif"
+          <img
+            loading="lazy"
+            src="images/projects/shroom-to-breathe/process/stb-designs-static.png"
+            data-animated-src="images/projects/shroom-to-breathe/process/stb-designs.gif"
             alt="Animated sheet of 55 pixel art mushroom characters arranged by color and tier"
             width="640"
             height="1408"
@@ -385,10 +408,23 @@
     </footer>
     <!-- Universal website controls -->
     <div class="site-controls" hidden>
-      <button id="back-to-top" class="site-control" type="button" aria-label="Back to top" title="Back to top" hidden>
+      <button
+        id="back-to-top"
+        class="site-control"
+        type="button"
+        aria-label="Back to top"
+        title="Back to top"
+        hidden
+      >
         <img src="images/decorations/back.png" alt="" width="16" height="16" />
       </button>
-      <button id="motion-toggle" class="site-control" type="button" aria-label="Pause animations" title="Pause animations">
+      <button
+        id="motion-toggle"
+        class="site-control"
+        type="button"
+        aria-label="Pause animations"
+        title="Pause animations"
+      >
         <img src="images/decorations/pause.png" alt="" width="16" height="16" />
       </button>
     </div>
