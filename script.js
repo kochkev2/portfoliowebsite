@@ -240,6 +240,9 @@ if (projectGarden) {
 
 /* ===== PROJECT IMAGE CAROUSELS ===== */
 
+// Share each gallery's image order and selection function with the lightbox.
+const artworkGalleries = new Map();
+
 const projectCarousels = document.querySelectorAll(".project-carousel");
 
 projectCarousels.forEach((carousel) => {
@@ -400,6 +403,11 @@ projectCarousels.forEach((carousel) => {
     },
     { passive: true },
   );
+
+  artworkGalleries.set(carousel, {
+    images: Array.from(slides, (slide) => slide.querySelector("img")),
+    select: showSlide,
+  });
 
   // Initialize the carousel.
   showSlide(0);
@@ -629,6 +637,11 @@ spriteDecks.forEach((deck) => {
   } else {
     window.addEventListener("resize", updateDeck);
   }
+
+  artworkGalleries.set(deck, {
+    images: cards.map((card) => card.querySelector("img")),
+    select: selectCard,
+  });
 
   // Initialize the deck.
   updateDeck();
@@ -883,6 +896,22 @@ imageLightbox.innerHTML = `
     <img class="lightbox-image" alt="" />
     <figcaption class="lightbox-caption"></figcaption>
   </figure>
+
+  <div
+    class="lightbox-navigation"
+    role="group"
+    aria-label="Artwork navigation"
+    hidden
+  >
+    <button class="lightbox-prev" type="button" aria-label="Previous artwork">
+      &#10094;
+    </button>
+    <span class="lightbox-counter" aria-hidden="true"></span>
+    <button class="lightbox-next" type="button" aria-label="Next artwork">
+      &#10095;
+    </button>
+    <span class="lightbox-announcement" role="status" aria-atomic="true"></span>
+  </div>
 `;
 
 document.body.appendChild(imageLightbox);
@@ -893,17 +922,43 @@ const lightboxCaption = imageLightbox.querySelector(".lightbox-caption");
 
 const lightboxClose = imageLightbox.querySelector(".lightbox-close");
 
+const lightboxContent = imageLightbox.querySelector(".lightbox-content");
+const lightboxNavigation = imageLightbox.querySelector(".lightbox-navigation");
+const lightboxCounter = imageLightbox.querySelector(".lightbox-counter");
+const lightboxAnnouncement = imageLightbox.querySelector(
+  ".lightbox-announcement",
+);
+
 let lightboxPreviousFocus = null;
+let lightboxGallery = null;
+let lightboxIndex = 0;
+let lightboxCurrentImage = null;
 
-function openImageLightbox(image) {
-  if (!image || imageLightbox.open) return;
+function artworkFocusTarget(image) {
+  return (
+    image.closest(".deck-card")?.querySelector(".deck-card-button") || image
+  );
+}
 
-  lightboxPreviousFocus =
-  image.closest(".deck-card")?.querySelector(".deck-card-button") ||
-  image;
+// Choose the requested full-size artwork or animation without preloading
+// the rest of the gallery. Using src avoids a stale currentSrc after a change.
+function updateLightboxSource(image) {
+  const source =
+    image.dataset.fullSrc ||
+    (page.dataset.motion !== "paused" && image.dataset.animatedSrc) ||
+    image.getAttribute("src");
 
-  lightboxImage.src = image.dataset.fullSrc || image.currentSrc || image.src;
+  if (lightboxImage.getAttribute("src") !== source) {
+    lightboxImage.src = source;
+  }
+}
+
+// Render an image without closing the dialog.
+function renderLightboxImage(image) {
+  lightboxCurrentImage = image;
+  updateLightboxSource(image);
   lightboxImage.alt = image.alt;
+
   // Individual lightbox artwork sizing.
   const largerArtwork = image.matches(
     [
@@ -950,12 +1005,139 @@ function openImageLightbox(image) {
     Boolean(image.closest(".deck-card")),
   );
 
+  if (lightboxGallery) {
+    const total = lightboxGallery.images.length;
+    lightboxCounter.textContent = `${lightboxIndex + 1} / ${total}`;
+    lightboxAnnouncement.textContent =
+      `Image ${lightboxIndex + 1} of ${total}: ${image.alt || lightboxCaption.textContent}`;
+  }
+}
+
+function openImageLightbox(image) {
+  if (!image || imageLightbox.open) return;
+
+  lightboxPreviousFocus = artworkFocusTarget(image);
+
+  const gallery = artworkGalleries.get(
+    image.closest(".project-carousel, .sprite-deck"),
+  );
+  const index = gallery?.images.indexOf(image) ?? -1;
+
+  lightboxGallery =
+    gallery && gallery.images.length > 1 && index !== -1 ? gallery : null;
+  lightboxIndex = lightboxGallery ? index : 0;
+
+  lightboxNavigation.hidden = !lightboxGallery;
+  imageLightbox.classList.toggle("has-gallery", Boolean(lightboxGallery));
+
+  renderLightboxImage(image);
   imageLightbox.showModal();
-
   document.body.classList.add("lightbox-open");
-
   lightboxClose.focus();
 }
+
+function showLightboxImage(index) {
+  if (!imageLightbox.open || !lightboxGallery) return;
+
+  const total = lightboxGallery.images.length;
+  lightboxIndex = (index + total) % total;
+  renderLightboxImage(lightboxGallery.images[lightboxIndex]);
+}
+
+// Keep the dialog open while navigating the current gallery.
+imageLightbox.querySelector(".lightbox-prev").addEventListener("click", () => {
+  showLightboxImage(lightboxIndex - 1);
+});
+
+imageLightbox.querySelector(".lightbox-next").addEventListener("click", () => {
+  showLightboxImage(lightboxIndex + 1);
+});
+
+imageLightbox.addEventListener("keydown", (event) => {
+  if (!lightboxGallery) return;
+
+  let index;
+
+  switch (event.key) {
+    case "ArrowLeft":
+      index = lightboxIndex - 1;
+      break;
+    case "ArrowRight":
+      index = lightboxIndex + 1;
+      break;
+    case "Home":
+      index = 0;
+      break;
+    case "End":
+      index = lightboxGallery.images.length - 1;
+      break;
+    default:
+      return;
+  }
+
+  event.preventDefault();
+  showLightboxImage(index);
+});
+
+// Swipe across artwork. Ignore vertical gestures and multi-touch zooming.
+let lightboxTouchStart = null;
+
+lightboxContent.addEventListener(
+  "touchstart",
+  (event) => {
+    if (!lightboxGallery || event.touches.length !== 1) {
+      lightboxTouchStart = null;
+      return;
+    }
+
+    const touch = event.touches[0];
+    lightboxTouchStart = {
+      id: touch.identifier,
+      x: touch.clientX,
+      y: touch.clientY,
+    };
+  },
+  { passive: true },
+);
+
+lightboxContent.addEventListener(
+  "touchend",
+  (event) => {
+    const start = lightboxTouchStart;
+    lightboxTouchStart = null;
+
+    if (!start || event.touches.length !== 0) return;
+
+    const touch = Array.from(event.changedTouches).find(
+      (item) => item.identifier === start.id,
+    );
+    if (!touch) return;
+
+    const differenceX = touch.clientX - start.x;
+    const differenceY = touch.clientY - start.y;
+
+    if (
+      Math.abs(differenceX) < 50 ||
+      Math.abs(differenceX) <= Math.abs(differenceY)
+    ) {
+      return;
+    }
+
+    showLightboxImage(lightboxIndex + (differenceX < 0 ? 1 : -1));
+  },
+  { passive: true },
+);
+
+lightboxContent.addEventListener("touchcancel", () => {
+  lightboxTouchStart = null;
+});
+
+// If the system motion preference changes with the dialog open, respect it.
+new MutationObserver(() => {
+  if (imageLightbox.open && lightboxCurrentImage?.dataset.animatedSrc) {
+    updateLightboxSource(lightboxCurrentImage);
+  }
+}).observe(page, { attributes: true, attributeFilter: ["data-motion"] });
 
 // Close using the visible close button.
 lightboxClose.addEventListener("click", () => {
@@ -976,9 +1158,22 @@ imageLightbox.addEventListener("close", () => {
 
   lightboxImage.removeAttribute("src");
 
-  lightboxPreviousFocus?.focus({
-    preventScroll: true,
-  });
+  // Return to the last artwork viewed, not the originally opened slide.
+  if (lightboxGallery) {
+    lightboxGallery.select(lightboxIndex);
+    lightboxPreviousFocus = artworkFocusTarget(lightboxCurrentImage);
+  }
+
+  lightboxPreviousFocus?.focus({ preventScroll: true });
+
+  lightboxGallery = null;
+  lightboxCurrentImage = null;
+  lightboxPreviousFocus = null;
+  lightboxTouchStart = null;
+  lightboxNavigation.hidden = true;
+  lightboxCounter.textContent = "";
+  lightboxAnnouncement.textContent = "";
+  imageLightbox.classList.remove("has-gallery");
 });
 
 // Enable enlargement for project and process images.
